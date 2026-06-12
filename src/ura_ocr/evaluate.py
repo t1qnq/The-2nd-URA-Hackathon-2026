@@ -66,7 +66,7 @@ def run_oracle_baselines(
     labels: pd.DataFrame,
     val_frac: float = 0.2,
     seed: int = 42,
-    catalog_threshold: float = 90,
+    catalog_threshold: float = 95,
 ) -> OracleBaselineResult:
     train, val = make_validation_split(labels, val_frac=val_frac, seed=seed)
     catalog = build_product_catalog(train)
@@ -111,7 +111,7 @@ def main() -> int:
     parser.add_argument("--output", default="outputs/oracle_baseline.csv")
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--threshold", type=float, default=90)
+    parser.add_argument("--threshold", type=float, default=95)
     args = parser.parse_args()
 
     bundle = load_dataset_bundle()

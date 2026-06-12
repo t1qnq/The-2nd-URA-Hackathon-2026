@@ -60,6 +60,7 @@ REQUIRED_FILES = [
     "tests/test_candidate_experiment.py",
     "docs/experiments/2026-06-12-day2-oracle-baselines.md",
     "docs/experiments/2026-06-12-day3-candidate-thresholds.md",
+    "docs/experiments/2026-06-12-day3-1-catalog-quality.md",
 ]
 
 PLACEHOLDER_PATTERNS = [

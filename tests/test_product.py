@@ -16,6 +16,16 @@ def test_catalog_only_predict_uses_catalog_threshold():
     assert catalog_only_predict("random text", catalog, threshold=95) == ""
 
 
+def test_catalog_only_predict_rejects_short_partial_word_match():
+    catalog = ProductCatalog(products=["NA"])
+    assert catalog_only_predict("Anna O2O", catalog, threshold=40) == ""
+
+
+def test_catalog_only_predict_defaults_to_safe_threshold_95():
+    catalog = ProductCatalog(products=["Vinamilk Flex"])
+    assert catalog_only_predict("Vinamilk Fiex", catalog) == ""
+
+
 def test_rule_plus_catalog_prefers_safe_catalog_canonicalization():
     catalog = ProductCatalog(products=["Vinamilk Flex"])
     assert rule_plus_catalog_predict("Vinamilk Fiex 180ml", catalog, threshold=80) == "Vinamilk Flex"

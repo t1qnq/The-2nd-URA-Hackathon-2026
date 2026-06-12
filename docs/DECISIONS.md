@@ -129,3 +129,33 @@ Consequences:
 
 - Candidate source recall and catalog quality must be measured before a ranker is considered.
 - The next implementation should improve exact-match boundaries, brand windows, and noisy-label suppression.
+
+## Decision 006: Adopt safe catalog matching and keep brand windows optional
+
+Date: 2026-06-12
+
+Context:
+
+- Day 3 false positives were driven by substring matches such as `NA` inside unrelated words and by fuzzy matches to long news-style labels.
+- Token-boundary and catalog-quality filtering improved candidate F1 from 0.6019 to 0.6696 with RapidFuzz.
+- False positives decreased from 145 to 78 and overlong predictions from 31 to 5.
+- Brand windows produced the same F1 0.6696, with recall@5 0.6007 versus 0.5973 when disabled.
+
+Decision:
+
+- Require contiguous normalized token sequences for exact catalog matches.
+- Classify ambiguous short labels and noisy headlines, and require stronger evidence before accepting their fuzzy matches.
+- Use a coarse shortlist before local Levenshtein scoring when RapidFuzz is unavailable.
+- Keep brand-window generation implemented but disabled by default.
+- Use threshold 95 candidate top-1 as the current best oracle product configuration.
+
+Reason:
+
+- The accepted changes improve validation quality and runtime using general catalog structure rather than product-specific patches.
+- Brand windows do not improve top-1 F1 on ground-truth OCR text, so they should be reconsidered only when OCR boxes and spatial context are available.
+
+Consequences:
+
+- The current best oracle product F1 is 0.6696.
+- Candidate recall@5 remains 0.5973, so a ranker is still deferred.
+- Day 4 can begin with cached OCR while product-error attribution remains separate.

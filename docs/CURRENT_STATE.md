@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Day 3 candidate recall and threshold experiments are implemented on branch `codex/day1-foundation`.
-- The next sprint is Day 3.1 candidate-quality improvement before OCR.
+- Day 3.1 catalog-quality and safe-matching work is implemented on branch `codex/day1-foundation`.
+- The next sprint is Day 4 cached PaddleOCR validation on a subset.
 
 ## Recently completed
 
@@ -36,6 +36,17 @@ Last updated: 2026-06-12
 - The best Day 3 F1 is 0.6019, so the retained best configuration remains Day 2 F1 0.6025.
 - Rejected a max-40-character catalog filter because F1 dropped to 0.5998 and false positives remained 145.
 - Saved the Day 3 record at `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
+- Added token-sequence exact matching so short labels no longer match inside unrelated words.
+- Classified the Day 3 catalog into 441 clean entries, 11 noisy headlines, and 8 ambiguous short labels.
+- Added safe fuzzy acceptance rules for ambiguous/noisy catalog entries.
+- Added candidate source attribution and source-level recall.
+- Added data-derived brand windows with prefix-restricted catalog search.
+- Rejected brand windows as a default source: F1 is unchanged at 0.6696, while recall@5 is 0.6007 with brand windows versus 0.5973 without them.
+- Improved the local fuzzy fallback with a coarse shortlist before Levenshtein scoring.
+- New best oracle product F1 is 0.6696 with RapidFuzz at threshold 95.
+- Catalog-only and rule-plus-catalog F1 improved from 0.6025 to 0.6696.
+- False positives decreased from 145 to 78, and overlong predictions decreased from 31 to 5.
+- Saved the Day 3.1 record at `docs/experiments/2026-06-12-day3-1-catalog-quality.md`.
 
 ## Open issues
 
@@ -43,17 +54,17 @@ Last updated: 2026-06-12
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
 - OCR has not started yet.
-- False positives remain high: 72.39% predicted non-empty versus 60.94% ground truth.
-- Candidate recall is too low for a ranker: recall@5 is 0.6124.
-- There are 31 overlong predictions in the Day 3 best-threshold output.
+- False positives remain meaningful: 63.80% predicted non-empty versus 60.94% ground truth.
+- Candidate recall is still too low for a ranker: recall@5 is 0.5973.
+- Remaining false positives include broad category labels and news/media entities that are valid catalog tokens but not the target product.
 
 ## Next recommended steps
 
-1. Complete final verification and commit the Day 3 experiment boundary.
-2. Start Day 3.1 catalog-quality and candidate-source analysis.
-3. Add token-boundary exact matching for short catalog entries.
-4. Add brand-neighborhood candidate windows.
-5. Preserve 0.6025 as the minimum product F1 baseline.
+1. Implement OCR result schema and ignored cache storage.
+2. Add a Kaggle-compatible PaddleOCR adapter with lazy imports.
+3. Run PaddleOCR on a small validation subset before full validation.
+4. Measure CER, product F1, composite score, runtime, and cache-resume behavior.
+5. Keep product experiments independent from OCR post-processing.
 
 ## Notes for Codex
 

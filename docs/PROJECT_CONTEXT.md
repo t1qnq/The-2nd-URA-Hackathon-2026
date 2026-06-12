@@ -20,7 +20,7 @@ Score = 0.6 * F1_product + 0.4 * (1 - CER)
 
 ## Current stage
 
-The project is at research and setup stage. It has a starter notebook, a problem analysis document, and a design spec. The next step is to implement a clean Kaggle pipeline.
+The data foundation and product-first oracle pipeline are implemented. The current best oracle product F1 is 0.6696 with RapidFuzz at threshold 95, with candidate recall@5 of 0.5973. The next implementation stage is a cached PaddleOCR baseline on a validation subset.
 
 ## Important constraints
 

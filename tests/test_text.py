@@ -1,4 +1,4 @@
-from ura_ocr.text import normalize_key, normalize_text, token_ngrams
+from ura_ocr.text import contains_token_sequence, normalize_key, normalize_text, token_ngrams
 
 
 def test_normalize_text_collapses_whitespace_and_control_chars():
@@ -17,3 +17,9 @@ def test_token_ngrams_keeps_short_product_candidates():
         "Vinamilk Flex",
         "Flex 180ml",
     ]
+
+
+def test_contains_token_sequence_requires_token_boundaries():
+    assert contains_token_sequence("Sua NAN Optipro", "NAN")
+    assert not contains_token_sequence("Anna O2O", "NA")
+    assert not contains_token_sequence("Viet Nam News", "NA")

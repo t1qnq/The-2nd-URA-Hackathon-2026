@@ -86,6 +86,15 @@ outputs/day3_candidates_errors.csv
 
 The latest recall, threshold, rejected-ablation, and error-analysis results are documented in `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
 
+The default command now runs the accepted Day 3.1 configuration with brand windows disabled. To reproduce the optional brand-window ablation:
+
+```powershell
+$env:PYTHONPATH="src"
+python -m ura_ocr.candidate_experiment --output outputs/day3_1_brand.csv --thresholds 80,85,90,92,95 --enable-brand-windows
+```
+
+Day 3.1 results and decisions are documented in `docs/experiments/2026-06-12-day3-1-catalog-quality.md`.
+
 ## Lint context
 
 ```bash

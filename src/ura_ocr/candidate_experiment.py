@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .candidates import candidate_recall, generate_product_candidates
+from .candidates import candidate_recall, candidate_source_recall, generate_product_candidates
 from .catalog import build_product_catalog
 from .data import load_dataset_bundle
 from .evaluate import make_validation_split
@@ -50,6 +50,7 @@ def run_candidate_experiment(
     val_frac: float = 0.2,
     seed: int = 42,
     top_k: int = 5,
+    use_brand_windows: bool = False,
 ) -> CandidateExperimentResult:
     if not thresholds:
         raise ValueError("thresholds must not be empty")
@@ -57,10 +58,19 @@ def run_candidate_experiment(
     train, val = make_validation_split(labels, val_frac=val_frac, seed=seed)
     catalog = build_product_catalog(train)
     candidate_lists = [
-        generate_product_candidates(text, catalog, top_k=top_k)
+        generate_product_candidates(
+            text,
+            catalog,
+            top_k=top_k,
+            use_brand_windows=use_brand_windows,
+        )
         for text in val["ocr_text"]
     ]
     recall = candidate_recall(val["product_name"].astype(str).tolist(), candidate_lists)
+    source_recall = candidate_source_recall(
+        val["product_name"].astype(str).tolist(),
+        candidate_lists,
+    )
     gt_keys = val["product_name"].fillna("").astype(str).map(normalize_key)
     catalog_keys = set(catalog.product_keys or [])
     non_empty_mask = gt_keys != ""
@@ -99,6 +109,10 @@ def run_candidate_experiment(
             candidates[rank].source if rank < len(candidates) else ""
             for candidates in candidate_lists
         ]
+        predictions[f"candidate_{rank + 1}_sources"] = [
+            "|".join(candidates[rank].sources) if rank < len(candidates) else ""
+            for candidates in candidate_lists
+        ]
 
     metric_rows: list[dict[str, object]] = []
     for threshold in sorted(thresholds):
@@ -118,10 +132,14 @@ def run_candidate_experiment(
                 "false_positive_rows": int(false_positive),
                 "recall_at_1": recall["recall_at_1"],
                 "recall_at_5": recall["recall_at_5"],
+                "source_recall_exact": source_recall["exact"],
+                "source_recall_brand_window": source_recall["brand_window"],
+                "source_recall_fuzzy": source_recall["fuzzy"],
                 "catalog_coverage": round(catalog_coverage, 4),
                 "recall_at_5_covered": round(recall_at_5_covered, 4),
                 "non_empty_gt_rows": recall["non_empty_gt_rows"],
                 "catalog_size": catalog.size,
+                "brand_windows_enabled": use_brand_windows,
             }
         )
 
@@ -167,6 +185,7 @@ def main() -> int:
     parser.add_argument("--val-frac", type=float, default=0.2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--enable-brand-windows", action="store_true")
     args = parser.parse_args()
 
     thresholds = [float(value) for value in args.thresholds.split(",") if value.strip()]
@@ -177,6 +196,7 @@ def main() -> int:
         val_frac=args.val_frac,
         seed=args.seed,
         top_k=args.top_k,
+        use_brand_windows=args.enable_brand_windows,
     )
 
     output_path = Path(args.output)

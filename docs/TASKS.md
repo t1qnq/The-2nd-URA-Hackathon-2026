@@ -4,21 +4,19 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Finish Day 3 verification and commit the experiment boundary.
+- Start Day 4 cached OCR baseline work.
 
 ## Next
 
-- Execute Day 3.1 candidate-quality improvements.
-- Add exact-match token boundaries for short catalog entries.
-- Add brand-neighborhood windows and source-level recall.
-- Suppress noisy headline/generic catalog entries using evidence-based features.
-- Preserve or improve the 0.6025 product F1 baseline.
+- Add OCR result schema with text, confidence, bbox, and engine.
+- Add ignored OCR cache with resume behavior.
+- Add PaddleOCR adapter with Kaggle-compatible lazy import.
+- Run a small validation subset before full OCR inference.
+- Measure OCR CER, product F1, composite score, runtime, and cache hit rate.
 
 ## Later
 
-- Add PaddleOCR baseline.
 - Add conditional OCR fallback.
-- Measure candidate recall.
 - Add optional lightweight ranker if rule scoring becomes the bottleneck.
 - Run error analysis and tune thresholds.
 - Freeze final Kaggle notebook and record score/runtime.

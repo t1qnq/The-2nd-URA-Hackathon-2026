@@ -91,7 +91,7 @@ def catalog_candidates(ocr_text: str, max_candidates: int = 12) -> list[str]:
     return unique
 
 
-def catalog_only_predict(ocr_text: str, catalog: ProductCatalog, threshold: float = 90) -> str:
+def catalog_only_predict(ocr_text: str, catalog: ProductCatalog, threshold: float = 95) -> str:
     exact = catalog.find_in_text(ocr_text)
     if exact.product:
         return exact.product
@@ -100,13 +100,17 @@ def catalog_only_predict(ocr_text: str, catalog: ProductCatalog, threshold: floa
     best_score = 0.0
     for candidate in catalog_candidates(ocr_text):
         match = catalog.lookup(candidate, threshold=threshold)
-        if match.score > best_score:
+        if (
+            match.product
+            and catalog.allows_fuzzy_match(candidate, match.product)
+            and match.score > best_score
+        ):
             best_product = match.product
             best_score = match.score
     return best_product
 
 
-def rule_plus_catalog_predict(ocr_text: str, catalog: ProductCatalog, threshold: float = 90) -> str:
+def rule_plus_catalog_predict(ocr_text: str, catalog: ProductCatalog, threshold: float = 95) -> str:
     catalog_pred = catalog_only_predict(ocr_text, catalog, threshold=threshold)
     if catalog_pred:
         return catalog_pred

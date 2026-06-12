@@ -16,19 +16,19 @@ image
   -> validate and export submission.csv
 ```
 
-## Planned modules
+## Modules
 
 | Module | Purpose | Notes |
 |---|---|---|
 | Data loading | Resolve Kaggle/local paths and read CSVs | Must support Kaggle competition input paths |
 | Submission validator | Enforce CSV rules before upload | Should run before every submission |
-| OCR engine | Run PaddleOCR and optional fallback | Keep OCR boxes, confidence, and engine name |
-| OCR cache | Avoid rerunning OCR during experiments | Cache generated artifacts, do not commit large cache files |
-| OCR postprocess | Merge duplicates and build reading order | Do not remove visible sale/price text from `ocr_text` |
-| Catalog builder | Build product catalog from `train_labels.csv` | Prefer data-derived dictionaries over hand-coded rules |
-| Candidate generator | Build product candidates from OCR boxes | Use single lines, adjacent lines, brand windows, and fuzzy catalog |
-| Candidate scorer | Choose best `product_name` candidate | Start rule-based, add ranker only after candidate recall is good |
-| Error analysis | Split failures by OCR/candidate/ranking | Drives iteration |
+| OCR engine | Run PaddleOCR and optional fallback | Planned for Day 4 |
+| OCR cache | Avoid rerunning OCR during experiments | Planned for Day 4 under ignored `ocr_cache/` |
+| OCR postprocess | Merge duplicates and build reading order | Planned; must preserve visible text for CER |
+| Catalog builder | Build and profile product catalog from train labels | Implemented in `catalog.py` |
+| Candidate generator | Exact/fuzzy candidates with optional brand windows | Implemented in `candidates.py` |
+| Candidate scorer | Thresholded top-1 candidate selection | Implemented; ranker deferred while recall@5 is 0.5973 |
+| Error analysis | Split product failures and candidate misses | Implemented for oracle experiments |
 
 ## Data flow details
 
@@ -55,4 +55,20 @@ Product extraction should use these records directly instead of relying only on 
 
 ## Current implementation status
 
-The architecture is designed but not yet implemented as source modules. The current starter exists as a Kaggle notebook.
+Implemented:
+
+- local/Kaggle path resolution and dataset validation,
+- competition metrics and strict submission validation,
+- text normalization and token-sequence matching,
+- catalog quality classes and safe fuzzy matching,
+- rule/catalog product baselines,
+- top-k candidate generation and source recall,
+- reproducible validation split and error artifacts.
+
+Not implemented yet:
+
+- PaddleOCR adapter and normalized OCR box schema,
+- OCR cache and resume behavior,
+- reading-order post-processing,
+- conditional OCR fallback,
+- final notebook orchestration and test submission.

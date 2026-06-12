@@ -105,6 +105,29 @@ Day 3 is diagnostically complete, but candidate quality is not strong enough to 
 
 Detailed record: `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
 
+### Day 3.1: Catalog Quality and Safe Matching
+
+- [x] Require token-sequence boundaries for exact catalog matches.
+- [x] Classify ambiguous short labels and noisy headlines.
+- [x] Suppress unsafe fuzzy matches for those quality classes.
+- [x] Add source-level recall for exact, fuzzy, and brand-window candidates.
+- [x] Add data-derived brand windows with prefix-restricted catalog search.
+- [x] Run brand-window ablation and disable it by default because it did not improve top-1 F1.
+- [x] Preserve and improve the 0.6025 F1 floor.
+
+Day 3.1 result:
+
+```text
+RapidFuzz best product F1: 0.6696 at threshold 95
+catalog-only F1: 0.6696 at threshold 95
+recall@5: 0.5973
+false-positive rows: 78
+overlong predictions: 5
+brand-window ablation: disabled 0.6696 vs enabled 0.6696
+```
+
+Detailed record: `docs/experiments/2026-06-12-day3-1-catalog-quality.md`.
+
 ## Day 4: PaddleOCR Cached Baseline
 
 Goal: run the first image-based OCR baseline and connect it to the product extractor.
@@ -207,8 +230,9 @@ Current status:
 ```text
 Day 1 implemented on branch codex/day1-foundation.
 Day 2 implemented; best oracle product F1 is 0.6025.
-Day 3 experiment implemented; Day 2 predictor remains the best configuration.
-Day 3.1 candidate-quality work is next.
+Day 3.1 implemented; the current best oracle product F1 is 0.6696 with RapidFuzz.
+Brand windows are available but disabled by ablation.
+Day 4 cached PaddleOCR validation is next.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.
