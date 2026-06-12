@@ -7,7 +7,8 @@ Last updated: 2026-06-13
 - Day 4 OCR baseline is measured on a fixed 20-row Kaggle validation subset.
 - Kaggle kernel version 8 completed with skipped rows 0.
 - Day 5 direction A is approved: run OCR post-processing ablations offline before changing the Kaggle kernel.
-- The written design is at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` and awaits final spec review before implementation planning.
+- The written design at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` is approved.
+- The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
 
 ## Recently completed
 
@@ -96,9 +97,9 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Review and approve the Day 5 written design.
-2. Write the task-level Day 5 implementation plan.
-3. Implement diagnostics and offline cap ablation with TDD.
+1. Execute the Day 5 implementation plan task by task with TDD.
+2. Implement diagnostics and the offline cap ablation runner.
+3. Require exact version 8 baseline parity before accepting a variant.
 4. Re-run the same 20-row Kaggle subset only if an offline variant passes every acceptance gate.
 5. Keep ranker and fallback OCR work deferred until this post-processing hypothesis is resolved.
 

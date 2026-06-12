@@ -1,7 +1,7 @@
 # Day 5 OCR Post-processing Ablation Design
 
 Date: 2026-06-13
-Status: Approved direction, awaiting written-spec review
+Status: Approved
 
 ## 1. Purpose
 

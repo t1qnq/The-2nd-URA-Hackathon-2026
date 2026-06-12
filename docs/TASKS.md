@@ -4,8 +4,8 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Review `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md`.
-- After approval, write the Day 5 task-level implementation plan.
+- Execute `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
+- Follow red-green-refactor and commit at each reviewable task boundary.
 - Preserve version 8 outputs as the fixed offline ablation input.
 
 ## Next
