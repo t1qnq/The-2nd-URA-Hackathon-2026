@@ -2,9 +2,9 @@
 
 ## Now
 
-- Finish project setup files.
+- Keep source/setup files separate from local Kaggle data.
 - Validate that required context docs exist.
-- Avoid touching the dataset `.crdownload` file while it is downloading.
+- Keep local competition data under `data/raw/`.
 
 ## Next
 

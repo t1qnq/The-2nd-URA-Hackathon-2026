@@ -50,3 +50,28 @@ Consequences:
 
 - `docs/CURRENT_STATE.md` should be updated after substantial changes.
 - Long context should stay in `docs/`, not in `AGENTS.md`.
+
+## Decision 003: Keep local competition data under data/raw
+
+Date: 2026-06-12
+
+Context:
+
+- The project root was starting to mix source/setup files with local Kaggle CSVs and image folders.
+- Competition data must not be committed, but local runs still need a predictable data location.
+
+Decision:
+
+- Store local competition data under `data/raw/`.
+- Track only `data/README.md` and `data/raw/.gitkeep`.
+- Keep downloaded CSVs, image folders, archives, checkpoints, and submissions ignored by git.
+- Local notebooks should prefer `data/raw/` and then fall back to Kaggle input paths.
+
+Reason:
+
+- This keeps the root clean while preserving an obvious local data convention.
+
+Consequences:
+
+- Any future data loader should include `data/raw/` in its search paths.
+- Do not move competition data back to the project root.

@@ -43,16 +43,15 @@ Open `notebooks/lightweight-baseline-reference-starter.ipynb` in Kaggle or Jupyt
 Expected competition input files:
 
 ```text
-test.csv
-sample_submission.csv
-train_labels.csv
-train.csv
-test_images/
-train_images/
-the-2nd-ura-hackathon.zip or extracted image folders
+data/raw/test.csv
+data/raw/sample_submission.csv
+data/raw/train_labels.csv
+data/raw/train.csv
+data/raw/test_images/
+data/raw/train_images/
 ```
 
-If `train_labels.csv` is not present after extraction, inspect the archive or Kaggle dataset contents before building supervised product catalog logic.
+If `data/raw/train_labels.csv` is not present after extraction, inspect the archive or Kaggle dataset contents before building supervised product catalog logic.
 
 ## Submission validation rules
 
@@ -75,13 +74,14 @@ UTF-8 CSV output
 
 Cause:
 
-- A root `.crdownload` file is present.
+- A `.crdownload` file is present.
 - Expected CSV/image folders are missing.
 
 Fix:
 
 - Wait for the browser download to finish. Do not move or delete the file unless explicitly asked.
-- After download completes, confirm `test.csv`, `sample_submission.csv`, and image folders are available.
+- After download completes, move local competition data into `data/raw/`.
+- Confirm `data/raw/test.csv`, `data/raw/sample_submission.csv`, and image folders are available.
 
 ### Kaggle package install is slow
 

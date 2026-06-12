@@ -26,14 +26,14 @@ For the detailed solution design, read:
 ## Working rules
 
 - Reply in Vietnamese unless the user asks otherwise.
-- Treat the root `.crdownload` file as dataset download-in-progress. Do not move, delete, rename, or inspect it unless explicitly asked.
+- Treat any `.crdownload` file as dataset download-in-progress. Do not move, delete, rename, or inspect it unless explicitly asked.
 - Prefer small, reviewable changes.
 - Before editing files, briefly explain what will change.
 - Do not make large refactors unless explicitly asked.
 - Do not add paid OCR APIs as a primary engine.
 - Do not make VLM or large multimodal models part of the core pipeline unless the user explicitly changes scope.
 - Keep Kaggle compatibility in mind. `pip install` in a notebook is acceptable.
-- Never commit secrets, API keys, tokens, `.env`, downloaded datasets, image archives, or generated submissions.
+- Never commit secrets, API keys, tokens, `.env`, downloaded datasets, image archives, or generated submissions. Local data belongs in `data/raw/` and stays ignored.
 - Ask before deleting files, resetting git, initializing a remote, pushing, or changing credentials.
 
 ## Commands

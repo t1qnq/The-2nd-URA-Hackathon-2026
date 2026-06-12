@@ -39,7 +39,11 @@ solution.csv
 *.jpeg
 *.png
 *.webp
-data/
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
 dataset/
 datasets/
 public_dataset/

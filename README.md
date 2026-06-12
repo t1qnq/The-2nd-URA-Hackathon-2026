@@ -49,7 +49,13 @@ On Kaggle, the notebook may install dependencies directly with `pip install`. Th
 
 Competition data is expected from Kaggle and should not be committed. Downloaded archives, images, generated submissions, checkpoints, and browser `.crdownload` files are ignored.
 
-If a `.crdownload` file exists in the root folder, treat it as a dataset download in progress.
+Local competition data should live in:
+
+```text
+data/raw/
+```
+
+See `data/README.md` for the expected layout. If a `.crdownload` file exists, treat it as a dataset download in progress.
 
 ## Next milestone
 

@@ -31,6 +31,7 @@ The project is at research and setup stage. It has a starter notebook, a problem
 - Product extraction matters most because `product_name` has 60% metric weight.
 - Keep `ocr_text` and `product_name` post-processing separate.
 - Do not commit competition data, downloaded image archives, generated submissions, checkpoints, or secrets.
+- Keep local competition data under `data/raw/`.
 
 ## Domain knowledge
 
