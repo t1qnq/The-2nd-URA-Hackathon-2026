@@ -58,7 +58,7 @@ outputs/kaggle/
 - Modify: `scripts/test.ps1`
 - Modify: `scripts/test.sh`
 
-- [ ] **Step 1: Write the failing script-contract test**
+- [x] **Step 1: Write the failing script-contract test**
 
 Extend `tests/test_scripts.py` so each test run must use a unique directory rather than the reusable `outputs/pytest-tmp` directory:
 
@@ -71,7 +71,7 @@ def test_test_scripts_use_unique_pytest_temp_directories():
     assert "pytest-tmp-$$" in bash_script
 ```
 
-- [ ] **Step 2: Run the test and verify RED**
+- [x] **Step 2: Run the test and verify RED**
 
 Run:
 
@@ -82,7 +82,7 @@ python -m pytest tests/test_scripts.py::test_test_scripts_use_unique_pytest_temp
 
 Expected: FAIL because neither script creates a unique path yet.
 
-- [ ] **Step 3: Implement unique temp paths**
+- [x] **Step 3: Implement unique temp paths**
 
 Change `scripts/test.ps1` to:
 
@@ -109,7 +109,7 @@ python scripts/validate_setup.py
 python -m pytest tests -q --basetemp "$pytest_temp" -p no:cacheprovider
 ```
 
-- [ ] **Step 4: Verify GREEN and full suite**
+- [x] **Step 4: Verify GREEN and full suite**
 
 Run:
 
@@ -121,7 +121,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 
 Expected: script tests pass and the full suite reports zero failures.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add scripts/test.ps1 scripts/test.sh tests/test_scripts.py
