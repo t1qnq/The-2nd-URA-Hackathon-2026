@@ -24,6 +24,7 @@ PaddleOCR primary
 - `docs/ROADMAP.md`: day-by-day sprint plan.
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`: accepted solution design.
 - `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`: task-level implementation plan.
+- `src/ura_ocr/`: Day 1 package for paths, data loading, metrics, submission validation, and data checks.
 - `docs/`: living project context for future Codex sessions.
 
 ## Quick start
@@ -38,6 +39,12 @@ Validate project setup:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+```
+
+Run Day 1 data foundation check:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/day1_check.ps1
 ```
 
 Lint context docs:
@@ -62,13 +69,10 @@ See `data/README.md` for the expected layout. If a `.crdownload` file exists, tr
 
 ## Next milestone
 
-Review and approve the PRD/roadmap, then execute Day 1 of the Kaggle pipeline plan:
+Continue with Day 2 of the Kaggle pipeline plan:
 
-1. data/path loading,
-2. submission validator,
-3. OCR cache,
-4. train-label catalog,
-5. product candidate generation,
-6. rule baseline,
-7. oracle analysis and ablation,
-8. final submission export.
+1. build train-label catalog,
+2. implement text normalization,
+3. compare oracle product baselines on ground-truth OCR,
+4. record product F1 and error categories,
+5. keep OCR work deferred until oracle extraction is measured.

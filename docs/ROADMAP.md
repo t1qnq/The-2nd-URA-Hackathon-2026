@@ -20,20 +20,20 @@ Goal: make the project able to load data, validate assumptions, and reject inval
 
 ### Tasks
 
-- Create `src/ura_ocr/paths.py` for local/Kaggle path resolution.
-- Create `src/ura_ocr/data.py` for CSV loading and schema checks.
-- Create `src/ura_ocr/metrics.py` with token F1, CER, and composite score.
-- Create `src/ura_ocr/submission.py` with validation and CSV writing.
-- Create tests for all validator failure modes.
-- Create a clean notebook or script entry point for Day 1 checks.
+- [x] Create `src/ura_ocr/paths.py` for local/Kaggle path resolution.
+- [x] Create `src/ura_ocr/data.py` for CSV loading and schema checks.
+- [x] Create `src/ura_ocr/metrics.py` with token F1, CER, and composite score.
+- [x] Create `src/ura_ocr/submission.py` with validation and CSV writing.
+- [x] Create tests for all validator failure modes.
+- [x] Create a clean script entry point for Day 1 checks.
 
 ### Acceptance criteria
 
-- Local loader finds `data/raw/`.
-- Row counts are reported: train 4,892, test 2,006.
-- Duplicate checks pass.
-- Submission validator rejects missing IDs, duplicates, nulls, wrong columns, and newline/tab text.
-- `python scripts/validate_setup.py --lint` passes.
+- [x] Local loader finds `data/raw/`.
+- [x] Row counts are reported: train 4,892, test 2,006.
+- [x] Duplicate checks pass.
+- [x] Submission validator rejects missing IDs, duplicates, nulls, wrong columns, and newline/tab text.
+- [x] `python scripts/validate_setup.py --lint` passes.
 
 ## Day 2: Product Oracle Baselines
 
@@ -176,8 +176,9 @@ Update this file at the end of each sprint:
 Current status:
 
 ```text
-Day 1 not started.
+Day 1 implemented on branch codex/day1-foundation.
+Day 2 not started.
 PRD written.
 Data is organized under data/raw/.
-Local repo is ahead of origin by one data-layout commit.
+Local repo is ahead of origin by planning/data-layout commits.
 ```

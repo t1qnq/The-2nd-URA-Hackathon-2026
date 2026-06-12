@@ -8,3 +8,4 @@ easyocr
 rapidfuzz
 scikit-learn
 lightgbm
+pytest

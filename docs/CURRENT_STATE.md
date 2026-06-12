@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Planning is complete before pipeline execution.
-- The next decision is whether to approve the PRD and start Day 1 implementation.
+- Day 1 data foundation has been implemented on branch `codex/day1-foundation`.
+- The next decision is whether to continue into Day 2 oracle product baselines.
 
 ## Recently completed
 
@@ -21,20 +21,26 @@ Last updated: 2026-06-12
 - Wrote the detailed PRD at `docs/PRD.md`.
 - Wrote the day-by-day sprint roadmap at `docs/ROADMAP.md`.
 - Wrote the task-level implementation plan at `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`.
+- Created `src/ura_ocr/` with path resolution, data loading, metrics, submission validation, and Day 1 reporting.
+- Added pytest coverage for Day 1 behavior.
+- Added `scripts/day1_check.ps1` and `scripts/day1_check.sh`.
+- Ran Day 1 data check: train rows 4,892, test rows 2,006, train images 4,892, test images 2,006, unique non-empty products 495.
 
 ## Open issues
 
 - No final Kaggle pipeline has been implemented yet.
 - No local validation results or leaderboard score are recorded yet.
 - No data or image artifacts are tracked in git.
+- Product extraction logic has not started yet.
+- OCR has not started yet.
 
 ## Next recommended steps
 
-1. Review `docs/PRD.md` and `docs/ROADMAP.md`.
-2. Approve or adjust the Day 1 acceptance criteria.
-3. Execute Day 1: path loading, schema checks, metrics, and submission validator.
-4. Commit at the Day 1 sprint boundary after validation passes.
-5. Move to oracle product extraction only after Day 1 is stable.
+1. Commit the Day 1 sprint boundary after final verification.
+2. Start Day 2: oracle product extraction from ground-truth `ocr_text`.
+3. Build product catalog and text normalization.
+4. Compare rule-only, catalog-only, and rule plus catalog baselines.
+5. Save the first validation error-analysis output under ignored `outputs/`.
 
 ## Notes for Codex
 

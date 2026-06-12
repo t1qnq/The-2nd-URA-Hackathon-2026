@@ -913,4 +913,5 @@ Spec coverage:
 - PRD notebook hardening maps to Task 7.
 - Daily sprint tracking maps to Task 8.
 
-No execution has started yet. This plan is ready for review before implementation.
+Day 1 execution has started and the data foundation is implemented on branch `codex/day1-foundation`.
+Day 2 should start with product catalog and oracle product baselines.

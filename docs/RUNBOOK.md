@@ -26,7 +26,21 @@ Kaggle install:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 ```
 
-This checks that required project context files exist and that the starter notebook is valid JSON.
+This checks that required project context files exist, the starter notebook is valid JSON, and Day 1 unit tests pass.
+
+## Run Day 1 data foundation check
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/day1_check.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/day1_check.sh
+```
+
+This loads `data/raw/`, validates CSV schemas, and reports row counts, image counts, and label fill rates.
 
 ## Lint context
 
