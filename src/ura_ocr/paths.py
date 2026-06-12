@@ -25,13 +25,19 @@ def _first_existing(candidates: list[Path]) -> Path:
     return candidates[0]
 
 
-def _resolve_data_dir(root: Path) -> Path:
-    candidates = [
+def data_dir_candidates(root: Path) -> list[Path]:
+    return [
         root / "data" / "raw",
         root,
+        Path("/kaggle/input/the-2nd-ura-hackathon"),
+        Path("/kaggle/input/competitions/the-2nd-ura-hackathon"),
         Path("/kaggle/input/the-2nd-ura-hackathon-2026"),
         Path("/kaggle/input/competitions/the-2nd-ura-hackathon-2026"),
     ]
+
+
+def _resolve_data_dir(root: Path) -> Path:
+    candidates = data_dir_candidates(root)
     return _first_existing([path for path in candidates if (path / "train.csv").exists()] or candidates)
 
 

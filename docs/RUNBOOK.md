@@ -148,7 +148,7 @@ then the runner is working but the local OCR environment is incomplete. Use Kagg
 
 ## Run Kaggle OCR smoke from local
 
-Use this when local PaddleOCR cannot import or cannot download model weights. Local Windows acts as the control plane; Kaggle runs the OCR environment check remotely.
+Use this when local PaddleOCR cannot import or cannot download model weights. Local Windows acts as the control plane; Kaggle runs the OCR environment check remotely. The kernel now attaches the real competition source and automatically runs subset mode when `train_labels.csv` is available.
 
 Current kernel reference:
 
@@ -183,8 +183,13 @@ Expected output files:
 | `outputs/kaggle/kaggle_smoke_env.json` | Main environment report with package versions, runtime, `ok`, status, and error message if any |
 | `outputs/kaggle/kaggle_smoke_ocr.csv` | OCR rows detected from a synthetic smoke-test image |
 | `outputs/kaggle/synthetic_vinamilk_smoke.png` | The generated image used for smoke inference, if Kaggle includes it in outputs |
+| `outputs/kaggle/day4_kaggle_subset.csv` | Real validation-subset OCR/product predictions when competition data is attached |
+| `outputs/kaggle/day4_kaggle_subset_metrics.csv` | Real subset metrics: OCR CER, product F1, composite score, runtime, fill rates |
+| `outputs/kaggle/day4_kaggle_subset_errors.csv` | Real subset rows whose OCR or product prediction is not exact |
+| `outputs/kaggle/day4_kaggle_subset_skipped.csv` | Images skipped because the image file was missing or PaddleOCR could not read it |
+| `outputs/kaggle/day4_kaggle_subset_report.json` | Machine-readable subset run report |
 
-This smoke kernel intentionally uses a synthetic image and does not attach competition data yet. It proves whether Kaggle can install/import PaddleOCR, download/load model weights, and execute one OCR inference. After `kaggle_smoke_env.json` reports `"ok": true`, the next step is attaching competition input and running the Day 4 validation subset.
+If competition data is missing, the kernel falls back to the synthetic smoke image. If competition data is present, it runs a small Day 4 validation subset using the smoke-tested PaddleOCR CPU config.
 
 Latest smoke result:
 
@@ -193,6 +198,33 @@ Latest smoke result:
 | 1 | Error | PaddleOCR 3.7.0 rejects legacy `show_log` |
 | 2 | Error | CPU inference failed inside oneDNN/MKLDNN |
 | 3 | Passed | `enable_mkldnn=False`, `enable_hpi=False`, `cpu_threads=2` works on Kaggle CPU |
+| 4 | Error | Real subset started, but one train image produced `Image read Error` and aborted the run |
+| 5 | Passed | Produced first 3-row metrics, but skipped 3 image-read failures |
+| 6 | Passed | RGB PNG retry reduced skipped rows to 0, but product false positives remained |
+| 7 | Passed | Catalog-noise filtering improved product F1 to 0.6667 on the same 3-row subset |
+
+Version 5 and later should continue after per-image read/OCR errors and record them in `day4_kaggle_subset_skipped.csv`.
+
+Latest 3-row subset metrics:
+
+| Metric | Value |
+|---|---:|
+| Rows | 3 |
+| OCR CER | 0.4253 |
+| Product F1 | 0.6667 |
+| Composite score | 0.6299 |
+| Mean runtime/image | 4.9063 sec |
+| Skipped rows | 0 |
+| Predicted OCR non-empty rate | 1.0000 |
+| Predicted product non-empty rate | 0.0000 |
+
+Current competition source:
+
+```text
+the-2nd-ura-hackathon
+```
+
+The default subset limit is 3 images. Change it in the kernel environment by setting `URA_OCR_SUBSET_LIMIT` before running the script, or edit `DEFAULT_SUBSET_LIMIT` in `kaggle_kernel/run_ura_pipeline.py` for a tracked experiment.
 
 If `kaggle kernels output` prints a Windows `charmap` codec error after listing downloaded files, inspect the files directly. In the observed run, the files were downloaded successfully despite the CLI process returning a non-zero exit code.
 

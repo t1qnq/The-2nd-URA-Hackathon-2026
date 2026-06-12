@@ -156,7 +156,9 @@ OCR subset runner is implemented and unit-tested.
 Local smoke reached PaddleOCR import but failed before inference because langchain.docstore is missing and model hosters were unavailable.
 Kaggle CLI smoke kernel has been prepared to test PaddleOCR remotely on a synthetic image.
 Kaggle smoke version 3 passed with PaddleOCR 3.7.0 and MKLDNN disabled.
-Real OCR subset metrics are still pending.
+Kaggle kernel now attaches competition source `the-2nd-ura-hackathon` and can auto-run a small real validation subset.
+First real 3-row OCR subset metrics are recorded: OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped rows 0.
+A larger 20-row subset is still pending before tuning.
 ```
 
 ## Day 5: OCR Fallback and Post-processing

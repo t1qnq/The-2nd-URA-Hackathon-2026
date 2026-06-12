@@ -6,7 +6,8 @@ Last updated: 2026-06-12
 
 - Day 4 OCR subset runner is implemented on branch `codex/day1-foundation`.
 - Kaggle OCR smoke passed on version 3 of `quchngcquang/ura-ocr-smoke-test`.
-- The next step is to attach competition input and run PaddleOCR on a small validation subset to record the first real OCR metrics.
+- Kaggle kernel metadata now attaches the real competition source `the-2nd-ura-hackathon`.
+- The next step is to push the updated Kaggle kernel and download the first real OCR subset metrics.
 
 ## Recently completed
 
@@ -63,6 +64,16 @@ Last updated: 2026-06-12
 - Ran Kaggle smoke version 2: constructor compatibility worked, but CPU inference failed in PaddlePaddle oneDNN/MKLDNN.
 - Ran Kaggle smoke version 3: passed with `device="cpu"`, `enable_mkldnn=False`, `enable_hpi=False`, and `cpu_threads=2`.
 - Latest smoke report: `ok=true`, PaddleOCR 3.7.0, PaddlePaddle 3.3.1, runtime 51.1202 seconds, 2 OCR rows, text `Vinamilk Flex URAOCRsmoke test`.
+- Confirmed via Kaggle CLI that the competition slug is `the-2nd-ura-hackathon`.
+- Updated `kaggle_kernel/run_ura_pipeline.py` to auto-detect competition data and run a small Day 4 validation subset when `train_labels.csv` is attached.
+- Updated `src/ura_ocr/paths.py` to prefer `/kaggle/input/the-2nd-ura-hackathon` before the older guessed `-2026` path.
+- Ran Kaggle kernel version 4: subset mode started, but the run aborted on `Image read Error: /kaggle/input/the-2nd-ura-hackathon/train_images/train_images/img_0080.jpg`.
+- Updated subset runner to skip per-image missing/read/OCR failures, continue until it has enough processed rows, and write `day4_kaggle_subset_skipped.csv`.
+- Ran Kaggle kernel version 5: first real subset metrics were produced on 3 rows, with OCR CER 0.2012, product F1 0.0000, composite score 0.3195, and 3 skipped rows.
+- Added RGB PNG retry for PaddleOCR image-read failures.
+- Ran Kaggle kernel version 6: skipped rows dropped from 3 to 0, but OCR CER worsened to 0.4253 after including a hard image.
+- Added minimal catalog-noise filtering in the standalone Kaggle runner to suppress ambiguous/news labels such as `NA` and `BREAKING NEWS`.
+- Ran Kaggle kernel version 7: 3 real rows, OCR CER 0.4253, product F1 0.6667, composite score 0.6299, mean runtime 4.9063 seconds/image, skipped rows 0.
 
 ## Open issues
 
@@ -70,7 +81,7 @@ Last updated: 2026-06-12
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
 - OCR environment smoke has passed on Kaggle using a synthetic image.
-- No PaddleOCR validation subset has been run yet.
+- A first tiny PaddleOCR validation subset has been run on Kaggle, but only 3 rows. Metrics are directional, not stable enough for tuning decisions.
 - Local OCR smoke is blocked by PaddleOCR/PaddleX import dependencies and model-host connectivity; real OCR metrics should be produced in Kaggle or a prepared local OCR environment.
 - False positives remain meaningful: 63.80% predicted non-empty versus 60.94% ground truth.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
@@ -78,12 +89,11 @@ Last updated: 2026-06-12
 
 ## Next recommended steps
 
-1. Attach competition input to a Kaggle subset runner or notebook.
-2. Reuse the proven PaddleOCR runtime config: CPU, `enable_mkldnn=False`, `enable_hpi=False`, `cpu_threads=2`.
-3. Run the Day 4 validation subset on Kaggle and download `outputs/day4_ocr_subset_metrics.csv`.
-4. Record OCR CER, product F1, composite score, runtime, cache hit rate, and first error examples.
-5. Tune PaddleOCR config only after recording baseline CER/product F1/runtime.
-6. Keep product experiments independent from OCR post-processing.
+1. Increase `URA_OCR_SUBSET_LIMIT` or tracked default from 3 to 20 after confirming version 7 remains stable.
+2. Re-run the Kaggle subset and compare OCR CER, product F1, composite score, runtime, and skipped rows.
+3. Inspect `img_0080`-style cases where OCR text is much longer than ground truth and decide whether a text-length/line-selection ablation is needed.
+4. Tune PaddleOCR config only after recording a larger baseline CER/product F1/runtime.
+5. Keep product experiments independent from OCR post-processing.
 
 ## Notes for Codex
 

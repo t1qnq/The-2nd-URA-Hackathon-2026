@@ -30,6 +30,8 @@ def test_kaggle_kernel_metadata_is_valid_and_pushable():
     assert metadata["enable_internet"] == "true"
     assert metadata["enable_gpu"] == "false"
 
+    assert metadata["competition_sources"] == ["the-2nd-ura-hackathon"]
+
     for key in ["dataset_sources", "competition_sources", "kernel_sources", "model_sources"]:
         assert isinstance(metadata[key], list)
 
@@ -96,6 +98,163 @@ def test_run_ocr_supports_predict_only_paddle_api(monkeypatch, tmp_path):
             "bbox": "[[[0, 0], [10, 0], [10, 10], [0, 10]]]",
         }
     ]
+
+
+def test_find_competition_data_prefers_attached_competition_dir(tmp_path):
+    module = _load_runner_module()
+    competition_dir = tmp_path / "the-2nd-ura-hackathon"
+    competition_dir.mkdir()
+    (competition_dir / "train_labels.csv").write_text(
+        "image_id,ocr_text,product_name\nimg_0001,Vinamilk Flex,Vinamilk Flex\n",
+        encoding="utf-8",
+    )
+
+    assert module.find_competition_data(tmp_path) == competition_dir
+
+
+def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeypatch):
+    module = _load_runner_module()
+    data_dir = tmp_path / "the-2nd-ura-hackathon"
+    train_images = data_dir / "train_images" / "train_images"
+    train_images.mkdir(parents=True)
+    labels = [
+        ("img_0001", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0002", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0003", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0004", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0005", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0006", "Pate Ha Long", "Pate Ha Long"),
+    ]
+    (data_dir / "train_labels.csv").write_text(
+        "image_id,ocr_text,product_name\n"
+        + "\n".join(",".join(row) for row in labels)
+        + "\n",
+        encoding="utf-8",
+    )
+    for image_id, _ocr_text, _product in labels:
+        (train_images / f"{image_id}.jpg").write_text("", encoding="utf-8")
+
+    def fake_run_ocr(image_path):
+        text = "Vinamilk Flex" if "0001" in image_path.name else "Pate Ha Long"
+        return ([{"text": text, "conf": 0.9, "bbox": "[]"}], 0.25)
+
+    monkeypatch.setattr(module, "run_ocr", fake_run_ocr)
+
+    report = module.run_subset_mode(data_dir, tmp_path / "outputs", limit=2)
+
+    assert report["ok"] is True
+    assert report["status"] == "subset_success"
+    assert report["metrics"]["rows"] == 2
+    assert (tmp_path / "outputs" / "day4_kaggle_subset.csv").is_file()
+    assert (tmp_path / "outputs" / "day4_kaggle_subset_metrics.csv").is_file()
+    assert (tmp_path / "outputs" / "day4_kaggle_subset_errors.csv").is_file()
+
+
+def test_run_subset_mode_continues_after_one_ocr_failure(tmp_path):
+    module = _load_runner_module()
+    data_dir = tmp_path / "the-2nd-ura-hackathon"
+    train_images = data_dir / "train_images" / "train_images"
+    train_images.mkdir(parents=True)
+    labels = [
+        ("img_0001", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0002", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0003", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0004", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0005", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0006", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0007", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0008", "Pate Ha Long", "Pate Ha Long"),
+    ]
+    (data_dir / "train_labels.csv").write_text(
+        "image_id,ocr_text,product_name\n"
+        + "\n".join(",".join(row) for row in labels)
+        + "\n",
+        encoding="utf-8",
+    )
+    for image_id, _ocr_text, _product in labels:
+        (train_images / f"{image_id}.jpg").write_text("", encoding="utf-8")
+
+    calls = {"count": 0}
+
+    def flaky_ocr(image_path):
+        calls["count"] += 1
+        if calls["count"] == 1:
+            raise Exception(f"Image read Error: {image_path}")
+        return ([{"text": "Vinamilk Flex", "conf": 0.9, "bbox": "[]"}], 0.25)
+
+    report = module.run_subset_mode(data_dir, tmp_path / "outputs", limit=2, ocr_func=flaky_ocr)
+
+    assert report["ok"] is True
+    assert report["metrics"]["rows"] == 2
+    assert report["skipped_rows"] == 1
+    assert (tmp_path / "outputs" / "day4_kaggle_subset_skipped.csv").is_file()
+
+
+def test_run_subset_mode_retries_normalized_png_after_image_read_error(tmp_path, monkeypatch):
+    module = _load_runner_module()
+    data_dir = tmp_path / "the-2nd-ura-hackathon"
+    train_images = data_dir / "train_images" / "train_images"
+    train_images.mkdir(parents=True)
+    labels = [
+        ("img_0001", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0002", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0003", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0004", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0005", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0006", "Pate Ha Long", "Pate Ha Long"),
+    ]
+    (data_dir / "train_labels.csv").write_text(
+        "image_id,ocr_text,product_name\n"
+        + "\n".join(",".join(row) for row in labels)
+        + "\n",
+        encoding="utf-8",
+    )
+    for image_id, _ocr_text, _product in labels:
+        (train_images / f"{image_id}.jpg").write_text("", encoding="utf-8")
+
+    seen_suffixes = []
+
+    def fail_jpg_pass_png(image_path):
+        seen_suffixes.append(image_path.suffix)
+        if image_path.suffix == ".jpg":
+            raise Exception(f"Image read Error: {image_path}")
+        return ([{"text": "Vinamilk Flex", "conf": 0.9, "bbox": "[]"}], 0.25)
+
+    def fake_normalize(image_path, output_dir):
+        output_dir.mkdir(parents=True, exist_ok=True)
+        normalized = output_dir / f"{image_path.stem}.png"
+        normalized.write_text("", encoding="utf-8")
+        return normalized
+
+    monkeypatch.setattr(module, "normalize_image_for_ocr", fake_normalize)
+
+    report = module.run_subset_mode(data_dir, tmp_path / "outputs", limit=1, ocr_func=fail_jpg_pass_png)
+
+    assert report["ok"] is True
+    assert report["metrics"]["rows"] == 1
+    assert report["skipped_rows"] == 0
+    assert seen_suffixes == [".jpg", ".png"]
+
+
+def test_subset_product_catalog_filters_ambiguous_and_news_labels():
+    module = _load_runner_module()
+
+    class FakeLabels:
+        def __getitem__(self, key):
+            assert key == "product_name"
+            return FakeSeries(["NA", "BREAKING NEWS", "Pate Cột Đèn Hải Phòng", ""])
+
+    class FakeSeries:
+        def __init__(self, values):
+            self.values = values
+
+        def astype(self, _kind):
+            return self.values
+
+    catalog = module.product_catalog(FakeLabels())
+
+    assert catalog == ["Pate Cột Đèn Hải Phòng"]
+    assert module.predict_product("KÊNH7 BREAKING NEWS", catalog) == ""
 
 
 def _load_runner_module():

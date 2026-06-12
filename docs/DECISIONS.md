@@ -204,7 +204,7 @@ Decision:
 
 - Add `kaggle_kernel/` as a Kaggle CLI script kernel named `quchngcquang/ura-ocr-smoke-test`.
 - Keep the first Kaggle smoke run synthetic: generate a small image in `/kaggle/working`, run PaddleOCR, and write `kaggle_smoke_env.json` plus `kaggle_smoke_ocr.csv`.
-- Leave `competition_sources` empty until the smoke report shows `"ok": true`.
+- Leave `competition_sources` empty until the smoke report shows `"ok": true`, then attach `the-2nd-ura-hackathon`.
 - Keep `enable_internet` true for the smoke kernel so package and model downloads can be tested directly.
 
 Reason:
@@ -218,4 +218,33 @@ Consequences:
 - Kaggle smoke version 1 showed that PaddleOCR 3.7.0 rejects legacy `show_log`.
 - Kaggle smoke version 2 showed that the default CPU path can fail inside PaddlePaddle oneDNN/MKLDNN.
 - Kaggle smoke version 3 passed with `device="cpu"`, `enable_mkldnn=False`, `enable_hpi=False`, and `cpu_threads=2`.
-- The next step is to attach competition input and run the Day 4 validation subset on real train images using the smoke-tested runtime config.
+- The competition slug is `the-2nd-ura-hackathon`.
+- The next step is to run the Day 4 validation subset on real train images using the smoke-tested runtime config.
+
+## Decision 009: Make the Kaggle subset runner resilient before scaling the subset
+
+Date: 2026-06-12
+
+Context:
+
+- Kaggle kernel version 4 entered real subset mode but aborted on one image-read failure.
+- Kaggle kernel version 5 produced metrics but skipped three image-read failures.
+- Kaggle kernel version 6 converted unreadable images to RGB PNG and reduced skipped rows to zero.
+- Kaggle kernel version 7 showed that obvious catalog noise such as `NA` and `BREAKING NEWS` can dominate product F1 on tiny subsets.
+
+Decision:
+
+- Keep per-image OCR failures non-fatal in the standalone Kaggle runner.
+- Retry `Image read Error` cases by converting the image to RGB PNG under Kaggle working storage.
+- Write skipped image diagnostics to `day4_kaggle_subset_skipped.csv`.
+- Filter ambiguous short labels and news/media labels from the standalone runner catalog.
+
+Reason:
+
+- A small number of unreadable or noisy rows should not prevent collecting OCR subset metrics.
+- The runner should reflect the safer catalog direction already proven in Day 3.1, even though it is self-contained and does not import the full local package.
+
+Consequences:
+
+- First accepted real subset metrics are based on version 7: 3 rows, OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped rows 0.
+- The next subset should be larger before using metrics for tuning.

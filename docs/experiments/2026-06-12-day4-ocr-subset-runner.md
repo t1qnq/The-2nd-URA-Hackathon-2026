@@ -67,6 +67,10 @@ Observed runs:
 | 1 | COMPLETE | Failed before inference | `ValueError: Unknown argument: show_log` |
 | 2 | COMPLETE | Failed during CPU inference | `ConvertPirAttribute2RuntimeAttribute...onednn_instruction.cc` |
 | 3 | COMPLETE | Passed synthetic OCR | `ok=true`, 2 OCR rows, runtime 51.1202 seconds |
+| 4 | COMPLETE | Failed during real subset | `Image read Error: /kaggle/input/the-2nd-ura-hackathon/train_images/train_images/img_0080.jpg` |
+| 5 | COMPLETE | Produced first real metrics | rows 3, OCR CER 0.2012, product F1 0.0000, composite 0.3195, skipped 3 |
+| 6 | COMPLETE | Retried unreadable images as RGB PNG | rows 3, OCR CER 0.4253, product F1 0.0000, composite 0.2299, skipped 0 |
+| 7 | COMPLETE | Added catalog-noise filtering | rows 3, OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped 0 |
 
 Version 3 runtime config:
 
@@ -80,6 +84,51 @@ PaddleOCR(
     cpu_threads=2,
 )
 ```
+
+After version 3 passed, the kernel metadata was updated to attach:
+
+```text
+competition_sources = ["the-2nd-ura-hackathon"]
+```
+
+The runner now auto-detects `/kaggle/input/the-2nd-ura-hackathon/train_labels.csv` and runs subset mode. If the data is missing, it falls back to the synthetic smoke image.
+
+Version 4 showed that a single unreadable image can abort the whole run. The runner now catches per-image missing/read/OCR failures, records them in `day4_kaggle_subset_skipped.csv`, and continues until it reaches the requested subset limit or exhausts the sampled validation candidates.
+
+Version 6 added RGB PNG retry for `Image read Error` cases. Version 7 added a minimal standalone catalog filter that removes ambiguous short labels and news/media labels before product matching.
+
+## First Real Subset Metrics
+
+Latest accepted tiny subset run: version 7, limit 3.
+
+| Metric | Value |
+|---|---:|
+| Rows | 3 |
+| OCR CER | 0.4253 |
+| Product F1 | 0.6667 |
+| Composite score | 0.6299 |
+| Mean runtime/image | 4.9063 sec |
+| Elapsed seconds | 15.1486 |
+| Skipped rows | 0 |
+| Predicted OCR non-empty rate | 1.0000 |
+| Predicted product non-empty rate | 0.0000 |
+
+Per-row summary:
+
+| image_id | GT product | Pred product | OCR CER | Product F1 | Error type |
+|---|---|---|---:|---:|---|
+| `img_0145` | empty | empty | 0.2258 | 1.0000 | OCR error |
+| `img_0080` | Pate Cot Den Hai Phong | empty | 1.0000 | 0.0000 | OCR and product error |
+| `img_2660` | empty | empty | 0.0500 | 1.0000 | OCR error |
+
+Interpretation:
+
+| Finding | Implication |
+|---|---|
+| OCR runs on real Kaggle images with skipped rows 0 | Environment blocker is resolved for a small subset |
+| Product false positives dropped after filtering `NA`/news labels | Standalone runner now better matches the safer catalog direction from Day 3.1 |
+| `img_0080` has CER 1.0 because predicted OCR includes many product/package tokens while GT OCR is short | Need a larger subset before deciding whether to add OCR length caps, line selection, or label-style post-processing |
+| 3 rows are too few for tuning | Next run should use at least 20 rows |
 
 Latest OCR rows:
 
@@ -100,4 +149,4 @@ Latest OCR rows:
 
 ## Decision
 
-The runner and Kaggle OCR environment are ready for a real validation subset. Day 4 still does not have real OCR metrics because the successful Kaggle smoke used a synthetic image only. The next step is to attach competition input and record `outputs/day4_ocr_subset_metrics.csv`.
+The runner and Kaggle OCR environment are ready for a larger validation subset. The first 3-row metrics are recorded, but they are only a smoke-sized measurement. The next step is to increase the subset to at least 20 rows and compare metrics before tuning OCR or product logic.

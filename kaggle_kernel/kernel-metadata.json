@@ -9,7 +9,9 @@
   "enable_internet": "true",
   "machine_shape": "",
   "dataset_sources": [],
-  "competition_sources": [],
+  "competition_sources": [
+    "the-2nd-ura-hackathon"
+  ],
   "kernel_sources": [],
   "model_sources": []
 }
