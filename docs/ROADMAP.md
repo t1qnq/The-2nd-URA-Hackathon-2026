@@ -134,19 +134,28 @@ Goal: run the first image-based OCR baseline and connect it to the product extra
 
 ### Tasks
 
-- Add PaddleOCR dependency and loader.
+- [x] Add PaddleOCR dependency and loader.
 - [x] Implement OCR result schema with text, confidence, bbox, and engine.
 - [x] Implement OCR cache under ignored artifact directory.
+- [x] Add cached validation-subset runner and metric export.
 - Run PaddleOCR on a validation subset first.
-- Build `ocr_text` from OCR boxes.
-- Evaluate OCR CER, product F1, and composite score.
+- [x] Build `ocr_text` from OCR boxes.
+- [x] Add evaluation for OCR CER, product F1, and composite score.
 
 ### Acceptance criteria
 
 - [x] OCR cache can resume without recomputing completed images.
-- Runtime per image is logged.
+- [x] Runtime per image is logged by the subset runner.
 - Full pipeline score is measured on validation subset.
 - OCR failure examples are added to error analysis.
+
+Current Day 4 note:
+
+```text
+OCR subset runner is implemented and unit-tested.
+Local smoke reached PaddleOCR import but failed before inference because langchain.docstore is missing and model hosters were unavailable.
+Real OCR subset metrics are still pending.
+```
 
 ## Day 5: OCR Fallback and Post-processing
 

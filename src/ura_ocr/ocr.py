@@ -131,7 +131,8 @@ def run_paddleocr(
         from paddleocr import PaddleOCR
     except ImportError as exc:  # pragma: no cover - depends on optional OCR install
         raise ImportError(
-            "PaddleOCR is not installed. Install project requirements or run the Kaggle setup cell."
+            f"PaddleOCR import failed: {exc}. "
+            "Install project requirements or run the Kaggle setup cell, including optional transitive dependencies."
         ) from exc
 
     import time

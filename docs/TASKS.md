@@ -4,12 +4,11 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Add PaddleOCR subset runner on top of the new OCR cache primitives.
+- Run the cached PaddleOCR validation subset in Kaggle or a prepared local OCR environment and record metrics.
 
 ## Next
 
-- Run a small validation subset before full OCR inference.
-- Measure OCR CER, product F1, composite score, runtime, and cache hit rate.
+- Inspect OCR subset CER, product F1, composite score, runtime, and cache hit rate once PaddleOCR can import and load models.
 - Save OCR subset metrics and error examples under ignored `outputs/`.
 - Document the first OCR subset result.
 

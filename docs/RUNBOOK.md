@@ -112,6 +112,40 @@ ocr_cache/<engine>/<image_id>.<engine>.<config_hash>.json
 
 The next Day 4 command will run PaddleOCR on a small validation subset and reuse these cache files on reruns.
 
+## Run Day 4 OCR validation subset
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_ocr_subset.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/run_ocr_subset.sh
+```
+
+Generated files are ignored by git:
+
+```text
+outputs/day4_ocr_subset.csv
+outputs/day4_ocr_subset_metrics.csv
+outputs/day4_ocr_subset_errors.csv
+ocr_cache/
+```
+
+The first uncached run may download or initialize PaddleOCR models and can be slow. Reruns should reuse `ocr_cache/` and report a higher cache hit rate.
+
+### Local PaddleOCR import failure
+
+If the command fails before inference with a message like:
+
+```text
+No module named 'langchain.docstore'
+No model hoster is available
+```
+
+then the runner is working but the local OCR environment is incomplete. Use Kaggle after the setup cell, or prepare a local environment where PaddleOCR/PaddleX can import and model weights are already available.
+
 ## Lint context
 
 ```bash
