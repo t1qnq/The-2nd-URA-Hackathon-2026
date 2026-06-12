@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Day 1 data foundation has been implemented on branch `codex/day1-foundation`.
-- The next decision is whether to continue into Day 2 oracle product baselines.
+- Day 2 oracle product baselines are implemented on branch `codex/day1-foundation`.
+- The next sprint is Day 3 candidate generation and fuzzy-threshold tuning.
 
 ## Recently completed
 
@@ -25,22 +25,28 @@ Last updated: 2026-06-12
 - Added pytest coverage for Day 1 behavior.
 - Added `scripts/day1_check.ps1` and `scripts/day1_check.sh`.
 - Ran Day 1 data check: train rows 4,892, test rows 2,006, train images 4,892, test images 2,006, unique non-empty products 495.
+- Added text normalization, product catalog, rule/catalog predictors, validation split, and oracle evaluation modules.
+- Added `scripts/run_oracle_baseline.ps1` and `scripts/run_oracle_baseline.sh`.
+- Ran the Day 2 oracle experiment on 978 validation rows.
+- Best Day 2 product F1 is 0.6025 from `catalog_only` and `rule_plus_catalog`.
+- Saved the experiment record at `docs/experiments/2026-06-12-day2-oracle-baselines.md`.
 
 ## Open issues
 
 - No final Kaggle pipeline has been implemented yet.
-- No local validation results or leaderboard score are recorded yet.
+- No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
-- Product extraction logic has not started yet.
 - OCR has not started yet.
+- Candidate recall@1/@5 has not been measured.
+- False positives remain high: 72.39% predicted non-empty versus 60.94% ground truth.
 
 ## Next recommended steps
 
-1. Commit the Day 1 sprint boundary after final verification.
-2. Start Day 2: oracle product extraction from ground-truth `ocr_text`.
-3. Build product catalog and text normalization.
-4. Compare rule-only, catalog-only, and rule plus catalog baselines.
-5. Save the first validation error-analysis output under ignored `outputs/`.
+1. Complete final verification and commit the Day 2 sprint boundary.
+2. Start Day 3 with threshold sweeps at 80, 85, 90, 92, and 95.
+3. Measure candidate recall@1 and recall@5.
+4. Analyze false positives, partial overlaps, catalog misses, and overlong predictions.
+5. Preserve 0.6025 as the minimum product F1 baseline for Day 3 changes.
 
 ## Notes for Codex
 

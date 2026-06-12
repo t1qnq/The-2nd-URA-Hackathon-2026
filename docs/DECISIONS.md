@@ -75,3 +75,29 @@ Consequences:
 
 - Any future data loader should include `data/raw/` in its search paths.
 - Do not move competition data back to the project root.
+
+## Decision 004: Use catalog-first oracle extraction before OCR
+
+Date: 2026-06-12
+
+Context:
+
+- The competition metric gives `product_name` 60% of the score.
+- Day 2 oracle validation showed `catalog_only` product F1 0.6025 versus 0.4090 for the initial rule baseline.
+- Letting rules override a valid catalog match reduced validation quality.
+
+Decision:
+
+- Prefer an accepted catalog prediction over the initial rule prediction.
+- Use rules only when catalog prediction is empty.
+- Check exact catalog substrings before fuzzy matching.
+- Cap fuzzy candidates and keep a fast local fallback when RapidFuzz is unavailable.
+
+Reason:
+
+- This preserves the stronger validation baseline and keeps iteration fast enough for repeated threshold experiments.
+
+Consequences:
+
+- Day 3 should focus on candidate recall, threshold sweeps, false-positive control, and partial-overlap analysis.
+- Rules must demonstrate validation improvement before they can override catalog predictions.

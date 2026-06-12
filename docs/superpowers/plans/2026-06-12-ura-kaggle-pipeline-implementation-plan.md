@@ -913,5 +913,5 @@ Spec coverage:
 - PRD notebook hardening maps to Task 7.
 - Daily sprint tracking maps to Task 8.
 
-Day 1 execution has started and the data foundation is implemented on branch `codex/day1-foundation`.
-Day 2 should start with product catalog and oracle product baselines.
+Day 1 data foundation and Day 2 oracle product baselines are implemented on branch `codex/day1-foundation`.
+The best Day 2 product F1 is 0.6025. Day 3 should measure candidate recall and tune fuzzy thresholds.

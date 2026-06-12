@@ -1,8 +1,8 @@
 # URA Hackathon OCR Product Extraction
 
-This workspace contains the early research, design, and starter notebook for a Kaggle solution to The 2nd URA Hackathon 2026 OCR and product name extraction task.
+This workspace contains the research, implementation, and starter notebook for a Kaggle solution to The 2nd URA Hackathon 2026 OCR and product name extraction task.
 
-The project is currently in the setup and design stage. The intended core solution is:
+The project has completed the Day 1 data foundation and Day 2 oracle product baselines. The intended core solution is:
 
 ```text
 PaddleOCR primary
@@ -24,7 +24,8 @@ PaddleOCR primary
 - `docs/ROADMAP.md`: day-by-day sprint plan.
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`: accepted solution design.
 - `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`: task-level implementation plan.
-- `src/ura_ocr/`: Day 1 package for paths, data loading, metrics, submission validation, and data checks.
+- `src/ura_ocr/`: implementation package for data, metrics, validation, text normalization, catalog matching, and oracle evaluation.
+- `docs/experiments/2026-06-12-day2-oracle-baselines.md`: latest reproducible product baseline results.
 - `docs/`: living project context for future Codex sessions.
 
 ## Quick start
@@ -45,6 +46,12 @@ Run Day 1 data foundation check:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/day1_check.ps1
+```
+
+Run Day 2 oracle product baselines:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_oracle_baseline.ps1
 ```
 
 Lint context docs:
@@ -69,10 +76,10 @@ See `data/README.md` for the expected layout. If a `.crdownload` file exists, tr
 
 ## Next milestone
 
-Continue with Day 2 of the Kaggle pipeline plan:
+Continue with Day 3 of the Kaggle pipeline plan:
 
-1. build train-label catalog,
-2. implement text normalization,
-3. compare oracle product baselines on ground-truth OCR,
-4. record product F1 and error categories,
-5. keep OCR work deferred until oracle extraction is measured.
+1. measure candidate recall@1 and recall@5,
+2. sweep fuzzy thresholds,
+3. reduce false positives and partial overlaps,
+4. preserve or improve the 0.6025 product F1 baseline,
+5. keep OCR work deferred until product extraction stabilizes.

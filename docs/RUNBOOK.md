@@ -42,6 +42,28 @@ bash scripts/day1_check.sh
 
 This loads `data/raw/`, validates CSV schemas, and reports row counts, image counts, and label fill rates.
 
+## Run Day 2 oracle product baselines
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_oracle_baseline.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/run_oracle_baseline.sh
+```
+
+Generated files are ignored by git:
+
+```text
+outputs/oracle_baseline.csv
+outputs/oracle_baseline_metrics.csv
+outputs/oracle_baseline_errors.csv
+```
+
+The reproducible configuration and latest metrics are documented in `docs/experiments/2026-06-12-day2-oracle-baselines.md`.
+
 ## Lint context
 
 ```bash

@@ -41,20 +41,32 @@ Goal: measure product extraction quality when OCR is perfect by using `train_lab
 
 ### Tasks
 
-- Create catalog builder from `train_labels.csv`.
-- Implement text normalization utilities.
-- Implement rule-only product baseline.
-- Implement catalog-only fuzzy baseline.
-- Implement rule plus catalog correction.
-- Create validation split.
-- Create oracle evaluation output.
+- [x] Create catalog builder from `train_labels.csv`.
+- [x] Implement text normalization utilities.
+- [x] Implement rule-only product baseline.
+- [x] Implement catalog-only fuzzy baseline.
+- [x] Implement rule plus catalog correction.
+- [x] Create validation split.
+- [x] Create oracle evaluation output.
 
 ### Acceptance criteria
 
-- Report product F1 for all three oracle baselines.
-- Report fill-rate behavior for empty/non-empty product labels.
-- Save error analysis for validation split.
-- Identify top 5 failure categories.
+- [x] Report product F1 for all three oracle baselines.
+- [x] Report fill-rate behavior for empty/non-empty product labels.
+- [x] Save error analysis for validation split.
+- [x] Identify all observed failure categories.
+
+Day 2 result:
+
+```text
+rule_only product F1: 0.4090
+catalog_only product F1: 0.6025
+rule_plus_catalog product F1: 0.6025
+validation rows: 978
+observed errors: partial_overlap 218, false_positive 145, wrong_product 112, missed_product 33
+```
+
+Detailed record: `docs/experiments/2026-06-12-day2-oracle-baselines.md`.
 
 ## Day 3: Candidate Generation and Fuzzy Tuning
 
@@ -177,7 +189,8 @@ Current status:
 
 ```text
 Day 1 implemented on branch codex/day1-foundation.
-Day 2 not started.
+Day 2 implemented; best oracle product F1 is 0.6025.
+Day 3 not started.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.
