@@ -167,7 +167,10 @@ Goal: improve OCR only where it helps enough to justify runtime.
 
 ### Tasks
 
-- Add OCR quality signals: box count, char count, mean confidence, product signal.
+- [x] Add OCR quality signals: box count, char count, mean confidence, product signal.
+- [x] Add deterministic OCR text-cap post-processing.
+- [x] Run no-cap and 300/400/450/500-character offline ablation.
+- [ ] Confirm the accepted 500-character cap on the same Kaggle subset.
 - Add PaddleOCR upscale fallback trigger.
 - Optionally add EasyOCR fallback trigger.
 - Add duplicate text merge.
@@ -176,10 +179,11 @@ Goal: improve OCR only where it helps enough to justify runtime.
 
 ### Acceptance criteria
 
-- Fallback activation rate is logged.
-- Runtime impact is logged.
-- Fallback is kept only if validation score improves.
-- Reading-order/postprocess changes do not damage `ocr_text` CER.
+- [x] Post-processing activation rate is logged: 0.15.
+- [x] Offline composite improves from 0.4409 to 0.4747.
+- [x] Product F1 remains within the acceptance gate and improves to 0.4896.
+- [ ] Kaggle confirmation reproduces the accepted rule on the same 20 rows.
+- [ ] Any later fallback is kept only if validation score improves enough to justify runtime.
 
 ## Day 6: Optional Ranker and Final Tuning
 
@@ -246,7 +250,7 @@ Day 2 implemented; best oracle product F1 is 0.6025.
 Day 3.1 implemented; the current best oracle product F1 is 0.6696 with RapidFuzz.
 Brand windows are available but disabled by ablation.
 Day 4 PaddleOCR baseline is measured on 20 Kaggle validation rows.
-Day 5 OCR diagnostics and post-processing are next.
+Day 5 offline OCR post-processing accepted cap_500; Kaggle confirmation is next.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.

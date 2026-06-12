@@ -135,7 +135,7 @@ git commit -m "fix: isolate pytest temp directories"
 - Create: `src/ura_ocr/ocr_postprocess.py`
 - Create: `tests/test_ocr_postprocess.py`
 
-- [ ] **Step 1: Write failing tests for diagnostics and cap behavior**
+- [x] **Step 1: Write failing tests for diagnostics and cap behavior**
 
 Create `tests/test_ocr_postprocess.py`:
 
@@ -183,7 +183,7 @@ def test_apply_conditional_text_cap_truncates_long_text():
     assert result.output_chars == 499
 ```
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run:
 
@@ -194,7 +194,7 @@ python -m pytest tests/test_ocr_postprocess.py -q --basetemp outputs/pytest-post
 
 Expected: collection fails with `ModuleNotFoundError: No module named 'ura_ocr.ocr_postprocess'`.
 
-- [ ] **Step 3: Implement the pure module**
+- [x] **Step 3: Implement the pure module**
 
 Create `src/ura_ocr/ocr_postprocess.py`:
 
@@ -266,7 +266,7 @@ def apply_conditional_text_cap(text: object, max_chars: int = 500) -> OcrPostpro
     )
 ```
 
-- [ ] **Step 4: Run tests and verify GREEN**
+- [x] **Step 4: Run tests and verify GREEN**
 
 Run:
 
@@ -277,7 +277,7 @@ python -m pytest tests/test_ocr_postprocess.py -q --basetemp outputs/pytest-post
 
 Expected: `4 passed`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add src/ura_ocr/ocr_postprocess.py tests/test_ocr_postprocess.py
@@ -291,7 +291,7 @@ git commit -m "feat: add OCR text postprocessing"
 - Create: `src/ura_ocr/ocr_postprocess_experiment.py`
 - Create: `tests/test_ocr_postprocess_experiment.py`
 
-- [ ] **Step 1: Write failing tests for schema, baseline parity, scoring, and gates**
+- [x] **Step 1: Write failing tests for schema, baseline parity, scoring, and gates**
 
 Create `tests/test_ocr_postprocess_experiment.py` with deterministic fake product logic:
 
@@ -307,11 +307,12 @@ from ura_ocr.ocr_postprocess_experiment import (
 
 
 def _predictions():
+    long_prediction = "MILK " + "x" * 600
     return pd.DataFrame(
         {
             "image_id": ["short_a", "short_b", "long"],
-            "gt_ocr": ["MILK", "MILK", "MILK"],
-            "pred_ocr": ["MILK", "MILK", "MILK " + "x" * 600],
+            "gt_ocr": ["MILK", "MILK", long_prediction[:500]],
+            "pred_ocr": ["MILK", "MILK", long_prediction],
             "gt_product": ["Milk", "Milk", "Milk"],
             "pred_product": ["Milk", "Milk", "Milk"],
             "runtime_sec": [1.0, 1.0, 2.0],
@@ -378,7 +379,7 @@ def test_expected_baseline_metrics_must_match():
         )
 ```
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run:
 
@@ -389,7 +390,7 @@ python -m pytest tests/test_ocr_postprocess_experiment.py -q --basetemp outputs/
 
 Expected: collection fails because `ura_ocr.ocr_postprocess_experiment` does not exist.
 
-- [ ] **Step 3: Implement the experiment data types and input validation**
+- [x] **Step 3: Implement the experiment data types and input validation**
 
 Create `src/ura_ocr/ocr_postprocess_experiment.py` with these public types and constants:
 
@@ -457,7 +458,7 @@ def _composite(product_f1: float, ocr_cer: float) -> float:
     return round(0.6 * product_f1 + 0.4 * (1.0 - ocr_cer), 4)
 ```
 
-- [ ] **Step 4: Implement variant generation, parity, metrics, and gates**
+- [x] **Step 4: Implement variant generation, parity, metrics, and gates**
 
 Implement `run_postprocess_experiment` with this exact contract:
 
@@ -515,7 +516,7 @@ accepted = (
 
 The `no_cap` row must always have `accepted=False` and `rejection_reason="baseline"`. Rejected variants must list failed gate names joined by commas.
 
-- [ ] **Step 5: Run experiment tests and verify GREEN**
+- [x] **Step 5: Run experiment tests and verify GREEN**
 
 Run:
 
@@ -526,7 +527,7 @@ python -m pytest tests/test_ocr_postprocess_experiment.py -q --basetemp outputs/
 
 Expected: all experiment tests pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add src/ura_ocr/ocr_postprocess_experiment.py tests/test_ocr_postprocess_experiment.py
@@ -543,7 +544,7 @@ git commit -m "feat: add OCR postprocess experiment"
 - Create: `scripts/run_ocr_postprocess.sh`
 - Modify: `scripts/validate_setup.py`
 
-- [ ] **Step 1: Write failing adapter and artifact tests**
+- [x] **Step 1: Write failing adapter and artifact tests**
 
 Add tests that create a fake runner module and temporary labels:
 
@@ -595,7 +596,7 @@ def test_write_experiment_outputs_creates_four_artifacts(tmp_path):
     assert paths.report.is_file()
 ```
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run:
 
@@ -606,7 +607,7 @@ python -m pytest tests/test_ocr_postprocess_experiment.py -q --basetemp outputs/
 
 Expected: imports fail for `build_version8_context` and `write_experiment_outputs`.
 
-- [ ] **Step 3: Implement the version 8 context adapter**
+- [x] **Step 3: Implement the version 8 context adapter**
 
 Add:
 
@@ -639,7 +640,7 @@ def build_version8_context(labels, predictions, runner_module):
     return catalog, runner_module.predict_product
 ```
 
-- [ ] **Step 4: Implement artifact paths, JSON report, and CLI**
+- [x] **Step 4: Implement artifact paths, JSON report, and CLI**
 
 Add an `ExperimentOutputPaths` dataclass, `write_experiment_outputs`, and `main()` with defaults:
 
@@ -675,7 +676,7 @@ Pass this tracked expectation from the CLI:
 BaselineExpectation(ocr_cer=0.6196, product_f1=0.4813, composite_score=0.4409)
 ```
 
-- [ ] **Step 5: Add platform scripts and setup inventory**
+- [x] **Step 5: Add platform scripts and setup inventory**
 
 Create `scripts/run_ocr_postprocess.ps1`:
 
@@ -696,7 +697,7 @@ python -m ura_ocr.ocr_postprocess_experiment
 
 Add the new modules, tests, and scripts to `REQUIRED_FILES` in `scripts/validate_setup.py`.
 
-- [ ] **Step 6: Verify tests and CLI help**
+- [x] **Step 6: Verify tests and CLI help**
 
 Run:
 
@@ -709,7 +710,7 @@ python scripts/validate_setup.py
 
 Expected: tests pass, help exits 0, and setup validation passes.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```powershell
 git add src/ura_ocr/ocr_postprocess_experiment.py tests/test_ocr_postprocess_experiment.py scripts/run_ocr_postprocess.ps1 scripts/run_ocr_postprocess.sh scripts/validate_setup.py
@@ -726,7 +727,7 @@ git commit -m "feat: add Day 5 ablation runner"
 - Modify: `docs/RUNBOOK.md`
 - Modify: `docs/TASKS.md`
 
-- [ ] **Step 1: Run the tracked experiment**
+- [x] **Step 1: Run the tracked experiment**
 
 Run:
 
@@ -745,7 +746,7 @@ outputs/day5_ocr_postprocess_report.json
 
 Expected directional winner from the discovery sweep: `cap_500`, approximately CER 0.5478, product F1 0.4896, composite 0.4747, activation rate 0.15. Treat the generated report as authoritative.
 
-- [ ] **Step 2: Inspect baseline parity and winner**
+- [x] **Step 2: Inspect baseline parity and winner**
 
 Run:
 
@@ -760,7 +761,7 @@ Import-Csv outputs\day5_ocr_postprocess_rows.csv |
 
 Expected: `no_cap` matches version 8 anchors and `accepted_setting` is exactly `cap_500`. If it is not `cap_500`, stop before Task 6, record the observed result, and revise the approved design/plan rather than integrating an unreviewed rule.
 
-- [ ] **Step 3: Write the experiment record**
+- [x] **Step 3: Write the experiment record**
 
 Create `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md` with:
 
@@ -771,7 +772,7 @@ Create `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md` with:
 - limitations of a 20-row subset,
 - explicit decision: proceed to Kaggle confirmation or reject the cap.
 
-- [ ] **Step 4: Synchronize status docs**
+- [x] **Step 4: Synchronize status docs**
 
 Update:
 
@@ -780,7 +781,7 @@ Update:
 - `docs/RUNBOOK.md`: add the exact command and artifact table.
 - `docs/TASKS.md`: move Kaggle parity integration to Now only if a setting is accepted.
 
-- [ ] **Step 5: Verify docs and ignored artifacts**
+- [x] **Step 5: Verify docs and ignored artifacts**
 
 Run:
 
@@ -791,7 +792,7 @@ git status --short --ignored=matching outputs
 
 Expected: lint passes and runtime artifacts appear only as `!! outputs/`.
 
-- [ ] **Step 6: Commit tracked experiment documentation**
+- [x] **Step 6: Commit tracked experiment documentation**
 
 ```powershell
 git add docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md docs/CURRENT_STATE.md docs/ROADMAP.md docs/RUNBOOK.md docs/TASKS.md
@@ -808,7 +809,7 @@ Proceed only when `outputs/day5_ocr_postprocess_report.json` reports `accepted_s
 - Modify: `tests/test_kaggle_kernel.py`
 - Modify: `tests/test_ocr_postprocess.py`
 
-- [ ] **Step 1: Write failing package/kernel parity tests**
+- [x] **Step 1: Write failing package/kernel parity tests**
 
 Add to `tests/test_kaggle_kernel.py`:
 
@@ -838,7 +839,7 @@ assert predictions.loc[0, "pred_chars"] <= 500
 assert bool(predictions.loc[0, "postprocess_activated"]) is True
 ```
 
-- [ ] **Step 2: Run tests and verify RED**
+- [x] **Step 2: Run tests and verify RED**
 
 Run:
 
@@ -849,7 +850,7 @@ python -m pytest tests/test_kaggle_kernel.py -q --basetemp outputs/pytest-kaggle
 
 Expected: FAIL because the standalone runner has no cap helper or diagnostic columns.
 
-- [ ] **Step 3: Add the standalone parity helper**
+- [x] **Step 3: Add the standalone parity helper**
 
 Add to `kaggle_kernel/run_ura_pipeline.py`:
 
@@ -872,7 +873,7 @@ def apply_conditional_text_cap(text: object, max_chars: int = DEFAULT_OCR_TEXT_C
     }
 ```
 
-- [ ] **Step 4: Apply the cap before product prediction and scoring**
+- [x] **Step 4: Apply the cap before product prediction and scoring**
 
 In `run_subset_mode`, replace the direct `pred_ocr = build_text(ocr_rows)` flow with:
 
@@ -903,7 +904,7 @@ Add aggregate metrics:
 "mean_pred_chars": round(float(predictions["pred_chars"].mean()), 4),
 ```
 
-- [ ] **Step 5: Run parity and full tests**
+- [x] **Step 5: Run parity and full tests**
 
 Run:
 
@@ -915,7 +916,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 
 Expected: all tests pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```powershell
 git add kaggle_kernel/run_ura_pipeline.py tests/test_kaggle_kernel.py tests/test_ocr_postprocess.py

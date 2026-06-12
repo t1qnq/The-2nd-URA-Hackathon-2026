@@ -26,7 +26,7 @@ Kaggle install:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 ```
 
-This checks required project files, notebook JSON, and the full unit-test suite. Pytest uses `outputs/pytest-tmp` and disables its cache provider so Windows temp/cache permission issues do not block tests.
+This checks required project files, notebook JSON, and the full unit-test suite. Pytest uses a unique `outputs/pytest-tmp-<id>` directory per run and disables its cache provider so stale Windows temp/cache locks do not block tests.
 
 ## Run Day 1 data foundation check
 
@@ -229,6 +229,31 @@ the-2nd-ura-hackathon
 The tracked default subset limit is 20 images. Override it with `URA_OCR_SUBSET_LIMIT` only for an explicitly named experiment.
 
 If `kaggle kernels output` prints a Windows `charmap` codec error after listing downloaded files, inspect the files directly. In the observed run, the files were downloaded successfully despite the CLI process returning a non-zero exit code.
+
+## Run Day 5 OCR text-cap ablation
+
+This experiment reuses the fixed version 8 CSV and does not invoke PaddleOCR:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_ocr_postprocess.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/run_ocr_postprocess.sh
+```
+
+Generated files are ignored by Git:
+
+| File | Meaning |
+|---|---|
+| `outputs/day5_ocr_postprocess_rows.csv` | Row-level no-cap and cap predictions |
+| `outputs/day5_ocr_postprocess_metrics.csv` | Metrics and acceptance gates for every setting |
+| `outputs/day5_ocr_postprocess_errors.csv` | Non-perfect OCR/product rows |
+| `outputs/day5_ocr_postprocess_report.json` | Machine-readable winner and artifact paths |
+
+The tracked command requires exact version 8 baseline parity before evaluating variants. The accepted offline result is `cap_500`, with OCR CER 0.5478, Product F1 0.4896, and composite 0.4747. See `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
 
 ## Lint context
 

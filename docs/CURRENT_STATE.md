@@ -9,6 +9,8 @@ Last updated: 2026-06-13
 - Day 5 direction A is approved: run OCR post-processing ablations offline before changing the Kaggle kernel.
 - The written design at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` is approved.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
+- The tracked offline ablation accepted `cap_500`: OCR CER 0.5478, Product F1 0.4896, and composite 0.4747 on the same 20 rows.
+- The next gate is parity-tested integration and one Kaggle confirmation run; no full-test inference should start yet.
 
 ## Recently completed
 
@@ -80,6 +82,11 @@ Last updated: 2026-06-13
 - Recorded the 20-row error distribution: 12 OCR-and-product errors, 7 OCR-only errors, and 1 fully correct row.
 - Confirmed long document/table images with 74-75 OCR boxes can take 31-57 seconds and often have CER 1.0.
 - Made the test scripts use `outputs/pytest-tmp` and disable pytest's cache provider because the Windows default pytest temp/cache directories are inaccessible.
+- Made each test run use a unique project-local pytest temp directory to avoid stale Windows locks.
+- Added pure OCR diagnostics and conditional text-cap helpers with no OCR-engine or data dependency.
+- Added a reproducible offline post-processing runner that requires exact version 8 product and metric parity.
+- Ran the fixed cap sweep; `cap_500` improved composite from 0.4409 to 0.4747 and activated on 3 of 20 rows.
+- Recorded the Day 5 offline result at `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
 
 ## Open issues
 
@@ -97,10 +104,10 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Execute the Day 5 implementation plan task by task with TDD.
-2. Implement diagnostics and the offline cap ablation runner.
-3. Require exact version 8 baseline parity before accepting a variant.
-4. Re-run the same 20-row Kaggle subset only if an offline variant passes every acceptance gate.
+1. Add package/standalone parity tests for the accepted 500-character cap.
+2. Apply the rule before product prediction and metric scoring in the Kaggle runner.
+3. Re-run the same 20-row Kaggle subset and compare it with version 8.
+4. Record the durable decision only after remote confirmation.
 5. Keep ranker and fallback OCR work deferred until this post-processing hypothesis is resolved.
 
 ## Notes for Codex

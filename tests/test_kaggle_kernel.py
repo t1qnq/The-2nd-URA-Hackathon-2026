@@ -5,6 +5,10 @@ import sys
 from types import ModuleType
 from pathlib import Path
 
+import pandas as pd
+
+from ura_ocr.ocr_postprocess import apply_conditional_text_cap
+
 
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL_DIR = ROOT / "kaggle_kernel"
@@ -118,6 +122,20 @@ def test_default_subset_limit_tracks_next_day4_baseline_size():
     assert module.DEFAULT_SUBSET_LIMIT == 20
 
 
+def test_kaggle_text_cap_matches_package_behavior():
+    module = _load_runner_module()
+    for text in ["short", "a" * 500, "a" * 500 + " tail"]:
+        package = apply_conditional_text_cap(text, max_chars=500)
+        kernel = module.apply_conditional_text_cap(text, max_chars=500)
+        assert kernel == {
+            "text": package.text,
+            "activated": package.activated,
+            "reason": package.reason,
+            "original_chars": package.original_chars,
+            "output_chars": package.output_chars,
+        }
+
+
 def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeypatch):
     module = _load_runner_module()
     data_dir = tmp_path / "the-2nd-ura-hackathon"
@@ -141,7 +159,7 @@ def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeyp
         (train_images / f"{image_id}.jpg").write_text("", encoding="utf-8")
 
     def fake_run_ocr(image_path):
-        text = "Vinamilk Flex" if "0001" in image_path.name else "Pate Ha Long"
+        text = "Vinamilk Flex " + "x" * 600
         return ([{"text": text, "conf": 0.9, "bbox": "[]"}], 0.25)
 
     monkeypatch.setattr(module, "run_ocr", fake_run_ocr)
@@ -154,6 +172,10 @@ def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeyp
     assert (tmp_path / "outputs" / "day4_kaggle_subset.csv").is_file()
     assert (tmp_path / "outputs" / "day4_kaggle_subset_metrics.csv").is_file()
     assert (tmp_path / "outputs" / "day4_kaggle_subset_errors.csv").is_file()
+    predictions = pd.read_csv(tmp_path / "outputs" / "day4_kaggle_subset.csv")
+    assert predictions.loc[0, "raw_pred_chars"] > 500
+    assert predictions.loc[0, "pred_chars"] <= 500
+    assert bool(predictions.loc[0, "postprocess_activated"]) is True
 
 
 def test_run_subset_mode_continues_after_one_ocr_failure(tmp_path):

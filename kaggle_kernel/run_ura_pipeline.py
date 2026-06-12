@@ -25,6 +25,7 @@ SUBSET_ERRORS_PATH = OUTPUT_DIR / "day4_kaggle_subset_errors.csv"
 SUBSET_SKIPPED_PATH = OUTPUT_DIR / "day4_kaggle_subset_skipped.csv"
 SUBSET_REPORT_PATH = OUTPUT_DIR / "day4_kaggle_subset_report.json"
 DEFAULT_SUBSET_LIMIT = int(os.environ.get("URA_OCR_SUBSET_LIMIT", "20"))
+DEFAULT_OCR_TEXT_CAP = 500
 NOISY_PRODUCT_KEYWORDS = {
     "breaking",
     "news",
@@ -317,13 +318,20 @@ def run_subset_mode(
                     }
                 )
                 continue
-        pred_ocr = build_text(ocr_rows)
+        raw_pred_ocr = build_text(ocr_rows)
+        postprocess = apply_conditional_text_cap(raw_pred_ocr)
+        pred_ocr = str(postprocess["text"])
         pred_product = predict_product(pred_ocr, catalog)
         row = {
             "image_id": image_id,
             "image_path": str(image_path),
             "gt_ocr": str(item.ocr_text),
+            "raw_pred_ocr": raw_pred_ocr,
             "pred_ocr": pred_ocr,
+            "raw_pred_chars": int(postprocess["original_chars"]),
+            "pred_chars": int(postprocess["output_chars"]),
+            "postprocess_activated": bool(postprocess["activated"]),
+            "postprocess_reason": str(postprocess["reason"]),
             "gt_product": str(item.product_name),
             "pred_product": pred_product,
             "ocr_cer": round(cer(str(item.ocr_text), pred_ocr), 4),
@@ -440,6 +448,9 @@ def subset_metrics(predictions, elapsed_sec: float) -> dict[str, object]:
             "elapsed_sec": round(elapsed_sec, 4),
             "pred_ocr_non_empty_rate": 0.0,
             "pred_product_non_empty_rate": 0.0,
+            "postprocess_activation_rate": 0.0,
+            "mean_raw_pred_chars": 0.0,
+            "mean_pred_chars": 0.0,
         }
     ocr_cer = float(predictions["ocr_cer"].mean())
     product_f1 = float(predictions["product_f1"].mean())
@@ -458,6 +469,15 @@ def subset_metrics(predictions, elapsed_sec: float) -> dict[str, object]:
             float((predictions["pred_product"].astype(str).str.strip() != "").mean()),
             4,
         ),
+        "postprocess_activation_rate": round(
+            float(predictions["postprocess_activated"].mean()),
+            4,
+        ),
+        "mean_raw_pred_chars": round(
+            float(predictions["raw_pred_chars"].mean()),
+            4,
+        ),
+        "mean_pred_chars": round(float(predictions["pred_chars"].mean()), 4),
     }
 
 
@@ -472,6 +492,24 @@ def mean_confidence(rows: list[dict[str, object]]) -> float:
 
 def clean_text(value: object) -> str:
     return re.sub(r"\s+", " ", str(value)).strip()
+
+
+def apply_conditional_text_cap(
+    text: object,
+    max_chars: int = DEFAULT_OCR_TEXT_CAP,
+) -> dict[str, object]:
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+    cleaned = clean_text("" if text is None else text)
+    capped = cleaned[:max_chars].rstrip()
+    activated = len(cleaned) > max_chars
+    return {
+        "text": capped,
+        "activated": activated,
+        "reason": f"char_cap_{max_chars}" if activated else "unchanged",
+        "original_chars": len(cleaned),
+        "output_chars": len(capped),
+    }
 
 
 def normalize_key(value: object) -> str:
