@@ -24,7 +24,7 @@ PaddleOCR primary
 - `docs/ROADMAP.md`: day-by-day sprint plan.
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`: accepted solution design.
 - `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`: task-level implementation plan.
-- `src/ura_ocr/`: implementation package for data, metrics, validation, text normalization, catalog matching, and oracle evaluation.
+- `src/ura_ocr/`: implementation package for data, metrics, validation, text normalization, catalog matching, oracle evaluation, OCR schema, and OCR cache primitives.
 - `docs/experiments/2026-06-12-day2-oracle-baselines.md`: latest reproducible product baseline results.
 - `docs/experiments/2026-06-12-day3-candidate-thresholds.md`: candidate recall, threshold sweep, and rejected ablation.
 - `docs/experiments/2026-06-12-day3-1-catalog-quality.md`: token boundaries, catalog-quality filtering, source recall, and brand-window ablation.

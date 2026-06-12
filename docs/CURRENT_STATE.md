@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Day 3.1 catalog-quality and safe-matching work is implemented on branch `codex/day1-foundation`.
-- The next sprint is Day 4 cached PaddleOCR validation on a subset.
+- Day 4 OCR cache foundation is in progress on branch `codex/day1-foundation`.
+- OCR schema and cache primitives are implemented; the next step is a PaddleOCR validation subset runner.
 
 ## Recently completed
 
@@ -47,6 +47,10 @@ Last updated: 2026-06-12
 - Catalog-only and rule-plus-catalog F1 improved from 0.6025 to 0.6696.
 - False positives decreased from 145 to 78, and overlong predictions decreased from 31 to 5.
 - Saved the Day 3.1 record at `docs/experiments/2026-06-12-day3-1-catalog-quality.md`.
+- Added `OcrBox` and `OcrResult` schema with normalized text, bbox centers, `ocr_text`, and quality summary.
+- Added JSON OCR cache helpers under ignored `ocr_cache/` with cache-hit resume behavior.
+- Added a lazy PaddleOCR wrapper so unit tests and local docs do not require importing the heavy OCR package at import time.
+- Added tests for OCR schema, text ordering, quality summary, cache paths, cache round-trip, and cache resume.
 
 ## Open issues
 
@@ -54,16 +58,17 @@ Last updated: 2026-06-12
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
 - OCR has not started yet.
+- No PaddleOCR validation subset has been run yet.
 - False positives remain meaningful: 63.80% predicted non-empty versus 60.94% ground truth.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
 - Remaining false positives include broad category labels and news/media entities that are valid catalog tokens but not the target product.
 
 ## Next recommended steps
 
-1. Implement OCR result schema and ignored cache storage.
-2. Add a Kaggle-compatible PaddleOCR adapter with lazy imports.
-3. Run PaddleOCR on a small validation subset before full validation.
-4. Measure CER, product F1, composite score, runtime, and cache-resume behavior.
+1. Add a Day 4 script for PaddleOCR subset inference with cache reuse.
+2. Run PaddleOCR on a small validation subset before full validation.
+3. Measure CER, product F1, composite score, runtime, and cache hit rate.
+4. Save the first OCR subset metrics and error examples under `outputs/`.
 5. Keep product experiments independent from OCR post-processing.
 
 ## Notes for Codex

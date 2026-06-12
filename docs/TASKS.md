@@ -4,15 +4,14 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Start Day 4 cached OCR baseline work.
+- Add PaddleOCR subset runner on top of the new OCR cache primitives.
 
 ## Next
 
-- Add OCR result schema with text, confidence, bbox, and engine.
-- Add ignored OCR cache with resume behavior.
-- Add PaddleOCR adapter with Kaggle-compatible lazy import.
 - Run a small validation subset before full OCR inference.
 - Measure OCR CER, product F1, composite score, runtime, and cache hit rate.
+- Save OCR subset metrics and error examples under ignored `outputs/`.
+- Document the first OCR subset result.
 
 ## Later
 

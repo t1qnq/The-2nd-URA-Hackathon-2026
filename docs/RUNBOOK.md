@@ -95,6 +95,23 @@ python -m ura_ocr.candidate_experiment --output outputs/day3_1_brand.csv --thres
 
 Day 3.1 results and decisions are documented in `docs/experiments/2026-06-12-day3-1-catalog-quality.md`.
 
+## OCR cache foundation
+
+OCR cache helpers are unit-tested and write JSON files under ignored `ocr_cache/`.
+Each cache file stores:
+
+```text
+image_id, engine, runtime_sec, ocr_text, boxes[], metadata
+```
+
+The cache path format is:
+
+```text
+ocr_cache/<engine>/<image_id>.<engine>.<config_hash>.json
+```
+
+The next Day 4 command will run PaddleOCR on a small validation subset and reuse these cache files on reruns.
+
 ## Lint context
 
 ```bash

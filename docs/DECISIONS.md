@@ -159,3 +159,33 @@ Consequences:
 - The current best oracle product F1 is 0.6696.
 - Candidate recall@5 remains 0.5973, so a ranker is still deferred.
 - Day 4 can begin with cached OCR while product-error attribution remains separate.
+
+## Decision 007: Store OCR results as normalized JSON cache records
+
+Date: 2026-06-12
+
+Context:
+
+- Day 4 needs repeatable OCR experiments without recomputing expensive PaddleOCR results.
+- The product extractor will later need OCR boxes, confidence, and engine provenance, not just joined text.
+- Local unit tests should not import or initialize PaddleOCR unless an OCR subset run explicitly needs it.
+
+Decision:
+
+- Represent OCR detections with `OcrBox` records containing normalized text, confidence, bbox, and engine.
+- Represent per-image OCR output with `OcrResult`, including derived `ocr_text`, runtime, and metadata.
+- Store cached OCR outputs as UTF-8 JSON under `ocr_cache/<engine>/`.
+- Include image ID, engine, and optional config hash in cache filenames.
+- Keep PaddleOCR imports lazy inside the runner wrapper.
+
+Reason:
+
+- JSON cache files are easy to inspect, portable to Kaggle, and safe to keep ignored.
+- Engine/config-specific paths let us compare original, upscale, and fallback runs without overwriting results.
+- Lazy imports keep normal tests fast and avoid forcing OCR dependencies into lightweight analysis commands.
+
+Consequences:
+
+- Day 4 subset scripts can resume from cache and report cache-hit behavior.
+- Future OCR fallback experiments must set distinct engine names or config hashes.
+- Reading-order and duplicate-merge logic can evolve while preserving raw cached detections.

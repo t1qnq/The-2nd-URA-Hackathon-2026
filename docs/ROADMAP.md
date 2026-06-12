@@ -135,15 +135,15 @@ Goal: run the first image-based OCR baseline and connect it to the product extra
 ### Tasks
 
 - Add PaddleOCR dependency and loader.
-- Implement OCR result schema with text, confidence, bbox, and engine.
-- Implement OCR cache under ignored artifact directory.
+- [x] Implement OCR result schema with text, confidence, bbox, and engine.
+- [x] Implement OCR cache under ignored artifact directory.
 - Run PaddleOCR on a validation subset first.
 - Build `ocr_text` from OCR boxes.
 - Evaluate OCR CER, product F1, and composite score.
 
 ### Acceptance criteria
 
-- OCR cache can resume without recomputing completed images.
+- [x] OCR cache can resume without recomputing completed images.
 - Runtime per image is logged.
 - Full pipeline score is measured on validation subset.
 - OCR failure examples are added to error analysis.

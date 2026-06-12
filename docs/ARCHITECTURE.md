@@ -22,9 +22,9 @@ image
 |---|---|---|
 | Data loading | Resolve Kaggle/local paths and read CSVs | Must support Kaggle competition input paths |
 | Submission validator | Enforce CSV rules before upload | Should run before every submission |
-| OCR engine | Run PaddleOCR and optional fallback | Planned for Day 4 |
-| OCR cache | Avoid rerunning OCR during experiments | Planned for Day 4 under ignored `ocr_cache/` |
-| OCR postprocess | Merge duplicates and build reading order | Planned; must preserve visible text for CER |
+| OCR engine | Run PaddleOCR and optional fallback | Schema and lazy PaddleOCR wrapper implemented; subset runner is next |
+| OCR cache | Avoid rerunning OCR during experiments | Implemented under ignored `ocr_cache/` |
+| OCR postprocess | Merge duplicates and build reading order | Basic bbox sorting implemented; merge/grouping still planned |
 | Catalog builder | Build and profile product catalog from train labels | Implemented in `catalog.py` |
 | Candidate generator | Exact/fuzzy candidates with optional brand windows | Implemented in `candidates.py` |
 | Candidate scorer | Thresholded top-1 candidate selection | Implemented; ranker deferred while recall@5 is 0.5973 |
@@ -64,11 +64,13 @@ Implemented:
 - rule/catalog product baselines,
 - top-k candidate generation and source recall,
 - reproducible validation split and error artifacts.
+- normalized OCR boxes and OCR result schema,
+- JSON OCR cache helpers with resume behavior,
+- lazy PaddleOCR adapter for later subset runs.
 
 Not implemented yet:
 
-- PaddleOCR adapter and normalized OCR box schema,
-- OCR cache and resume behavior,
-- reading-order post-processing,
+- PaddleOCR validation subset runner,
+- advanced reading-order grouping and duplicate merge,
 - conditional OCR fallback,
 - final notebook orchestration and test submission.
