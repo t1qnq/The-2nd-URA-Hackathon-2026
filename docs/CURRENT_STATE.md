@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Day 2 oracle product baselines are implemented on branch `codex/day1-foundation`.
-- The next sprint is Day 3 candidate generation and fuzzy-threshold tuning.
+- Day 3 candidate recall and threshold experiments are implemented on branch `codex/day1-foundation`.
+- The next sprint is Day 3.1 candidate-quality improvement before OCR.
 
 ## Recently completed
 
@@ -30,6 +30,12 @@ Last updated: 2026-06-12
 - Ran the Day 2 oracle experiment on 978 validation rows.
 - Best Day 2 product F1 is 0.6025 from `catalog_only` and `rule_plus_catalog`.
 - Saved the experiment record at `docs/experiments/2026-06-12-day2-oracle-baselines.md`.
+- Added top-k candidate generation, candidate recall metrics, and threshold sweep tooling.
+- Day 3 recall@1 is 0.3943 and recall@5 is 0.6124.
+- Catalog coverage is 0.9497, but recall@5 among catalog-covered products is only 0.6449.
+- The best Day 3 F1 is 0.6019, so the retained best configuration remains Day 2 F1 0.6025.
+- Rejected a max-40-character catalog filter because F1 dropped to 0.5998 and false positives remained 145.
+- Saved the Day 3 record at `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
 
 ## Open issues
 
@@ -37,16 +43,17 @@ Last updated: 2026-06-12
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
 - OCR has not started yet.
-- Candidate recall@1/@5 has not been measured.
 - False positives remain high: 72.39% predicted non-empty versus 60.94% ground truth.
+- Candidate recall is too low for a ranker: recall@5 is 0.6124.
+- There are 31 overlong predictions in the Day 3 best-threshold output.
 
 ## Next recommended steps
 
-1. Complete final verification and commit the Day 2 sprint boundary.
-2. Start Day 3 with threshold sweeps at 80, 85, 90, 92, and 95.
-3. Measure candidate recall@1 and recall@5.
-4. Analyze false positives, partial overlaps, catalog misses, and overlong predictions.
-5. Preserve 0.6025 as the minimum product F1 baseline for Day 3 changes.
+1. Complete final verification and commit the Day 3 experiment boundary.
+2. Start Day 3.1 catalog-quality and candidate-source analysis.
+3. Add token-boundary exact matching for short catalog entries.
+4. Add brand-neighborhood candidate windows.
+5. Preserve 0.6025 as the minimum product F1 baseline.
 
 ## Notes for Codex
 

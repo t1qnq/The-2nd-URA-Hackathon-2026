@@ -101,3 +101,31 @@ Consequences:
 
 - Day 3 should focus on candidate recall, threshold sweeps, false-positive control, and partial-overlap analysis.
 - Rules must demonstrate validation improvement before they can override catalog predictions.
+
+## Decision 005: Do not add a ranker before candidate recall improves
+
+Date: 2026-06-12
+
+Context:
+
+- Day 3 catalog coverage is 0.9497, but candidate recall@5 is only 0.6124.
+- Recall@5 among products present in the catalog is only 0.6449.
+- The best threshold sweep result, product F1 0.6019, is below the retained Day 2 baseline 0.6025.
+- A max-40-character catalog filter reduced F1 to 0.5998 without reducing false positives.
+
+Decision:
+
+- Keep the Day 2 catalog-first predictor as the current best configuration.
+- Do not train a candidate ranker yet.
+- Do not filter product catalog entries by length alone.
+- Add a Day 3.1 candidate-quality pass before OCR or ranking work.
+
+Reason:
+
+- Ranking cannot recover a ground-truth product that is absent from the candidate list.
+- Simple length filtering removes valid products and does not address noisy exact matches.
+
+Consequences:
+
+- Candidate source recall and catalog quality must be measured before a ranker is considered.
+- The next implementation should improve exact-match boundaries, brand windows, and noisy-label suppression.

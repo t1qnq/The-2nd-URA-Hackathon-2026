@@ -74,19 +74,36 @@ Goal: improve product extraction without touching OCR.
 
 ### Tasks
 
-- Add token n-gram candidates from OCR text.
-- Add brand/category/noise/unit features.
-- Add safe fuzzy canonicalization thresholds.
-- Measure candidate recall@1 and recall@5.
-- Sweep fuzzy thresholds such as 80, 85, 90, 92, 95.
-- Analyze unit leakage and overlong product predictions.
+- [x] Add token n-gram candidates from OCR text.
+- [ ] Add brand/category/noise/unit features.
+- [x] Add safe fuzzy canonicalization thresholds.
+- [x] Measure candidate recall@1 and recall@5.
+- [x] Sweep fuzzy thresholds 80, 85, 90, 92, and 95.
+- [x] Analyze unit leakage and overlong product predictions.
 
 ### Acceptance criteria
 
-- Candidate recall@5 is measured.
-- Product F1 improves or the current best baseline is preserved.
-- Threshold choice is documented in experiment logs.
-- Error analysis shows fewer promotion/price/overlong mistakes.
+- [x] Candidate recall@5 is measured: 0.6124.
+- [x] The current best Day 2 baseline is preserved at product F1 0.6025.
+- [x] Threshold choice is documented in experiment logs.
+- [ ] Error analysis shows fewer promotion/price/overlong mistakes.
+
+Day 3 result:
+
+```text
+best threshold sweep F1: 0.6019 at threshold 80
+retained best F1: 0.6025 from Day 2
+recall@1: 0.3943
+recall@5: 0.6124
+catalog coverage: 0.9497
+recall@5 among catalog-covered products: 0.6449
+unit leakage rows: 0
+overlong prediction rows: 31
+```
+
+Day 3 is diagnostically complete, but candidate quality is not strong enough to proceed directly to a ranker. Day 3.1 will improve candidate generation and false-positive control.
+
+Detailed record: `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
 
 ## Day 4: PaddleOCR Cached Baseline
 
@@ -190,7 +207,8 @@ Current status:
 ```text
 Day 1 implemented on branch codex/day1-foundation.
 Day 2 implemented; best oracle product F1 is 0.6025.
-Day 3 not started.
+Day 3 experiment implemented; Day 2 predictor remains the best configuration.
+Day 3.1 candidate-quality work is next.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.

@@ -64,6 +64,28 @@ outputs/oracle_baseline_errors.csv
 
 The reproducible configuration and latest metrics are documented in `docs/experiments/2026-06-12-day2-oracle-baselines.md`.
 
+## Run Day 3 candidate and threshold experiment
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_candidate_experiment.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/run_candidate_experiment.sh
+```
+
+Generated files are ignored by git:
+
+```text
+outputs/day3_candidates.csv
+outputs/day3_candidates_metrics.csv
+outputs/day3_candidates_errors.csv
+```
+
+The latest recall, threshold, rejected-ablation, and error-analysis results are documented in `docs/experiments/2026-06-12-day3-candidate-thresholds.md`.
+
 ## Lint context
 
 ```bash

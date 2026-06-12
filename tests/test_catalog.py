@@ -20,3 +20,10 @@ def test_product_catalog_finds_longest_exact_product_in_text():
     catalog = ProductCatalog(products=["Vinamilk", "Vinamilk Flex"])
     match = catalog.find_in_text("Sale Vinamilk Flex 180ml")
     assert match.product == "Vinamilk Flex"
+
+
+def test_product_catalog_search_returns_ranked_matches():
+    catalog = ProductCatalog(products=["Vinamilk Flex", "Pate Ha Long"])
+    matches = catalog.search("Vinamlik Fiex", limit=2)
+    assert matches[0].product == "Vinamilk Flex"
+    assert len(matches) == 2

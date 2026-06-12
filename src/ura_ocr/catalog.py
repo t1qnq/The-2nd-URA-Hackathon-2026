@@ -76,6 +76,40 @@ class ProductCatalog:
                 best_len = len(product_key)
         return ProductMatch(best_product, 100.0) if best_product else ProductMatch("", 0.0)
 
+    def search(self, query: str, limit: int = 5) -> list[ProductMatch]:
+        query_key = normalize_key(query)
+        if not query_key or not self.products or limit <= 0:
+            return []
+
+        if process is not None and fuzz is not None:
+            results = process.extract(
+                query_key,
+                self.product_keys or [],
+                processor=None,
+                scorer=fuzz.WRatio,
+                limit=limit,
+            )
+            return [
+                ProductMatch(self.products[index], float(score))
+                for _, score, index in results
+            ]
+
+        query_grams = _char_grams(query_key)
+        scored = [
+            ProductMatch(
+                product,
+                _fast_similarity(query_key, query_grams, product_key, product_grams),
+            )
+            for product, product_key, product_grams in zip(
+                self.products,
+                self.product_keys or [],
+                self.product_grams or [],
+                strict=True,
+            )
+        ]
+        scored.sort(key=lambda match: (-match.score, normalize_key(match.product)))
+        return scored[:limit]
+
 
 def build_product_catalog(labels: pd.DataFrame) -> ProductCatalog:
     products = (

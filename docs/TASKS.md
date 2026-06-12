@@ -4,14 +4,14 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Finish Day 2 verification and commit the sprint boundary.
+- Finish Day 3 verification and commit the experiment boundary.
 
 ## Next
 
-- Execute Day 3 from `docs/ROADMAP.md`.
-- Sweep fuzzy thresholds at 80, 85, 90, 92, and 95.
-- Measure candidate recall@1 and recall@5.
-- Analyze false positives and partial-overlap errors.
+- Execute Day 3.1 candidate-quality improvements.
+- Add exact-match token boundaries for short catalog entries.
+- Add brand-neighborhood windows and source-level recall.
+- Suppress noisy headline/generic catalog entries using evidence-based features.
 - Preserve or improve the 0.6025 product F1 baseline.
 
 ## Later

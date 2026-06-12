@@ -914,4 +914,4 @@ Spec coverage:
 - Daily sprint tracking maps to Task 8.
 
 Day 1 data foundation and Day 2 oracle product baselines are implemented on branch `codex/day1-foundation`.
-The best Day 2 product F1 is 0.6025. Day 3 should measure candidate recall and tune fuzzy thresholds.
+Day 3 candidate recall and threshold sweeps are also implemented. The best retained product F1 is still 0.6025; Day 3.1 should improve candidate quality before OCR or ranking work.

@@ -26,6 +26,7 @@ PaddleOCR primary
 - `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`: task-level implementation plan.
 - `src/ura_ocr/`: implementation package for data, metrics, validation, text normalization, catalog matching, and oracle evaluation.
 - `docs/experiments/2026-06-12-day2-oracle-baselines.md`: latest reproducible product baseline results.
+- `docs/experiments/2026-06-12-day3-candidate-thresholds.md`: candidate recall, threshold sweep, and rejected ablation.
 - `docs/`: living project context for future Codex sessions.
 
 ## Quick start
@@ -54,6 +55,12 @@ Run Day 2 oracle product baselines:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_oracle_baseline.ps1
 ```
 
+Run Day 3 candidate experiment:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_candidate_experiment.ps1
+```
+
 Lint context docs:
 
 ```powershell
@@ -76,10 +83,10 @@ See `data/README.md` for the expected layout. If a `.crdownload` file exists, tr
 
 ## Next milestone
 
-Continue with Day 3 of the Kaggle pipeline plan:
+Continue with Day 3.1 before starting OCR:
 
-1. measure candidate recall@1 and recall@5,
-2. sweep fuzzy thresholds,
-3. reduce false positives and partial overlaps,
-4. preserve or improve the 0.6025 product F1 baseline,
-5. keep OCR work deferred until product extraction stabilizes.
+1. improve exact-match boundaries,
+2. add brand-neighborhood candidates,
+3. classify noisy catalog labels,
+4. raise candidate recall@5 above 0.6124,
+5. preserve the 0.6025 product F1 baseline.

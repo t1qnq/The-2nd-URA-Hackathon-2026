@@ -34,6 +34,8 @@ REQUIRED_FILES = [
     "src/ura_ocr/catalog.py",
     "src/ura_ocr/product.py",
     "src/ura_ocr/evaluate.py",
+    "src/ura_ocr/candidates.py",
+    "src/ura_ocr/candidate_experiment.py",
     "data/README.md",
     "data/raw/.gitkeep",
     "scripts/setup.ps1",
@@ -43,6 +45,8 @@ REQUIRED_FILES = [
     "scripts/day1_check.sh",
     "scripts/run_oracle_baseline.ps1",
     "scripts/run_oracle_baseline.sh",
+    "scripts/run_candidate_experiment.ps1",
+    "scripts/run_candidate_experiment.sh",
     "tests/test_paths.py",
     "tests/test_data.py",
     "tests/test_metrics.py",
@@ -52,7 +56,10 @@ REQUIRED_FILES = [
     "tests/test_catalog.py",
     "tests/test_product.py",
     "tests/test_evaluate.py",
+    "tests/test_candidates.py",
+    "tests/test_candidate_experiment.py",
     "docs/experiments/2026-06-12-day2-oracle-baselines.md",
+    "docs/experiments/2026-06-12-day3-candidate-thresholds.md",
 ]
 
 PLACEHOLDER_PATTERNS = [
