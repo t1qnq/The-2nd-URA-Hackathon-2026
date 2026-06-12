@@ -186,6 +186,16 @@ Expected output files:
 
 This smoke kernel intentionally uses a synthetic image and does not attach competition data yet. It proves whether Kaggle can install/import PaddleOCR, download/load model weights, and execute one OCR inference. After `kaggle_smoke_env.json` reports `"ok": true`, the next step is attaching competition input and running the Day 4 validation subset.
 
+Latest smoke result:
+
+| Version | Result | Finding |
+|---:|---|---|
+| 1 | Error | PaddleOCR 3.7.0 rejects legacy `show_log` |
+| 2 | Error | CPU inference failed inside oneDNN/MKLDNN |
+| 3 | Passed | `enable_mkldnn=False`, `enable_hpi=False`, `cpu_threads=2` works on Kaggle CPU |
+
+If `kaggle kernels output` prints a Windows `charmap` codec error after listing downloaded files, inspect the files directly. In the observed run, the files were downloaded successfully despite the CLI process returning a non-zero exit code.
+
 ## Lint context
 
 ```bash

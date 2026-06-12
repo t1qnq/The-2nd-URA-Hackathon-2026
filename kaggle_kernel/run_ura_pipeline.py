@@ -64,21 +64,50 @@ def create_synthetic_image(path: Path) -> None:
 def make_paddleocr(lang: str = "en") -> Any:
     from paddleocr import PaddleOCR
 
-    try:
-        return PaddleOCR(lang=lang, use_angle_cls=True, show_log=False)
-    except TypeError:
-        return PaddleOCR(lang=lang, use_textline_orientation=True)
+    common_kwargs = {
+        "device": "cpu",
+        "enable_mkldnn": False,
+        "enable_hpi": False,
+        "cpu_threads": 2,
+    }
+    configs = [
+        {"lang": lang, "use_textline_orientation": True, **common_kwargs},
+        {"lang": lang, "use_angle_cls": True, **common_kwargs},
+        {"lang": lang, **common_kwargs},
+        {"lang": lang},
+    ]
+    last_error: Exception | None = None
+    for kwargs in configs:
+        try:
+            return PaddleOCR(**kwargs)
+        except (TypeError, ValueError) as exc:
+            last_error = exc
+            if "Unknown argument" not in str(exc):
+                raise
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("No PaddleOCR constructor configuration was attempted")
 
 
 def run_ocr(image_path: Path) -> tuple[list[dict[str, object]], float]:
     started = time.perf_counter()
     ocr = make_paddleocr()
-    try:
-        raw = ocr.ocr(str(image_path), cls=True)
-    except TypeError:
-        raw = ocr.ocr(str(image_path))
+    raw = call_ocr(ocr, image_path)
     elapsed = time.perf_counter() - started
     return list(iter_ocr_rows(raw)), elapsed
+
+
+def call_ocr(ocr: Any, image_path: Path) -> Any:
+    if hasattr(ocr, "predict"):
+        return ocr.predict(str(image_path))
+    if not hasattr(ocr, "ocr"):
+        raise AttributeError("PaddleOCR instance has neither predict() nor ocr()")
+    try:
+        return ocr.ocr(str(image_path), cls=True)
+    except (TypeError, ValueError) as exc:
+        if "Unknown argument" not in str(exc):
+            raise
+        return ocr.ocr(str(image_path))
 
 
 def iter_ocr_rows(raw: Any):

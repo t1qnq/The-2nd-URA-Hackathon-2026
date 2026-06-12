@@ -5,7 +5,8 @@ Last updated: 2026-06-12
 ## Currently working on
 
 - Day 4 OCR subset runner is implemented on branch `codex/day1-foundation`.
-- The next step is to run the Kaggle OCR smoke kernel from local, confirm PaddleOCR works remotely, then run PaddleOCR on a small validation subset and record the first real OCR metrics.
+- Kaggle OCR smoke passed on version 3 of `quchngcquang/ura-ocr-smoke-test`.
+- The next step is to attach competition input and run PaddleOCR on a small validation subset to record the first real OCR metrics.
 
 ## Recently completed
 
@@ -58,15 +59,18 @@ Last updated: 2026-06-12
 - Added `kaggle_kernel/` as a Kaggle CLI script kernel scaffold for remote OCR environment smoke testing.
 - The Kaggle smoke kernel is `quchngcquang/ura-ocr-smoke-test`, runs a synthetic image through PaddleOCR, and writes `kaggle_smoke_env.json` plus `kaggle_smoke_ocr.csv`.
 - Added tests so empty or invalid Kaggle kernel metadata is caught before `kaggle kernels push`.
+- Ran Kaggle smoke version 1: package install worked, but PaddleOCR 3.7.0 rejected the old `show_log` argument.
+- Ran Kaggle smoke version 2: constructor compatibility worked, but CPU inference failed in PaddlePaddle oneDNN/MKLDNN.
+- Ran Kaggle smoke version 3: passed with `device="cpu"`, `enable_mkldnn=False`, `enable_hpi=False`, and `cpu_threads=2`.
+- Latest smoke report: `ok=true`, PaddleOCR 3.7.0, PaddlePaddle 3.3.1, runtime 51.1202 seconds, 2 OCR rows, text `Vinamilk Flex URAOCRsmoke test`.
 
 ## Open issues
 
 - No final Kaggle pipeline has been implemented yet.
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
-- OCR has not started yet.
+- OCR environment smoke has passed on Kaggle using a synthetic image.
 - No PaddleOCR validation subset has been run yet.
-- The Kaggle smoke kernel has been prepared but not pushed or run yet.
 - Local OCR smoke is blocked by PaddleOCR/PaddleX import dependencies and model-host connectivity; real OCR metrics should be produced in Kaggle or a prepared local OCR environment.
 - False positives remain meaningful: 63.80% predicted non-empty versus 60.94% ground truth.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
@@ -74,10 +78,10 @@ Last updated: 2026-06-12
 
 ## Next recommended steps
 
-1. Run `kaggle kernels push -p kaggle_kernel`.
-2. Check `kaggle kernels status quchngcquang/ura-ocr-smoke-test`.
-3. Download outputs with `kaggle kernels output quchngcquang/ura-ocr-smoke-test -p outputs/kaggle -o`.
-4. Inspect `outputs/kaggle/kaggle_smoke_env.json`; if `"ok": true`, attach competition input and run the Day 4 validation subset on Kaggle.
+1. Attach competition input to a Kaggle subset runner or notebook.
+2. Reuse the proven PaddleOCR runtime config: CPU, `enable_mkldnn=False`, `enable_hpi=False`, `cpu_threads=2`.
+3. Run the Day 4 validation subset on Kaggle and download `outputs/day4_ocr_subset_metrics.csv`.
+4. Record OCR CER, product F1, composite score, runtime, cache hit rate, and first error examples.
 5. Tune PaddleOCR config only after recording baseline CER/product F1/runtime.
 6. Keep product experiments independent from OCR post-processing.
 

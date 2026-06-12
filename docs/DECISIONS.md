@@ -215,4 +215,7 @@ Reason:
 Consequences:
 
 - The smoke kernel does not produce competition metrics or a submission.
-- After the smoke run passes, the next step is to attach competition input and run the Day 4 validation subset on real train images.
+- Kaggle smoke version 1 showed that PaddleOCR 3.7.0 rejects legacy `show_log`.
+- Kaggle smoke version 2 showed that the default CPU path can fail inside PaddlePaddle oneDNN/MKLDNN.
+- Kaggle smoke version 3 passed with `device="cpu"`, `enable_mkldnn=False`, `enable_hpi=False`, and `cpu_threads=2`.
+- The next step is to attach competition input and run the Day 4 validation subset on real train images using the smoke-tested runtime config.
