@@ -1,0 +1,15 @@
+{
+  "id": "quchngcquang/ura-ocr-smoke-test",
+  "title": "URA OCR Smoke Test",
+  "code_file": "run_ura_pipeline.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "machine_shape": "",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

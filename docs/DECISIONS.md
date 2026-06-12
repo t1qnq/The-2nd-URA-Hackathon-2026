@@ -189,3 +189,30 @@ Consequences:
 - Day 4 subset scripts can resume from cache and report cache-hit behavior.
 - Future OCR fallback experiments must set distinct engine names or config hashes.
 - Reading-order and duplicate-merge logic can evolve while preserving raw cached detections.
+
+## Decision 008: Validate PaddleOCR on Kaggle with a synthetic smoke kernel first
+
+Date: 2026-06-12
+
+Context:
+
+- Local OCR smoke reached PaddleOCR import but failed before inference because `langchain.docstore` was missing and model hosters were unavailable.
+- The immediate unknown is whether Kaggle can install/import PaddleOCR, download/load model weights, and run one OCR inference.
+- Attaching competition data before confirming the OCR environment adds another failure mode and makes debugging slower.
+
+Decision:
+
+- Add `kaggle_kernel/` as a Kaggle CLI script kernel named `quchngcquang/ura-ocr-smoke-test`.
+- Keep the first Kaggle smoke run synthetic: generate a small image in `/kaggle/working`, run PaddleOCR, and write `kaggle_smoke_env.json` plus `kaggle_smoke_ocr.csv`.
+- Leave `competition_sources` empty until the smoke report shows `"ok": true`.
+- Keep `enable_internet` true for the smoke kernel so package and model downloads can be tested directly.
+
+Reason:
+
+- A synthetic smoke test isolates OCR environment health from competition data path and slug issues.
+- Machine-readable outputs make CLI-based debugging possible from local without relying only on the Kaggle UI.
+
+Consequences:
+
+- The smoke kernel does not produce competition metrics or a submission.
+- After the smoke run passes, the next step is to attach competition input and run the Day 4 validation subset on real train images.

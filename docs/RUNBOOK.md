@@ -146,6 +146,46 @@ No model hoster is available
 
 then the runner is working but the local OCR environment is incomplete. Use Kaggle after the setup cell, or prepare a local environment where PaddleOCR/PaddleX can import and model weights are already available.
 
+## Run Kaggle OCR smoke from local
+
+Use this when local PaddleOCR cannot import or cannot download model weights. Local Windows acts as the control plane; Kaggle runs the OCR environment check remotely.
+
+Current kernel reference:
+
+```text
+quchngcquang/ura-ocr-smoke-test
+```
+
+Push and run the kernel:
+
+```powershell
+kaggle kernels push -p kaggle_kernel
+```
+
+Check remote run status:
+
+```powershell
+kaggle kernels status quchngcquang/ura-ocr-smoke-test
+```
+
+Download remote outputs:
+
+```powershell
+kaggle kernels output quchngcquang/ura-ocr-smoke-test -p outputs/kaggle -o
+```
+
+Do not include angle brackets in these commands. Values such as `quchngcquang/ura-ocr-smoke-test` are real kernel references, not placeholders.
+
+Expected output files:
+
+| File | Meaning |
+|---|---|
+| `outputs/kaggle/kaggle_smoke_env.json` | Main environment report with package versions, runtime, `ok`, status, and error message if any |
+| `outputs/kaggle/kaggle_smoke_ocr.csv` | OCR rows detected from a synthetic smoke-test image |
+| `outputs/kaggle/synthetic_vinamilk_smoke.png` | The generated image used for smoke inference, if Kaggle includes it in outputs |
+
+This smoke kernel intentionally uses a synthetic image and does not attach competition data yet. It proves whether Kaggle can install/import PaddleOCR, download/load model weights, and execute one OCR inference. After `kaggle_smoke_env.json` reports `"ok": true`, the next step is attaching competition input and running the Day 4 validation subset.
+
 ## Lint context
 
 ```bash
