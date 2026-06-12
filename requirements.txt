@@ -1,0 +1,10 @@
+pandas
+numpy
+tqdm
+Pillow
+opencv-python-headless
+paddleocr
+easyocr
+rapidfuzz
+scikit-learn
+lightgbm

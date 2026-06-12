@@ -1,0 +1,119 @@
+"""Validate the lightweight project setup for Codex sessions."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+REQUIRED_FILES = [
+    "AGENTS.md",
+    "README.md",
+    "docs/PROJECT_CONTEXT.md",
+    "docs/CURRENT_STATE.md",
+    "docs/ARCHITECTURE.md",
+    "docs/RUNBOOK.md",
+    "docs/DECISIONS.md",
+    "docs/TASKS.md",
+    "requirements.txt",
+    ".env.example",
+    ".gitignore",
+    "scripts/setup.ps1",
+    "scripts/test.ps1",
+    "scripts/lint.ps1",
+]
+
+PLACEHOLDER_PATTERNS = [
+    "TODO",
+    "TBD",
+    "<command",
+    "<project",
+    "<muc",
+    "???",
+]
+
+
+def _read_text(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def check_required_files() -> list[str]:
+    errors: list[str] = []
+    for rel_path in REQUIRED_FILES:
+        path = ROOT / rel_path
+        if not path.is_file():
+            errors.append(f"Missing required file: {rel_path}")
+            continue
+        if path.stat().st_size == 0:
+            errors.append(f"Required file is empty: {rel_path}")
+    return errors
+
+
+def check_notebook_json() -> list[str]:
+    errors: list[str] = []
+    notebook = ROOT / "notebooks" / "lightweight-baseline-reference-starter.ipynb"
+    if not notebook.is_file():
+        return errors
+
+    try:
+        data = json.loads(_read_text(notebook))
+    except json.JSONDecodeError as exc:
+        return [f"Notebook JSON is invalid: {exc}"]
+
+    cells = data.get("cells")
+    if not isinstance(cells, list) or not cells:
+        errors.append("Notebook has no cells")
+    return errors
+
+
+def check_lint() -> list[str]:
+    errors: list[str] = []
+    files_to_scan = [
+        ROOT / "AGENTS.md",
+        ROOT / "README.md",
+        ROOT / "docs" / "PROJECT_CONTEXT.md",
+        ROOT / "docs" / "CURRENT_STATE.md",
+        ROOT / "docs" / "ARCHITECTURE.md",
+        ROOT / "docs" / "RUNBOOK.md",
+        ROOT / "docs" / "DECISIONS.md",
+        ROOT / "docs" / "TASKS.md",
+    ]
+
+    for path in files_to_scan:
+        if not path.is_file():
+            continue
+        text = _read_text(path)
+        for pattern in PLACEHOLDER_PATTERNS:
+            if pattern in text:
+                errors.append(f"{path.relative_to(ROOT)} contains placeholder pattern: {pattern}")
+        if "\t" in text:
+            errors.append(f"{path.relative_to(ROOT)} contains tab characters")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lint", action="store_true", help="Run extra text hygiene checks")
+    args = parser.parse_args()
+
+    errors = []
+    errors.extend(check_required_files())
+    errors.extend(check_notebook_json())
+    if args.lint:
+        errors.extend(check_lint())
+
+    if errors:
+        print("Setup validation failed:")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+
+    print("Setup validation passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

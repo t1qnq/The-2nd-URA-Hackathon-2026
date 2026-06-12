@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Environment and secrets
+.env
+.env.local
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Codex/agent local files
+.claude/settings.local.json
+.claude/plans/
+.jez/screenshots/
+.jez/artifacts/
+
+# Downloaded competition data and generated artifacts
+*.crdownload
+*.zip
+*.7z
+*.tar
+*.tar.gz
+train.csv
+test.csv
+sample_submission.csv
+train_labels.csv
+solution.csv
+*.jpg
+*.jpeg
+*.png
+*.webp
+data/
+dataset/
+datasets/
+public_dataset/
+smce_dataset/
+test_images/
+train_images/
+images/
+outputs/
+checkpoints/
+submission.csv
+checkpoint.csv
+ocr_cache/
+
+# Keep source notebooks and docs tracked if git is initialized later
+!*.ipynb
+!docs/**/*.md

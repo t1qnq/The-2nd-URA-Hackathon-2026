@@ -1,0 +1,96 @@
+# Runbook
+
+## Install
+
+Local install:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup.ps1
+```
+
+Kaggle/Git Bash equivalent:
+
+```bash
+bash scripts/setup.sh
+```
+
+Kaggle install:
+
+```python
+!pip install -q paddleocr easyocr rapidfuzz opencv-python-headless scikit-learn lightgbm tqdm
+```
+
+## Validate setup
+
+```bash
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+```
+
+This checks that required project context files exist and that the starter notebook is valid JSON.
+
+## Lint context
+
+```bash
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lint.ps1
+```
+
+This runs extra hygiene checks on the context docs.
+
+## Run the current starter notebook
+
+Open `notebooks/lightweight-baseline-reference-starter.ipynb` in Kaggle or Jupyter and run cells in order.
+
+Expected competition input files:
+
+```text
+test.csv
+sample_submission.csv
+train_labels.csv
+train.csv
+test_images/
+train_images/
+the-2nd-ura-hackathon.zip or extracted image folders
+```
+
+If `train_labels.csv` is not present after extraction, inspect the archive or Kaggle dataset contents before building supervised product catalog logic.
+
+## Submission validation rules
+
+Before upload, ensure:
+
+```text
+columns: image_id,ocr_text,product_name
+row count matches sample_submission
+image_id set matches sample_submission
+no duplicate image_id
+no null/NaN
+no newline/tab in text fields
+empty fields serialized as " "
+UTF-8 CSV output
+```
+
+## Common errors
+
+### Dataset still downloading or partially extracted
+
+Cause:
+
+- A root `.crdownload` file is present.
+- Expected CSV/image folders are missing.
+
+Fix:
+
+- Wait for the browser download to finish. Do not move or delete the file unless explicitly asked.
+- After download completes, confirm `test.csv`, `sample_submission.csv`, and image folders are available.
+
+### Kaggle package install is slow
+
+Cause:
+
+- OCR dependencies can be large.
+
+Fix:
+
+- Keep install cells near the top.
+- Cache OCR outputs between runs.
+- Use fallback OCR selectively.
