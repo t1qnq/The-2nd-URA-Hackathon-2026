@@ -6,7 +6,8 @@ Last updated: 2026-06-13
 
 - Day 4 OCR baseline is measured on a fixed 20-row Kaggle validation subset.
 - Kaggle kernel version 8 completed with skipped rows 0.
-- The next implementation stage is Day 5 OCR diagnostics and post-processing ablation on the same fixed subset.
+- Day 5 direction A is approved: run OCR post-processing ablations offline before changing the Kaggle kernel.
+- The written design is at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` and awaits final spec review before implementation planning.
 
 ## Recently completed
 
@@ -95,11 +96,11 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Add OCR diagnostic columns for predicted character count, GT/predicted length ratio, and high-box-count flags.
-2. Run a no-rerun post-processing ablation on the fixed 20-row outputs: no cap versus 300/400/500-character caps and simple line selection.
-3. Add product false-positive gating for empty/news-style cases and measure product F1 separately from OCR changes.
-4. Re-run the same 20-row Kaggle subset only after an ablation has a clear hypothesis.
-5. Keep ranker work deferred until OCR-derived candidate recall improves.
+1. Review and approve the Day 5 written design.
+2. Write the task-level Day 5 implementation plan.
+3. Implement diagnostics and offline cap ablation with TDD.
+4. Re-run the same 20-row Kaggle subset only if an offline variant passes every acceptance gate.
+5. Keep ranker and fallback OCR work deferred until this post-processing hypothesis is resolved.
 
 ## Notes for Codex
 
