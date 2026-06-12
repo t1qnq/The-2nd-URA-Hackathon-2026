@@ -4,8 +4,8 @@ Last updated: 2026-06-12
 
 ## Currently working on
 
-- Workspace setup is now in place so Codex can treat this as a clear project folder.
-- Context docs, runbook, scripts, and validation commands have been added.
+- Planning is complete before pipeline execution.
+- The next decision is whether to approve the PRD and start Day 1 implementation.
 
 ## Recently completed
 
@@ -18,6 +18,9 @@ Last updated: 2026-06-12
 - Moved the starter notebook to `notebooks/` and the problem analysis document to `docs/research/`.
 - Initialized git, created the first commit, and pushed `main` to `https://github.com/t1qnq/The-2nd-URA-Hackathon-2026`.
 - Local competition files are organized under `data/raw/`: `train.csv`, `train_labels.csv`, `test.csv`, `sample_submission.csv`, `train_images/`, and `test_images/`.
+- Wrote the detailed PRD at `docs/PRD.md`.
+- Wrote the day-by-day sprint roadmap at `docs/ROADMAP.md`.
+- Wrote the task-level implementation plan at `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`.
 
 ## Open issues
 
@@ -27,11 +30,11 @@ Last updated: 2026-06-12
 
 ## Next recommended steps
 
-1. Write an implementation plan for the Kaggle pipeline.
-2. Implement the submission validator and path loading first.
-3. Inspect available label files under `data/raw/` and confirm `train_labels.csv` schema.
-4. Implement oracle product extraction on ground-truth OCR before improving OCR.
-5. Add OCR cache and run PaddleOCR baseline.
+1. Review `docs/PRD.md` and `docs/ROADMAP.md`.
+2. Approve or adjust the Day 1 acceptance criteria.
+3. Execute Day 1: path loading, schema checks, metrics, and submission validator.
+4. Commit at the Day 1 sprint boundary after validation passes.
+5. Move to oracle product extraction only after Day 1 is stable.
 
 ## Notes for Codex
 

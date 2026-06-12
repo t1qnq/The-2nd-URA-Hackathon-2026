@@ -13,15 +13,18 @@ Primary stack: Python, Kaggle notebooks, PaddleOCR/EasyOCR, pandas, scikit-learn
 Before making project changes, read:
 
 1. `docs/PROJECT_CONTEXT.md`
-2. `docs/CURRENT_STATE.md`
-3. `docs/ARCHITECTURE.md`
-4. `docs/RUNBOOK.md`
-5. `docs/TASKS.md`
-6. `docs/DECISIONS.md`
+2. `docs/PRD.md`
+3. `docs/ROADMAP.md`
+4. `docs/CURRENT_STATE.md`
+5. `docs/ARCHITECTURE.md`
+6. `docs/RUNBOOK.md`
+7. `docs/TASKS.md`
+8. `docs/DECISIONS.md`
 
 For the detailed solution design, read:
 
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`
+- `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`
 
 ## Working rules
 

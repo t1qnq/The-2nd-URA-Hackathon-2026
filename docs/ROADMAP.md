@@ -1,0 +1,183 @@
+# Roadmap: Daily Sprint Plan
+
+This roadmap is the day-by-day execution plan for the URA Hackathon OCR and product extraction pipeline. No pipeline execution should start before `docs/PRD.md` is reviewed.
+
+## Sprint Overview
+
+| Day | Sprint | Main output | Commit boundary |
+|---:|---|---|---|
+| Day 1 | Data foundation and validator | data loader, schema checks, validator, metric | yes |
+| Day 2 | Product oracle baselines | GT OCR -> product baselines and error analysis | yes |
+| Day 3 | Candidate generation and fuzzy tuning | candidate recall, catalog thresholds, improved product baseline | yes |
+| Day 4 | PaddleOCR cached baseline | cached OCR output, OCR metrics, first full pipeline validation | yes |
+| Day 5 | OCR fallback and post-processing | upscale/fallback ablation, reading order/merge tuning | yes |
+| Day 6 | Optional ranker and final tuning | ranker decision, threshold sweep, final candidate logic | yes |
+| Day 7 | Final notebook and submission hardening | final submission, runtime notes, report summary | yes |
+
+## Day 1: Data Foundation and Validator
+
+Goal: make the project able to load data, validate assumptions, and reject invalid submissions before any model work.
+
+### Tasks
+
+- Create `src/ura_ocr/paths.py` for local/Kaggle path resolution.
+- Create `src/ura_ocr/data.py` for CSV loading and schema checks.
+- Create `src/ura_ocr/metrics.py` with token F1, CER, and composite score.
+- Create `src/ura_ocr/submission.py` with validation and CSV writing.
+- Create tests for all validator failure modes.
+- Create a clean notebook or script entry point for Day 1 checks.
+
+### Acceptance criteria
+
+- Local loader finds `data/raw/`.
+- Row counts are reported: train 4,892, test 2,006.
+- Duplicate checks pass.
+- Submission validator rejects missing IDs, duplicates, nulls, wrong columns, and newline/tab text.
+- `python scripts/validate_setup.py --lint` passes.
+
+## Day 2: Product Oracle Baselines
+
+Goal: measure product extraction quality when OCR is perfect by using `train_labels.csv["ocr_text"]`.
+
+### Tasks
+
+- Create catalog builder from `train_labels.csv`.
+- Implement text normalization utilities.
+- Implement rule-only product baseline.
+- Implement catalog-only fuzzy baseline.
+- Implement rule plus catalog correction.
+- Create validation split.
+- Create oracle evaluation output.
+
+### Acceptance criteria
+
+- Report product F1 for all three oracle baselines.
+- Report fill-rate behavior for empty/non-empty product labels.
+- Save error analysis for validation split.
+- Identify top 5 failure categories.
+
+## Day 3: Candidate Generation and Fuzzy Tuning
+
+Goal: improve product extraction without touching OCR.
+
+### Tasks
+
+- Add token n-gram candidates from OCR text.
+- Add brand/category/noise/unit features.
+- Add safe fuzzy canonicalization thresholds.
+- Measure candidate recall@1 and recall@5.
+- Sweep fuzzy thresholds such as 80, 85, 90, 92, 95.
+- Analyze unit leakage and overlong product predictions.
+
+### Acceptance criteria
+
+- Candidate recall@5 is measured.
+- Product F1 improves or the current best baseline is preserved.
+- Threshold choice is documented in experiment logs.
+- Error analysis shows fewer promotion/price/overlong mistakes.
+
+## Day 4: PaddleOCR Cached Baseline
+
+Goal: run the first image-based OCR baseline and connect it to the product extractor.
+
+### Tasks
+
+- Add PaddleOCR dependency and loader.
+- Implement OCR result schema with text, confidence, bbox, and engine.
+- Implement OCR cache under ignored artifact directory.
+- Run PaddleOCR on a validation subset first.
+- Build `ocr_text` from OCR boxes.
+- Evaluate OCR CER, product F1, and composite score.
+
+### Acceptance criteria
+
+- OCR cache can resume without recomputing completed images.
+- Runtime per image is logged.
+- Full pipeline score is measured on validation subset.
+- OCR failure examples are added to error analysis.
+
+## Day 5: OCR Fallback and Post-processing
+
+Goal: improve OCR only where it helps enough to justify runtime.
+
+### Tasks
+
+- Add OCR quality signals: box count, char count, mean confidence, product signal.
+- Add PaddleOCR upscale fallback trigger.
+- Optionally add EasyOCR fallback trigger.
+- Add duplicate text merge.
+- Add reading-order grouping.
+- Run ablation: original only vs upscale fallback vs EasyOCR fallback.
+
+### Acceptance criteria
+
+- Fallback activation rate is logged.
+- Runtime impact is logged.
+- Fallback is kept only if validation score improves.
+- Reading-order/postprocess changes do not damage `ocr_text` CER.
+
+## Day 6: Optional Ranker and Final Tuning
+
+Goal: decide whether a lightweight ranker is worth adding.
+
+### Tasks
+
+- Check whether candidate recall@5 is high enough.
+- If yes, create candidate training rows.
+- Train LogisticRegression or LightGBM ranker.
+- Compare rule scorer vs ranker on validation.
+- Sweep text length caps: no cap, 300, 400, 500.
+- Freeze best product extraction configuration.
+
+### Acceptance criteria
+
+- Ranker is added only if it improves validation.
+- If ranker does not help, rule scorer remains final.
+- Final thresholds and caps are documented.
+- Known limitations are recorded.
+
+## Day 7: Final Notebook and Submission Hardening
+
+Goal: produce the final Kaggle artifact and a short technical report.
+
+### Tasks
+
+- Consolidate notebook cells in final order.
+- Run full test inference.
+- Generate `submission.csv`.
+- Run strict submission validator.
+- Record runtime and fill rates.
+- Update `docs/CURRENT_STATE.md`.
+- Prepare final explanation: OCR, product extraction, validation, runtime, limitations.
+
+### Acceptance criteria
+
+- Final `submission.csv` passes validator.
+- Notebook can regenerate the submission.
+- No local data/artifacts are staged in git.
+- Final report notes include score, runtime, and key design decisions.
+
+## Not Building in This Roadmap
+
+- Paid OCR API integration.
+- VLM fallback as a core model.
+- Production web service.
+- Manual annotation UI.
+- Large GPU-only fine-tuning.
+
+## Progress Tracking
+
+Update this file at the end of each sprint:
+
+- mark completed tasks with `[x]`
+- add commit hash if committed
+- record validation score and known blocker
+
+Current status:
+
+```text
+Day 1 not started.
+PRD written.
+Data is organized under data/raw/.
+Local repo is ahead of origin by one data-layout commit.
+```

@@ -20,7 +20,10 @@ PaddleOCR primary
 
 - `notebooks/lightweight-baseline-reference-starter.ipynb`: starter Kaggle notebook.
 - `docs/research/ura_hackathon_ocr_product_extraction_analysis.md`: problem analysis and initial ideas.
+- `docs/PRD.md`: detailed product requirements before implementation.
+- `docs/ROADMAP.md`: day-by-day sprint plan.
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`: accepted solution design.
+- `docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md`: task-level implementation plan.
 - `docs/`: living project context for future Codex sessions.
 
 ## Quick start
@@ -59,7 +62,7 @@ See `data/README.md` for the expected layout. If a `.crdownload` file exists, tr
 
 ## Next milestone
 
-Convert the design into an implementation plan, then build a Kaggle notebook/pipeline with:
+Review and approve the PRD/roadmap, then execute Day 1 of the Kaggle pipeline plan:
 
 1. data/path loading,
 2. submission validator,
