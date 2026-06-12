@@ -24,7 +24,7 @@ SUBSET_METRICS_PATH = OUTPUT_DIR / "day4_kaggle_subset_metrics.csv"
 SUBSET_ERRORS_PATH = OUTPUT_DIR / "day4_kaggle_subset_errors.csv"
 SUBSET_SKIPPED_PATH = OUTPUT_DIR / "day4_kaggle_subset_skipped.csv"
 SUBSET_REPORT_PATH = OUTPUT_DIR / "day4_kaggle_subset_report.json"
-DEFAULT_SUBSET_LIMIT = int(os.environ.get("URA_OCR_SUBSET_LIMIT", "3"))
+DEFAULT_SUBSET_LIMIT = int(os.environ.get("URA_OCR_SUBSET_LIMIT", "20"))
 NOISY_PRODUCT_KEYWORDS = {
     "breaking",
     "news",

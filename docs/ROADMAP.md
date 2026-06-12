@@ -138,7 +138,7 @@ Goal: run the first image-based OCR baseline and connect it to the product extra
 - [x] Implement OCR result schema with text, confidence, bbox, and engine.
 - [x] Implement OCR cache under ignored artifact directory.
 - [x] Add cached validation-subset runner and metric export.
-- Run PaddleOCR on a validation subset first.
+- [x] Run PaddleOCR on a validation subset first.
 - [x] Build `ocr_text` from OCR boxes.
 - [x] Add evaluation for OCR CER, product F1, and composite score.
 
@@ -146,8 +146,8 @@ Goal: run the first image-based OCR baseline and connect it to the product extra
 
 - [x] OCR cache can resume without recomputing completed images.
 - [x] Runtime per image is logged by the subset runner.
-- Full pipeline score is measured on validation subset.
-- OCR failure examples are added to error analysis.
+- [x] Full pipeline score is measured on validation subset.
+- [x] OCR failure examples are added to error analysis.
 
 Current Day 4 note:
 
@@ -157,8 +157,8 @@ Local smoke reached PaddleOCR import but failed before inference because langcha
 Kaggle CLI smoke kernel has been prepared to test PaddleOCR remotely on a synthetic image.
 Kaggle smoke version 3 passed with PaddleOCR 3.7.0 and MKLDNN disabled.
 Kaggle kernel now attaches competition source `the-2nd-ura-hackathon` and can auto-run a small real validation subset.
-First real 3-row OCR subset metrics are recorded: OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped rows 0.
-A larger 20-row subset is still pending before tuning.
+The fixed 20-row Kaggle version 8 baseline is recorded: OCR CER 0.6196, product F1 0.4813, composite 0.4409, mean runtime 14.8284 seconds/image, skipped rows 0.
+Day 4 is complete. Day 5 should begin with OCR length/box diagnostics and post-processing ablations on the same subset.
 ```
 
 ## Day 5: OCR Fallback and Post-processing
@@ -245,7 +245,8 @@ Day 1 implemented on branch codex/day1-foundation.
 Day 2 implemented; best oracle product F1 is 0.6025.
 Day 3.1 implemented; the current best oracle product F1 is 0.6696 with RapidFuzz.
 Brand windows are available but disabled by ablation.
-Day 4 cached PaddleOCR validation is next.
+Day 4 PaddleOCR baseline is measured on 20 Kaggle validation rows.
+Day 5 OCR diagnostics and post-processing are next.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.

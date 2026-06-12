@@ -70,6 +70,7 @@ REQUIRED_FILES = [
     "tests/test_cache.py",
     "tests/test_ocr_experiment.py",
     "tests/test_kaggle_kernel.py",
+    "tests/test_scripts.py",
     "docs/experiments/2026-06-12-day2-oracle-baselines.md",
     "docs/experiments/2026-06-12-day3-candidate-thresholds.md",
     "docs/experiments/2026-06-12-day3-1-catalog-quality.md",

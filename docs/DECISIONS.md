@@ -248,3 +248,32 @@ Consequences:
 
 - First accepted real subset metrics are based on version 7: 3 rows, OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped rows 0.
 - The next subset should be larger before using metrics for tuning.
+
+## Decision 010: Use a fixed 20-row baseline before OCR tuning
+
+Date: 2026-06-13
+
+Context:
+
+- The 3-row version 7 result was too small and reported composite 0.6299.
+- Version 8 ran the same deterministic validation sampling with a tracked 20-row limit.
+- Version 8 reported OCR CER 0.6196, product F1 0.4813, composite 0.4409, mean runtime 14.8284 seconds/image, and skipped rows 0.
+- Long document/table images with 74-75 boxes produced CER 1.0 and took 31-57 seconds.
+
+Decision:
+
+- Use version 8's fixed 20-row result as the minimum directional baseline for Day 5.
+- Do not tune OCR or product logic from the 3-row score.
+- Add diagnostic and post-processing ablations that reuse existing OCR outputs before rerunning PaddleOCR.
+- Keep fallback OCR and ranker work deferred until the primary-output failure modes are measured.
+
+Reason:
+
+- The larger subset exposes runtime variance, empty-label false positives, and long-text CER failures hidden by the smoke-sized run.
+- Offline post-processing experiments are faster and isolate OCR-output handling from model inference.
+
+Consequences:
+
+- Day 4 is considered complete at the baseline-measurement level.
+- Day 5 starts with text-length, box-count, line-selection, and product false-positive diagnostics.
+- Any new Kaggle run should preserve the same deterministic subset so metric changes are comparable.

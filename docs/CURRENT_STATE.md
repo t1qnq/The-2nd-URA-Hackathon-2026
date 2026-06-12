@@ -1,13 +1,12 @@
 # Current State
 
-Last updated: 2026-06-12
+Last updated: 2026-06-13
 
 ## Currently working on
 
-- Day 4 OCR subset runner is implemented on branch `codex/day1-foundation`.
-- Kaggle OCR smoke passed on version 3 of `quchngcquang/ura-ocr-smoke-test`.
-- Kaggle kernel metadata now attaches the real competition source `the-2nd-ura-hackathon`.
-- The next step is to push the updated Kaggle kernel and download the first real OCR subset metrics.
+- Day 4 OCR baseline is measured on a fixed 20-row Kaggle validation subset.
+- Kaggle kernel version 8 completed with skipped rows 0.
+- The next implementation stage is Day 5 OCR diagnostics and post-processing ablation on the same fixed subset.
 
 ## Recently completed
 
@@ -74,6 +73,11 @@ Last updated: 2026-06-12
 - Ran Kaggle kernel version 6: skipped rows dropped from 3 to 0, but OCR CER worsened to 0.4253 after including a hard image.
 - Added minimal catalog-noise filtering in the standalone Kaggle runner to suppress ambiguous/news labels such as `NA` and `BREAKING NEWS`.
 - Ran Kaggle kernel version 7: 3 real rows, OCR CER 0.4253, product F1 0.6667, composite score 0.6299, mean runtime 4.9063 seconds/image, skipped rows 0.
+- Increased the tracked Kaggle subset default from 3 to 20 with a failing-then-passing regression test.
+- Ran Kaggle kernel version 8: 20 rows, OCR CER 0.6196, product F1 0.4813, composite score 0.4409, mean runtime 14.8284 seconds/image, skipped rows 0.
+- Recorded the 20-row error distribution: 12 OCR-and-product errors, 7 OCR-only errors, and 1 fully correct row.
+- Confirmed long document/table images with 74-75 OCR boxes can take 31-57 seconds and often have CER 1.0.
+- Made the test scripts use `outputs/pytest-tmp` and disable pytest's cache provider because the Windows default pytest temp/cache directories are inaccessible.
 
 ## Open issues
 
@@ -81,19 +85,21 @@ Last updated: 2026-06-12
 - No leaderboard score is recorded yet.
 - No data or image artifacts are tracked in git.
 - OCR environment smoke has passed on Kaggle using a synthetic image.
-- A first tiny PaddleOCR validation subset has been run on Kaggle, but only 3 rows. Metrics are directional, not stable enough for tuning decisions.
+- The current OCR baseline is still only 20 rows. It is adequate for directional ablations but not a final validation estimate.
 - Local OCR smoke is blocked by PaddleOCR/PaddleX import dependencies and model-host connectivity; real OCR metrics should be produced in Kaggle or a prepared local OCR environment.
-- False positives remain meaningful: 63.80% predicted non-empty versus 60.94% ground truth.
+- Ten of the 20 baseline rows have OCR CER 1.0, mainly from empty-label mismatches and long document/table images.
+- Product false positives remain visible, including an empty-label row predicted as `NAN Optipro`.
+- Runtime is unstable: the mean is 14.8284 seconds/image, with several 30-58 second long-document cases.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
 - Remaining false positives include broad category labels and news/media entities that are valid catalog tokens but not the target product.
 
 ## Next recommended steps
 
-1. Increase `URA_OCR_SUBSET_LIMIT` or tracked default from 3 to 20 after confirming version 7 remains stable.
-2. Re-run the Kaggle subset and compare OCR CER, product F1, composite score, runtime, and skipped rows.
-3. Inspect `img_0080`-style cases where OCR text is much longer than ground truth and decide whether a text-length/line-selection ablation is needed.
-4. Tune PaddleOCR config only after recording a larger baseline CER/product F1/runtime.
-5. Keep product experiments independent from OCR post-processing.
+1. Add OCR diagnostic columns for predicted character count, GT/predicted length ratio, and high-box-count flags.
+2. Run a no-rerun post-processing ablation on the fixed 20-row outputs: no cap versus 300/400/500-character caps and simple line selection.
+3. Add product false-positive gating for empty/news-style cases and measure product F1 separately from OCR changes.
+4. Re-run the same 20-row Kaggle subset only after an ablation has a clear hypothesis.
+5. Keep ranker work deferred until OCR-derived candidate recall improves.
 
 ## Notes for Codex
 

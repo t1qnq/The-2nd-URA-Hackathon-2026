@@ -26,7 +26,7 @@ Kaggle install:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 ```
 
-This checks that required project context files exist, the starter notebook is valid JSON, and Day 1 unit tests pass.
+This checks required project files, notebook JSON, and the full unit-test suite. Pytest uses `outputs/pytest-tmp` and disables its cache provider so Windows temp/cache permission issues do not block tests.
 
 ## Run Day 1 data foundation check
 
@@ -202,21 +202,23 @@ Latest smoke result:
 | 5 | Passed | Produced first 3-row metrics, but skipped 3 image-read failures |
 | 6 | Passed | RGB PNG retry reduced skipped rows to 0, but product false positives remained |
 | 7 | Passed | Catalog-noise filtering improved product F1 to 0.6667 on the same 3-row subset |
+| 8 | Passed | Fixed 20-row baseline: OCR CER 0.6196, product F1 0.4813, composite 0.4409, skipped 0 |
 
 Version 5 and later should continue after per-image read/OCR errors and record them in `day4_kaggle_subset_skipped.csv`.
 
-Latest 3-row subset metrics:
+Latest 20-row subset metrics:
 
 | Metric | Value |
 |---|---:|
-| Rows | 3 |
-| OCR CER | 0.4253 |
-| Product F1 | 0.6667 |
-| Composite score | 0.6299 |
-| Mean runtime/image | 4.9063 sec |
+| Rows | 20 |
+| OCR CER | 0.6196 |
+| Product F1 | 0.4813 |
+| Composite score | 0.4409 |
+| Mean runtime/image | 14.8284 sec |
+| Elapsed time | 297.9343 sec |
 | Skipped rows | 0 |
-| Predicted OCR non-empty rate | 1.0000 |
-| Predicted product non-empty rate | 0.0000 |
+| Predicted OCR non-empty rate | 0.9500 |
+| Predicted product non-empty rate | 0.4000 |
 
 Current competition source:
 
@@ -224,7 +226,7 @@ Current competition source:
 the-2nd-ura-hackathon
 ```
 
-The default subset limit is 3 images. Change it in the kernel environment by setting `URA_OCR_SUBSET_LIMIT` before running the script, or edit `DEFAULT_SUBSET_LIMIT` in `kaggle_kernel/run_ura_pipeline.py` for a tracked experiment.
+The tracked default subset limit is 20 images. Override it with `URA_OCR_SUBSET_LIMIT` only for an explicitly named experiment.
 
 If `kaggle kernels output` prints a Windows `charmap` codec error after listing downloaded files, inspect the files directly. In the observed run, the files were downloaded successfully despite the CLI process returning a non-zero exit code.
 

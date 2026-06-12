@@ -1,0 +1,15 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_test_scripts_use_project_local_pytest_temp_and_disable_cache():
+    powershell_script = (ROOT / "scripts" / "test.ps1").read_text(encoding="utf-8")
+    bash_script = (ROOT / "scripts" / "test.sh").read_text(encoding="utf-8")
+
+    for script in [powershell_script, bash_script]:
+        assert "--basetemp" in script
+        assert "outputs" in script
+        assert "pytest-tmp" in script
+        assert "no:cacheprovider" in script

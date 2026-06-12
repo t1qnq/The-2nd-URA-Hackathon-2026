@@ -4,17 +4,16 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Increase the Kaggle validation subset beyond the first 3-row smoke baseline.
-- Re-run PaddleOCR subset on Kaggle using the smoke-tested CPU config: `enable_mkldnn=False`, `enable_hpi=False`, `cpu_threads=2`.
-- Inspect OCR subset CER, product F1, composite score, runtime, skipped image count, and long-OCR cases.
+- Add OCR diagnostic columns for character count, GT/predicted length ratio, and high-box-count cases.
+- Build a post-processing ablation that can score existing OCR outputs without rerunning PaddleOCR.
+- Test text caps and simple line selection on the fixed 20-row version 8 baseline.
 
 ## Next
 
-- Compare the 20-row subset against the first 3-row version 7 metrics: OCR CER 0.4253, product F1 0.6667, composite 0.6299.
-- Save OCR subset metrics and error examples under ignored `outputs/`.
-- Inspect `day4_kaggle_subset_skipped.csv` if skipped image count is non-zero.
-- Document the first OCR subset result.
-- Decide whether the smoke-tested PaddleOCR 3.7.0 stack is stable enough for full inference or should be pinned to an older OCR stack.
+- Add product false-positive gating for empty/news-style thumbnails.
+- Re-run the same 20-row Kaggle subset only after the offline ablation identifies a promising rule.
+- Compare OCR CER, product F1, composite score, runtime, and activation rate against version 8.
+- Decide whether long-document handling belongs in OCR post-processing or a conditional fallback path.
 
 ## Later
 

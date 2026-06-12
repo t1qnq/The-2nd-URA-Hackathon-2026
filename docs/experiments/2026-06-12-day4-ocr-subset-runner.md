@@ -1,6 +1,7 @@
 # Day 4 Experiment: OCR Subset Runner and Local Smoke
 
 Date: 2026-06-12
+Last updated: 2026-06-13
 
 ## Purpose
 
@@ -15,7 +16,7 @@ Add the reproducible runner needed for the first image-based OCR validation subs
 | Metric export | Implemented | OCR CER, product F1, composite score, runtime, cache hit rate |
 | CLI scripts | Implemented | `scripts/run_ocr_subset.ps1` and `scripts/run_ocr_subset.sh` |
 | Unit tests | Implemented | Uses fake OCR runner; no heavy OCR import required |
-| Real PaddleOCR metrics | Not yet available | Local smoke is blocked before inference |
+| Real PaddleOCR metrics | Available | Kaggle version 8 completed a 20-row validation subset |
 
 ## Local Smoke Attempt
 
@@ -71,6 +72,7 @@ Observed runs:
 | 5 | COMPLETE | Produced first real metrics | rows 3, OCR CER 0.2012, product F1 0.0000, composite 0.3195, skipped 3 |
 | 6 | COMPLETE | Retried unreadable images as RGB PNG | rows 3, OCR CER 0.4253, product F1 0.0000, composite 0.2299, skipped 0 |
 | 7 | COMPLETE | Added catalog-noise filtering | rows 3, OCR CER 0.4253, product F1 0.6667, composite 0.6299, skipped 0 |
+| 8 | COMPLETE | Increased tracked default to 20 rows | OCR CER 0.6196, product F1 0.4813, composite 0.4409, skipped 0 |
 
 Version 3 runtime config:
 
@@ -97,38 +99,59 @@ Version 4 showed that a single unreadable image can abort the whole run. The run
 
 Version 6 added RGB PNG retry for `Image read Error` cases. Version 7 added a minimal standalone catalog filter that removes ambiguous short labels and news/media labels before product matching.
 
-## First Real Subset Metrics
+## Real Subset Metrics
 
-Latest accepted tiny subset run: version 7, limit 3.
+Version 8 is the first subset large enough to use as a directional Day 4 baseline.
 
 | Metric | Value |
 |---|---:|
-| Rows | 3 |
-| OCR CER | 0.4253 |
-| Product F1 | 0.6667 |
-| Composite score | 0.6299 |
-| Mean runtime/image | 4.9063 sec |
-| Elapsed seconds | 15.1486 |
+| Rows | 20 |
+| OCR CER | 0.6196 |
+| Product F1 | 0.4813 |
+| Composite score | 0.4409 |
+| Mean runtime/image | 14.8284 sec |
+| Elapsed seconds | 297.9343 |
 | Skipped rows | 0 |
-| Predicted OCR non-empty rate | 1.0000 |
-| Predicted product non-empty rate | 0.0000 |
+| Predicted OCR non-empty rate | 0.9500 |
+| Predicted product non-empty rate | 0.4000 |
 
-Per-row summary:
+Comparison against the 3-row smoke-sized result:
 
-| image_id | GT product | Pred product | OCR CER | Product F1 | Error type |
-|---|---|---|---:|---:|---|
-| `img_0145` | empty | empty | 0.2258 | 1.0000 | OCR error |
-| `img_0080` | Pate Cot Den Hai Phong | empty | 1.0000 | 0.0000 | OCR and product error |
-| `img_2660` | empty | empty | 0.0500 | 1.0000 | OCR error |
+| Metric | Version 7: 3 rows | Version 8: 20 rows | Change |
+|---|---:|---:|---:|
+| OCR CER | 0.4253 | 0.6196 | +0.1943 |
+| Product F1 | 0.6667 | 0.4813 | -0.1854 |
+| Composite | 0.6299 | 0.4409 | -0.1890 |
+| Mean runtime/image | 4.9063 sec | 14.8284 sec | +9.9221 sec |
+| Skipped rows | 0 | 0 | unchanged |
+
+Error distribution:
+
+| Error type | Rows | Share |
+|---|---:|---:|
+| OCR and product error | 12 | 60% |
+| OCR error only | 7 | 35% |
+| Correct | 1 | 5% |
+
+Representative failures:
+
+| image_id | Observation | Implication |
+|---|---|---|
+| `img_6029` | GT OCR/product are empty, but OCR reads packaging and predicts `NAN Optipro` | Product extraction needs an empty-label/thumbnail-context guard |
+| `img_5812` | 75 OCR boxes, CER 1.0, runtime 56.94 sec | Long document/table images dominate runtime and need line/length handling |
+| `img_5597` | 74 boxes, CER 1.0, partial product F1 0.4444 | Full-page table OCR is too verbose for the label style |
+| `img_0080` | Package text is read, but GT OCR is only a short overlay phrase | OCR box selection and label-style mismatch need an ablation |
+| `img_5294` | Empty OCR and empty product are both correct | Zero-box output must remain a valid prediction path |
 
 Interpretation:
 
 | Finding | Implication |
 |---|---|
-| OCR runs on real Kaggle images with skipped rows 0 | Environment blocker is resolved for a small subset |
-| Product false positives dropped after filtering `NA`/news labels | Standalone runner now better matches the safer catalog direction from Day 3.1 |
-| `img_0080` has CER 1.0 because predicted OCR includes many product/package tokens while GT OCR is short | Need a larger subset before deciding whether to add OCR length caps, line selection, or label-style post-processing |
-| 3 rows are too few for tuning | Next run should use at least 20 rows |
+| OCR runs on 20 real Kaggle images with skipped rows 0 | The environment and image retry path are stable enough for Day 5 ablations |
+| The 3-row score was optimistic | Future tuning decisions must use the 20-row baseline or a larger fixed subset |
+| Ten rows have CER 1.0 | OCR post-processing and label-style alignment are now the main OCR bottlenecks |
+| Runtime rises sharply on 70+ box images | Quality signals should include box/character count and trigger selective handling |
+| Product F1 is 0.4813 despite oracle F1 0.6696 | OCR/candidate interface and false-positive gating need work before adding a ranker |
 
 Latest OCR rows:
 
@@ -141,12 +164,12 @@ Latest OCR rows:
 
 | Command | Result |
 |---|---|
-| `python -m pytest tests/test_ocr_experiment.py -q` | Passed |
-| `python -m pytest tests/test_kaggle_kernel.py -q` | `4 passed` |
-| `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1` | `57 passed` |
+| Default-limit test before code change | Failed as expected: `3 != 20` |
+| Default-limit test after code change | Passed |
+| `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1` | `65 passed` |
 | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lint.ps1` | Passed |
-| `python -m ura_ocr.ocr_experiment --help` | Passed |
+| Kaggle kernel version 8 | COMPLETE |
 
 ## Decision
 
-The runner and Kaggle OCR environment are ready for a larger validation subset. The first 3-row metrics are recorded, but they are only a smoke-sized measurement. The next step is to increase the subset to at least 20 rows and compare metrics before tuning OCR or product logic.
+Use version 8's fixed 20-row result as the Day 4 directional baseline. Do not tune from the 3-row version 7 score. The next implementation should add OCR quality/length diagnostics and run post-processing ablations on the same fixed subset before introducing fallback OCR.

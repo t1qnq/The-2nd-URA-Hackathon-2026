@@ -112,6 +112,12 @@ def test_find_competition_data_prefers_attached_competition_dir(tmp_path):
     assert module.find_competition_data(tmp_path) == competition_dir
 
 
+def test_default_subset_limit_tracks_next_day4_baseline_size():
+    module = _load_runner_module()
+
+    assert module.DEFAULT_SUBSET_LIMIT == 20
+
+
 def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeypatch):
     module = _load_runner_module()
     data_dir = tmp_path / "the-2nd-ura-hackathon"
