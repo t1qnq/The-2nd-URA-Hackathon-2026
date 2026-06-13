@@ -26,6 +26,7 @@ Last updated: 2026-06-13
 - The design is at `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
 - Exploratory box-retention results favor whole-box cap 500: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
+- Day 5.3 Task 1 is implemented: `src/ura_ocr/ocr_box_retention.py` provides a pure whole-box text cap helper with diagnostics and focused tests.
 
 ## Recently completed
 
