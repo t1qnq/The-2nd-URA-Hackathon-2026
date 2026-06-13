@@ -15,6 +15,7 @@ Last updated: 2026-06-13
 - The task-level TDD plan is at `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md`.
 - Day 5.1 Task 1 is implemented: `src/ura_ocr/product_match.py` provides pure exact-match selectors with token-sequence boundaries, duplicate normalized-label handling, longest-label selection, and Vietnamese label preservation tests.
 - Day 5.1 Task 2 core is implemented: `src/ura_ocr/product_match_experiment.py` validates experiment rows, enforces cached version 9 parity, scores all three strategy settings, classifies error types, and applies deterministic acceptance gates.
+- Day 5.1 Task 3 is implemented: the experiment module now has real-data context reconstruction, strategy predictors with unchanged fuzzy fallback, deterministic artifact writing, CLI entrypoint, script wrappers, and setup inventory coverage.
 
 ## Recently completed
 
@@ -96,6 +97,7 @@ Last updated: 2026-06-13
 - Accepted `cap_500` as the current default long-OCR post-processing rule.
 - Implemented the Day 5.1 pure exact-match selector with TDD; focused selector/text/product tests pass with 19 tests.
 - Implemented the Day 5.1 experiment evaluator core with TDD; focused selector/evaluator/evaluate/metrics tests pass with 18 tests.
+- Added the Day 5.1 real-data adapter, CLI, script wrappers, and 5-artifact writer; focused adapter/script tests pass with 11 tests.
 
 ## Open issues
 
@@ -113,8 +115,8 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Execute Task 3 of the Day 5.1 plan with TDD: add real-data adapters, CLI, wrappers, and ignored artifacts.
-2. Build and run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
+1. Execute Task 4 of the Day 5.1 plan: run the tracked oracle and cached-OCR exact-match ablation.
+2. Document the offline metrics, changed rows, deterministic artifact paths, and accept/reject verdict.
 3. Integrate the longest token-sequence selector only if every offline gate passes.
 4. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
 5. Keep ranker work deferred while candidate recall@5 remains 0.5973.

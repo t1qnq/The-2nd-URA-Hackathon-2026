@@ -21,3 +21,11 @@ def test_test_scripts_use_unique_pytest_temp_directories():
 
     assert "[guid]::NewGuid" in powershell_script
     assert "pytest-tmp-$$" in bash_script
+
+
+def test_product_match_experiment_scripts_call_module():
+    powershell_script = (ROOT / "scripts" / "run_product_match_experiment.ps1").read_text(encoding="utf-8")
+    bash_script = (ROOT / "scripts" / "run_product_match_experiment.sh").read_text(encoding="utf-8")
+
+    assert "ura_ocr.product_match_experiment" in powershell_script
+    assert "ura_ocr.product_match_experiment" in bash_script

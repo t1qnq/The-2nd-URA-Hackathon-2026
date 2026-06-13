@@ -1,12 +1,19 @@
 from __future__ import annotations
 
+import argparse
+import importlib.util
+import json
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 import pandas as pd
 
-from .evaluate import _error_type
+from .evaluate import _error_type, make_validation_split
 from .metrics import token_f1
+from .product_match import select_first_exact_product, select_longest_exact_product
+from .text import normalize_key
 
 
 Predictor = Callable[[str], str]
@@ -20,6 +27,14 @@ class ProductMatchExperimentResult:
     metrics: pd.DataFrame
     changes: pd.DataFrame
     report: dict[str, object]
+
+
+@dataclass(frozen=True)
+class ProductMatchExperimentInputs:
+    oracle_rows: pd.DataFrame
+    ocr_rows: pd.DataFrame
+    oracle_predictors: dict[str, Predictor]
+    ocr_predictors: dict[str, Predictor]
 
 
 def evaluate_product_match_strategies(
@@ -91,6 +106,139 @@ def evaluate_product_match_strategies(
         changes=changes,
         report=report,
     )
+
+
+def build_strategy_predictors(
+    catalog: list[str],
+    fuzzy_threshold: float = 95.0,
+    current_predictor: Predictor | None = None,
+) -> dict[str, Predictor]:
+    if not 0 <= fuzzy_threshold <= 100:
+        raise ValueError("fuzzy_threshold must be between 0 and 100")
+
+    def fuzzy_only(text: str) -> str:
+        try:
+            from rapidfuzz import fuzz, process
+        except ImportError:
+            return ""
+        match = process.extractOne(str(text), catalog, scorer=fuzz.WRatio)
+        if match and float(match[1]) >= fuzzy_threshold:
+            return str(match[0])
+        return ""
+
+    def current(text: str) -> str:
+        if current_predictor is not None:
+            return str(current_predictor(str(text)))
+        text_key = normalize_key(text)
+        if not text_key:
+            return ""
+        for product in catalog:
+            if normalize_key(product) in text_key:
+                return product
+        return fuzzy_only(text)
+
+    def with_exact(selector: Callable[[object, list[str]], str]) -> Predictor:
+        return lambda text: selector(text, catalog) or fuzzy_only(str(text))
+
+    return {
+        "current_first_substring": current,
+        "first_token_sequence": with_exact(select_first_exact_product),
+        "longest_token_sequence": with_exact(select_longest_exact_product),
+    }
+
+
+def build_real_experiment_inputs(
+    labels: pd.DataFrame,
+    cached_rows: pd.DataFrame,
+    runner_module,
+    fuzzy_threshold: float = 95.0,
+) -> ProductMatchExperimentInputs:
+    _validate_rows(labels, {"image_id", "ocr_text", "product_name"}, "labels")
+    _validate_rows(
+        cached_rows,
+        {"image_id", "gt_ocr", "pred_ocr", "gt_product", "pred_product", "ocr_cer"},
+        "cached_rows",
+    )
+
+    oracle_train, oracle_val = make_validation_split(labels, val_frac=0.2, seed=42)
+    oracle_catalog = runner_module.product_catalog(oracle_train)
+    oracle_rows = oracle_val[["image_id", "ocr_text", "product_name"]].rename(
+        columns={"ocr_text": "gt_ocr", "product_name": "gt_product"}
+    )
+
+    candidate_limit = max(len(cached_rows) * 5, len(cached_rows))
+    sampled = runner_module.validation_subset(labels, limit=candidate_limit)
+    expected_ids = sampled.head(len(cached_rows))["image_id"].astype(str).tolist()
+    actual_ids = cached_rows["image_id"].astype(str).tolist()
+    if actual_ids != expected_ids:
+        raise ValueError("cached image_id order does not match version 9 subset")
+
+    cached_train = labels.drop(index=sampled.index)
+    if cached_train.empty:
+        cached_train = labels
+    cached_catalog = runner_module.product_catalog(cached_train)
+
+    return ProductMatchExperimentInputs(
+        oracle_rows=oracle_rows.reset_index(drop=True),
+        ocr_rows=cached_rows.reset_index(drop=True).copy(),
+        oracle_predictors=build_strategy_predictors(
+            oracle_catalog,
+            fuzzy_threshold=fuzzy_threshold,
+            current_predictor=_runner_predictor(runner_module, oracle_catalog, fuzzy_threshold),
+        ),
+        ocr_predictors=build_strategy_predictors(
+            cached_catalog,
+            fuzzy_threshold=fuzzy_threshold,
+            current_predictor=_runner_predictor(runner_module, cached_catalog, fuzzy_threshold),
+        ),
+    )
+
+
+def load_runner_module(path: str | Path):
+    runner_path = Path(path)
+    spec = importlib.util.spec_from_file_location("ura_day5_1_kaggle_runner", runner_path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load Kaggle runner: {runner_path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def write_product_match_artifacts(
+    result: ProductMatchExperimentResult,
+    output_dir: str | Path,
+) -> dict[str, Path]:
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+    paths = {
+        "oracle_rows": output_path / "day5_1_exact_match_oracle_rows.csv",
+        "ocr_rows": output_path / "day5_1_exact_match_ocr_rows.csv",
+        "metrics": output_path / "day5_1_exact_match_metrics.csv",
+        "changes": output_path / "day5_1_exact_match_changes.csv",
+        "report": output_path / "day5_1_exact_match_report.json",
+    }
+    result.oracle_rows.to_csv(paths["oracle_rows"], index=False, encoding="utf-8")
+    result.ocr_rows.to_csv(paths["ocr_rows"], index=False, encoding="utf-8")
+    result.metrics.to_csv(paths["metrics"], index=False, encoding="utf-8")
+    result.changes.to_csv(paths["changes"], index=False, encoding="utf-8")
+    report = dict(result.report)
+    report["artifacts"] = {name: str(path) for name, path in paths.items()}
+    paths["report"].write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
+    return paths
+
+
+def _runner_predictor(runner_module, catalog: list[str], threshold: float) -> Predictor:
+    def predict(text: str) -> str:
+        try:
+            return str(runner_module.predict_product(str(text), catalog, threshold=threshold))
+        except TypeError:
+            return str(runner_module.predict_product(str(text), catalog))
+
+    return predict
 
 
 def _validate_rows(frame: pd.DataFrame, required: set[str], name: str) -> None:
@@ -211,3 +359,36 @@ def _metric(metrics: pd.DataFrame, dataset: str, setting: str) -> pd.Series:
     if len(rows) != 1:
         raise ValueError(f"missing metric row for {dataset}/{setting}")
     return rows.iloc[0]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run the Day 5.1 exact product match ablation.")
+    parser.add_argument("--labels", default="data/raw/train_labels.csv")
+    parser.add_argument("--cached-ocr", default="outputs/kaggle/day4_kaggle_subset.csv")
+    parser.add_argument("--runner", default="kaggle_kernel/run_ura_pipeline.py")
+    parser.add_argument("--output-dir", default="outputs")
+    parser.add_argument("--fuzzy-threshold", type=float, default=95.0)
+    args = parser.parse_args()
+
+    labels = pd.read_csv(args.labels, keep_default_na=False)
+    cached_rows = pd.read_csv(args.cached_ocr, keep_default_na=False)
+    runner_module = load_runner_module(args.runner)
+    inputs = build_real_experiment_inputs(
+        labels,
+        cached_rows,
+        runner_module,
+        fuzzy_threshold=args.fuzzy_threshold,
+    )
+    result = evaluate_product_match_strategies(
+        inputs.oracle_rows,
+        inputs.ocr_rows,
+        inputs.oracle_predictors,
+        inputs.ocr_predictors,
+    )
+    paths = write_product_match_artifacts(result, args.output_dir)
+    print(paths["report"].read_text(encoding="utf-8"))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
