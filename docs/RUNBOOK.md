@@ -258,6 +258,26 @@ Generated files are ignored by Git:
 
 The tracked command requires exact version 8 baseline parity before evaluating variants. Kaggle kernel version 9 confirmed the accepted `cap_500` result with OCR CER 0.5478, Product F1 0.4896, composite 0.4747, activation rate 0.15, and skipped rows 0. See `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
 
+## Run Day 5.1 exact product match ablation
+
+This experiment reuses the fixed version 9 CSV and does not invoke PaddleOCR:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_product_match_experiment.ps1
+```
+
+It writes ignored artifacts:
+
+| Artifact | Purpose |
+|---|---|
+| `outputs/day5_1_exact_match_oracle_rows.csv` | Oracle holdout row-level predictions for all exact-match strategies |
+| `outputs/day5_1_exact_match_ocr_rows.csv` | Cached OCR row-level predictions for all exact-match strategies |
+| `outputs/day5_1_exact_match_metrics.csv` | Oracle and cached-OCR metric summary |
+| `outputs/day5_1_exact_match_changes.csv` | Rows changed versus the current first-substring baseline |
+| `outputs/day5_1_exact_match_report.json` | Machine-readable parity, gates, selected setting, and artifact paths |
+
+The tracked run rejected `longest_token_sequence`: cached OCR Product F1 improved to 0.5036, but oracle Product F1 was 0.6488, below the 0.6696 floor, and oracle false positives/missed products increased. Do not integrate this selector into the Kaggle runner. See `docs/experiments/2026-06-13-day5-1-exact-match-specificity.md`.
+
 ## Lint context
 
 ```bash

@@ -89,6 +89,8 @@ REQUIRED_FILES = [
     "docs/experiments/2026-06-12-day3-candidate-thresholds.md",
     "docs/experiments/2026-06-12-day3-1-catalog-quality.md",
     "docs/experiments/2026-06-12-day4-ocr-subset-runner.md",
+    "docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md",
+    "docs/experiments/2026-06-13-day5-1-exact-match-specificity.md",
 ]
 
 PLACEHOLDER_PATTERNS = [

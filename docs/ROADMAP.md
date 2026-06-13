@@ -251,6 +251,7 @@ Day 3.1 implemented; the current best oracle product F1 is 0.6696 with RapidFuzz
 Brand windows are available but disabled by ablation.
 Day 4 PaddleOCR baseline is measured on 20 Kaggle validation rows.
 Day 5 cap_500 post-processing is accepted offline and confirmed by Kaggle kernel version 9.
+Day 5.1 exact-match specificity was tested offline and rejected; the Kaggle runner remains on the version 9 product matcher.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.
