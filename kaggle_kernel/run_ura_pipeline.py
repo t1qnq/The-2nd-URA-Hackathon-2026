@@ -23,9 +23,20 @@ SUBSET_PREDICTIONS_PATH = OUTPUT_DIR / "day4_kaggle_subset.csv"
 SUBSET_METRICS_PATH = OUTPUT_DIR / "day4_kaggle_subset_metrics.csv"
 SUBSET_ERRORS_PATH = OUTPUT_DIR / "day4_kaggle_subset_errors.csv"
 SUBSET_SKIPPED_PATH = OUTPUT_DIR / "day4_kaggle_subset_skipped.csv"
+SUBSET_OCR_BOXES_PATH = OUTPUT_DIR / "day4_kaggle_subset_ocr_boxes.csv"
 SUBSET_REPORT_PATH = OUTPUT_DIR / "day4_kaggle_subset_report.json"
 DEFAULT_SUBSET_LIMIT = int(os.environ.get("URA_OCR_SUBSET_LIMIT", "20"))
 DEFAULT_OCR_TEXT_CAP = 500
+OCR_BOX_COLUMNS = [
+    "image_id",
+    "box_index",
+    "text",
+    "conf",
+    "bbox",
+    "runtime_sec",
+    "used_normalized_image",
+    "source_image_suffix",
+]
 NOISY_PRODUCT_KEYWORDS = {
     "breaking",
     "news",
@@ -273,6 +284,7 @@ def run_subset_mode(
 
     rows: list[dict[str, object]] = []
     skipped: list[dict[str, object]] = []
+    box_rows: list[dict[str, object]] = []
     started = time.perf_counter()
     for item in subset.itertuples(index=False):
         if len(rows) >= limit:
@@ -288,6 +300,8 @@ def run_subset_mode(
                 }
             )
             continue
+        used_normalized_image = False
+        ocr_source_path = image_path
         try:
             ocr_rows, runtime_sec = ocr_func(image_path)
         except Exception as exc:  # pragma: no cover - depends on Kaggle image/backend state
@@ -298,6 +312,8 @@ def run_subset_mode(
                         output_dir / "normalized_images",
                     )
                     ocr_rows, runtime_sec = ocr_func(normalized_path)
+                    used_normalized_image = True
+                    ocr_source_path = normalized_path
                 except Exception as retry_exc:  # pragma: no cover - depends on Kaggle image/backend state
                     skipped.append(
                         {
@@ -318,6 +334,15 @@ def run_subset_mode(
                     }
                 )
                 continue
+        box_rows.extend(
+            ocr_box_records(
+                image_id=image_id,
+                ocr_rows=ocr_rows,
+                runtime_sec=runtime_sec,
+                image_path=ocr_source_path,
+                used_normalized_image=used_normalized_image,
+            )
+        )
         raw_pred_ocr = build_text(ocr_rows)
         postprocess = apply_conditional_text_cap(raw_pred_ocr)
         pred_ocr = str(postprocess["text"])
@@ -351,6 +376,8 @@ def run_subset_mode(
     pd.DataFrame([metrics]).to_csv(output_dir / SUBSET_METRICS_PATH.name, index=False, encoding="utf-8")
     errors.to_csv(output_dir / SUBSET_ERRORS_PATH.name, index=False, encoding="utf-8")
     skipped_df.to_csv(output_dir / SUBSET_SKIPPED_PATH.name, index=False, encoding="utf-8")
+    boxes_path = output_dir / SUBSET_OCR_BOXES_PATH.name
+    pd.DataFrame(box_rows, columns=OCR_BOX_COLUMNS).to_csv(boxes_path, index=False, encoding="utf-8")
 
     report = {
         "ok": bool(rows),
@@ -365,6 +392,8 @@ def run_subset_mode(
         "metrics_path": str(output_dir / SUBSET_METRICS_PATH.name),
         "errors_path": str(output_dir / SUBSET_ERRORS_PATH.name),
         "skipped_path": str(output_dir / SUBSET_SKIPPED_PATH.name),
+        "ocr_boxes_path": str(boxes_path),
+        "ocr_box_rows": int(len(box_rows)),
     }
     (output_dir / SUBSET_REPORT_PATH.name).write_text(
         json.dumps(report, ensure_ascii=False, indent=2),
@@ -385,6 +414,30 @@ def normalize_image_for_ocr(image_path: Path, output_dir: Path) -> Path:
     with Image.open(image_path) as image:
         image.convert("RGB").save(normalized_path)
     return normalized_path
+
+
+def ocr_box_records(
+    image_id: str,
+    ocr_rows,
+    runtime_sec: float,
+    image_path: Path,
+    used_normalized_image: bool,
+) -> list[dict[str, object]]:
+    records = []
+    for index, row in enumerate(ocr_rows):
+        records.append(
+            {
+                "image_id": image_id,
+                "box_index": index,
+                "text": clean_text(row.get("text", "")),
+                "conf": row.get("conf", ""),
+                "bbox": row.get("bbox", ""),
+                "runtime_sec": round(float(runtime_sec), 4),
+                "used_normalized_image": bool(used_normalized_image),
+                "source_image_suffix": image_path.suffix.lower(),
+            }
+        )
+    return records
 
 
 def validation_subset(labels, limit: int):

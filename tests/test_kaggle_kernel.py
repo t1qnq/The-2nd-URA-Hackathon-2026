@@ -176,6 +176,28 @@ def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeyp
     assert predictions.loc[0, "raw_pred_chars"] > 500
     assert predictions.loc[0, "pred_chars"] <= 500
     assert bool(predictions.loc[0, "postprocess_activated"]) is True
+    boxes = _read_boxes(tmp_path / "outputs")
+    assert boxes[["image_id", "box_index", "text", "conf", "bbox"]].to_dict(orient="records") == [
+        {
+            "image_id": predictions.loc[0, "image_id"],
+            "box_index": 0,
+            "text": "Vinamilk Flex " + "x" * 600,
+            "conf": 0.9,
+            "bbox": "[]",
+        },
+        {
+            "image_id": predictions.loc[1, "image_id"],
+            "box_index": 0,
+            "text": "Vinamilk Flex " + "x" * 600,
+            "conf": 0.9,
+            "bbox": "[]",
+        },
+    ]
+    assert boxes["used_normalized_image"].tolist() == [False, False]
+    assert boxes["source_image_suffix"].tolist() == [".jpg", ".jpg"]
+    assert set(boxes["runtime_sec"]) == {0.25}
+    assert report["ocr_boxes_path"] == str(tmp_path / "outputs" / "day4_kaggle_subset_ocr_boxes.csv")
+    assert report["ocr_box_rows"] == 2
 
 
 def test_run_subset_mode_continues_after_one_ocr_failure(tmp_path):
@@ -262,6 +284,48 @@ def test_run_subset_mode_retries_normalized_png_after_image_read_error(tmp_path,
     assert report["metrics"]["rows"] == 1
     assert report["skipped_rows"] == 0
     assert seen_suffixes == [".jpg", ".png"]
+    boxes = _read_boxes(tmp_path / "outputs")
+    assert boxes["used_normalized_image"].tolist() == [True]
+    assert boxes["source_image_suffix"].tolist() == [".png"]
+
+
+def test_run_subset_mode_writes_box_header_when_ocr_returns_no_boxes(tmp_path):
+    module = _load_runner_module()
+    data_dir = tmp_path / "the-2nd-ura-hackathon"
+    train_images = data_dir / "train_images" / "train_images"
+    train_images.mkdir(parents=True)
+    labels = [
+        ("img_0001", "", ""),
+        ("img_0002", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0003", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0004", "Vinamilk Flex", "Vinamilk Flex"),
+        ("img_0005", "Pate Ha Long", "Pate Ha Long"),
+        ("img_0006", "Vinamilk Flex", "Vinamilk Flex"),
+    ]
+    (data_dir / "train_labels.csv").write_text(
+        "image_id,ocr_text,product_name\n"
+        + "\n".join(",".join(row) for row in labels)
+        + "\n",
+        encoding="utf-8",
+    )
+    for image_id, _ocr_text, _product in labels:
+        (train_images / f"{image_id}.jpg").write_text("", encoding="utf-8")
+
+    report = module.run_subset_mode(data_dir, tmp_path / "outputs", limit=1, ocr_func=lambda _path: ([], 0.1))
+
+    boxes = _read_boxes(tmp_path / "outputs")
+    assert boxes.empty
+    assert boxes.columns.tolist() == [
+        "image_id",
+        "box_index",
+        "text",
+        "conf",
+        "bbox",
+        "runtime_sec",
+        "used_normalized_image",
+        "source_image_suffix",
+    ]
+    assert report["ocr_box_rows"] == 0
 
 
 def test_subset_product_catalog_filters_ambiguous_and_news_labels():
@@ -283,6 +347,12 @@ def test_subset_product_catalog_filters_ambiguous_and_news_labels():
 
     assert catalog == ["Pate Cột Đèn Hải Phòng"]
     assert module.predict_product("KÊNH7 BREAKING NEWS", catalog) == ""
+
+
+def _read_boxes(output_dir):
+    path = output_dir / "day4_kaggle_subset_ocr_boxes.csv"
+    assert path.is_file()
+    return pd.read_csv(path, keep_default_na=False)
 
 
 def _load_runner_module():
