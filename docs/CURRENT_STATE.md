@@ -10,7 +10,8 @@ Last updated: 2026-06-13
 - The written design at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` is approved.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
 - Both offline and remote runs report OCR CER 0.5478, Product F1 0.4896, composite 0.4747, and activation rate 0.15.
-- The next bottleneck is product false-positive gating or box-aware OCR retention on the same fixed subset.
+- Day 5.1 direction is selected: replace catalog-order-first exact matching with longest token-sequence exact matching if tracked gates pass.
+- The proposed design is at `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md` and awaits written-spec review.
 
 ## Recently completed
 
@@ -107,10 +108,10 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Run a separate product false-positive gating ablation, especially for empty-label rows predicted as `NAN Optipro`.
-2. Preserve raw OCR box geometry in a future Kaggle artifact before testing box-aware retention.
-3. Keep the fixed 20-row subset for directional comparability, then expand validation before finalizing.
-4. Reassess fallback OCR only after cheap post-processing and product gating are exhausted.
+1. Review the Day 5.1 exact-match specificity design.
+2. Write the task-level implementation plan after spec approval.
+3. Run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
+4. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
 5. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex

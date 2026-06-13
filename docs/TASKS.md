@@ -5,8 +5,8 @@
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
 - Preserve version 8 and version 9 outputs as fixed comparison artifacts.
-- Design a separate product false-positive gating ablation with TDD.
-- Analyze empty-label rows and broad catalog matches such as `NAN Optipro`.
+- Review `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md`.
+- After approval, write the Day 5.1 implementation plan and execute it with TDD.
 
 ## Next
 
