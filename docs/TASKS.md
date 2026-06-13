@@ -15,11 +15,11 @@
 - The Day 5.3 implementation plan is at `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
 - Day 5.3 Task 1 pure helper is implemented and focused tests pass.
 - Day 5.3 Task 2 offline experiment core is implemented and focused tests pass.
+- Day 5.3 Task 3 script wrappers are implemented and covered by script tests.
 
 ## Next
 
-- Execute Day 5.3 Task 3: script wrappers and setup inventory.
-- Run the whole-box OCR cap offline ablation and record accept/reject gates.
+- Run the Day 5.3 whole-box OCR cap offline ablation and record accept/reject gates.
 - Integrate the whole-box cap into the Kaggle runner only if offline gates pass.
 - Expand validation beyond 20 rows before freezing the final pipeline.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.

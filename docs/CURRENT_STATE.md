@@ -28,6 +28,7 @@ Last updated: 2026-06-13
 - Exploratory box-retention results favor whole-box cap 500: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
 - Day 5.3 Task 1 is implemented: `src/ura_ocr/ocr_box_retention.py` provides a pure whole-box text cap helper with diagnostics and focused tests.
 - Day 5.3 Task 2 core is implemented: `src/ura_ocr/ocr_box_retention_experiment.py` validates version 10 predictions plus box artifacts, scores current versus whole-box cap, applies acceptance gates, and writes experiment artifacts.
+- Day 5.3 Task 3 is implemented: `scripts/run_ocr_box_retention.ps1` and `.sh` run the offline box-retention experiment.
 
 ## Recently completed
 

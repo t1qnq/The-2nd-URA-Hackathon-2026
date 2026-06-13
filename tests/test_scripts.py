@@ -29,3 +29,11 @@ def test_product_match_experiment_scripts_call_module():
 
     assert "ura_ocr.product_match_experiment" in powershell_script
     assert "ura_ocr.product_match_experiment" in bash_script
+
+
+def test_ocr_box_retention_scripts_call_module():
+    powershell_script = (ROOT / "scripts" / "run_ocr_box_retention.ps1").read_text(encoding="utf-8")
+    bash_script = (ROOT / "scripts" / "run_ocr_box_retention.sh").read_text(encoding="utf-8")
+
+    assert "ura_ocr.ocr_box_retention_experiment" in powershell_script
+    assert "ura_ocr.ocr_box_retention_experiment" in bash_script

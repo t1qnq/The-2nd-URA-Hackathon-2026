@@ -69,6 +69,8 @@ REQUIRED_FILES = [
     "scripts/run_ocr_subset.sh",
     "scripts/run_ocr_postprocess.ps1",
     "scripts/run_ocr_postprocess.sh",
+    "scripts/run_ocr_box_retention.ps1",
+    "scripts/run_ocr_box_retention.sh",
     "scripts/run_product_match_experiment.ps1",
     "scripts/run_product_match_experiment.sh",
     "tests/test_paths.py",
