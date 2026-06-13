@@ -9,11 +9,12 @@
 - Pure selector, deterministic experiment evaluator core, real-data adapter, CLI, script wrappers, and ignored artifact writer are implemented.
 - The tracked offline ablation rejected `longest_token_sequence`; do not modify the Kaggle runner for Day 5.1.
 - Day 5.2 selected next step: preserve raw OCR box geometry as an ignored Kaggle artifact.
-- The implementation plan is written; next is TDD implementation in the Kaggle runner.
+- Day 5.2 is implemented and confirmed on Kaggle version 10 with 273 OCR box rows.
+- Next is designing a box-aware OCR retention ablation using the new artifact.
 
 ## Next
 
-- Preserve raw OCR boxes in a future remote artifact for box-aware retention experiments.
+- Use preserved raw OCR boxes for box-aware retention experiments.
 - Expand validation beyond 20 rows before freezing the final pipeline.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 

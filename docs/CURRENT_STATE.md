@@ -21,6 +21,7 @@ Last updated: 2026-06-13
 - Day 5.2 direction is selected: preserve raw OCR boxes from the Kaggle runner before attempting box-aware retention.
 - The design is at `docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md`.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-2-ocr-box-artifacts-plan.md`.
+- Kaggle kernel version 10 confirmed Day 5.2: metrics stayed unchanged and `day4_kaggle_subset_ocr_boxes.csv` downloaded with 273 box rows.
 
 ## Recently completed
 
@@ -105,6 +106,7 @@ Last updated: 2026-06-13
 - Added the Day 5.1 real-data adapter, CLI, script wrappers, and 5-artifact writer; focused adapter/script tests pass with 11 tests.
 - Ran the Day 5.1 tracked offline ablation twice with matching artifact hashes; recorded the rejection at `docs/experiments/2026-06-13-day5-1-exact-match-specificity.md`.
 - Explored conservative Day 5.2 product-matching variants; none are safe enough on oracle, so raw OCR box artifact capture is selected as the next low-risk step.
+- Added OCR box artifact export to the Kaggle subset runner and confirmed it on Kaggle kernel version 10: 20 rows, 273 OCR box rows, OCR CER 0.5478, Product F1 0.4896, composite 0.4747, skipped rows 0.
 
 ## Open issues
 
@@ -122,10 +124,9 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Implement the Day 5.2 box artifact with TDD without changing predictions or metrics.
-2. Confirm once on Kaggle that the artifact downloads for the fixed 20-row subset.
-3. Record the Day 5.2 experiment and durable decision.
-4. Keep ranker work deferred while candidate recall@5 remains 0.5973.
+1. Use the new box artifact to design a box-aware OCR retention ablation.
+2. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
+3. Expand validation beyond 20 rows before freezing the final pipeline.
 
 ## Notes for Codex
 

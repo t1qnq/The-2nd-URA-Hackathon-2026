@@ -278,6 +278,24 @@ It writes ignored artifacts:
 
 The tracked run rejected `longest_token_sequence`: cached OCR Product F1 improved to 0.5036, but oracle Product F1 was 0.6488, below the 0.6696 floor, and oracle false positives/missed products increased. Do not integrate this selector into the Kaggle runner. See `docs/experiments/2026-06-13-day5-1-exact-match-specificity.md`.
 
+## Inspect Day 5.2 OCR box artifacts
+
+Kaggle kernel version 10 writes raw OCR box rows for the fixed subset:
+
+```powershell
+kaggle kernels output quchngcquang/ura-ocr-smoke-test -p outputs/kaggle -o
+Import-Csv outputs/kaggle/day4_kaggle_subset_ocr_boxes.csv | Measure-Object
+Import-Csv outputs/kaggle/day4_kaggle_subset_ocr_boxes.csv | Group-Object image_id | Sort-Object Count -Descending | Select-Object -First 10 Name,Count
+```
+
+The confirmed version 10 artifact has 273 OCR box rows. Metrics stay unchanged from version 9: OCR CER 0.5478, Product F1 0.4896, composite 0.4747, skipped rows 0.
+
+| Artifact | Purpose |
+|---|---|
+| `outputs/kaggle/day4_kaggle_subset_ocr_boxes.csv` | Per-box OCR text, confidence, bbox, runtime, and PNG retry diagnostics |
+
+Use this artifact for box-aware retention experiments. It is ignored by Git and should not be committed.
+
 ## Lint context
 
 ```bash

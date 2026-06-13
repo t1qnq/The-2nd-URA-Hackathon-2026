@@ -309,3 +309,32 @@ Consequences:
 - Runtime remains an OCR-engine concern; the observed version-to-version runtime change is not credited to the cap.
 - The 20-row result remains directional, so validation must expand before the final pipeline is frozen.
 - The next focused ablation should target product false positives or box-aware OCR retention rather than adding a ranker immediately.
+
+## Decision 012: Preserve OCR box artifacts from Kaggle subset runs
+
+Date: 2026-06-13
+
+Context:
+
+- Day 5 `cap_500` improved the fixed subset score but collapsed OCR boxes into joined text for offline analysis.
+- Day 5.1 exact-match specificity improved the cached 20-row product score but failed broader oracle gates.
+- The worst OCR rows are long document/table-like thumbnails with many OCR boxes, especially `img_5812`, `img_5597`, and `img_5855`.
+- Future box-aware retention needs raw OCR text, confidence, and bbox geometry without rerunning PaddleOCR.
+
+Decision:
+
+- Write `day4_kaggle_subset_ocr_boxes.csv` for Kaggle subset runs.
+- Include image ID, box index, text, confidence, bbox, runtime, PNG retry flag, and source image suffix.
+- Keep existing prediction and metric outputs unchanged.
+- Keep generated box artifacts ignored by Git.
+
+Reason:
+
+- The artifact captures evidence needed for the next OCR retention ablation while avoiding a risky model or scoring change.
+- Kaggle kernel version 10 confirmed 273 box rows, skipped rows 0, and unchanged metrics: OCR CER 0.5478, Product F1 0.4896, composite 0.4747.
+
+Consequences:
+
+- Offline analysis can inspect OCR geometry and confidence without rerunning PaddleOCR.
+- The artifact can become large for bigger subset runs, so it remains an output artifact only.
+- The next experiment should use the box artifact to test spatial/text-retention rules before considering heavier OCR fallback.
