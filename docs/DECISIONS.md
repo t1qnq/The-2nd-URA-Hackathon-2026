@@ -277,3 +277,35 @@ Consequences:
 - Day 4 is considered complete at the baseline-measurement level.
 - Day 5 starts with text-length, box-count, line-selection, and product false-positive diagnostics.
 - Any new Kaggle run should preserve the same deterministic subset so metric changes are comparable.
+
+## Decision 011: Cap normalized OCR output at 500 characters
+
+Date: 2026-06-13
+
+Context:
+
+- Kaggle kernel version 8 reported OCR CER 0.6196, Product F1 0.4813, and composite 0.4409 on the fixed 20-row subset.
+- Three long OCR outputs contained 663-1,068 characters and dominated the text-length error distribution.
+- A tracked offline sweep compared no cap with 300, 400, 450, and 500-character caps using exact version 8 product and metric parity.
+- `cap_500` produced the highest composite score and changed only one product prediction.
+- Kaggle kernel version 9 reproduced the offline metrics exactly.
+
+Decision:
+
+- Normalize whitespace, then cap OCR output at 500 characters only when normalized length exceeds 500.
+- Apply the cap before product prediction and metric scoring.
+- Keep raw OCR text and before/after character counts in the Kaggle subset artifact.
+- Keep package and standalone Kaggle helper behavior parity-tested.
+
+Reason:
+
+- Version 9 improved OCR CER from 0.6196 to 0.5478, Product F1 from 0.4813 to 0.4896, and composite from 0.4409 to 0.4747.
+- The rule activated on 3 of 20 rows, remained below the 50% activation gate, and skipped no rows.
+- The rule is deterministic, leakage-free, inexpensive, and does not add OCR inference runtime.
+
+Consequences:
+
+- `cap_500` is the current default long-OCR post-processing rule.
+- Runtime remains an OCR-engine concern; the observed version-to-version runtime change is not credited to the cap.
+- The 20-row result remains directional, so validation must expand before the final pipeline is frozen.
+- The next focused ablation should target product false positives or box-aware OCR retention rather than adding a ranker immediately.

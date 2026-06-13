@@ -5,12 +5,12 @@ Last updated: 2026-06-13
 ## Currently working on
 
 - Day 4 OCR baseline is measured on a fixed 20-row Kaggle validation subset.
-- Kaggle kernel version 8 completed with skipped rows 0.
-- Day 5 direction A is approved: run OCR post-processing ablations offline before changing the Kaggle kernel.
+- Kaggle kernel version 9 confirmed the accepted Day 5 `cap_500` rule with skipped rows 0.
+- Day 5 deterministic OCR post-processing is complete.
 - The written design at `docs/superpowers/specs/2026-06-13-day5-ocr-postprocess-ablation-design.md` is approved.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
-- The tracked offline ablation accepted `cap_500`: OCR CER 0.5478, Product F1 0.4896, and composite 0.4747 on the same 20 rows.
-- The next gate is parity-tested integration and one Kaggle confirmation run; no full-test inference should start yet.
+- Both offline and remote runs report OCR CER 0.5478, Product F1 0.4896, composite 0.4747, and activation rate 0.15.
+- The next bottleneck is product false-positive gating or box-aware OCR retention on the same fixed subset.
 
 ## Recently completed
 
@@ -87,6 +87,9 @@ Last updated: 2026-06-13
 - Added a reproducible offline post-processing runner that requires exact version 8 product and metric parity.
 - Ran the fixed cap sweep; `cap_500` improved composite from 0.4409 to 0.4747 and activated on 3 of 20 rows.
 - Recorded the Day 5 offline result at `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
+- Added package/standalone parity tests and applied the cap before product prediction and scoring.
+- Ran Kaggle kernel version 9: 20 rows, OCR CER 0.5478, Product F1 0.4896, composite 0.4747, mean runtime 14.0542 seconds/image, activation rate 0.15, skipped rows 0.
+- Accepted `cap_500` as the current default long-OCR post-processing rule.
 
 ## Open issues
 
@@ -98,17 +101,17 @@ Last updated: 2026-06-13
 - Local OCR smoke is blocked by PaddleOCR/PaddleX import dependencies and model-host connectivity; real OCR metrics should be produced in Kaggle or a prepared local OCR environment.
 - Ten of the 20 baseline rows have OCR CER 1.0, mainly from empty-label mismatches and long document/table images.
 - Product false positives remain visible, including an empty-label row predicted as `NAN Optipro`.
-- Runtime is unstable: the mean is 14.8284 seconds/image, with several 30-58 second long-document cases.
+- Runtime is unstable: version 9 mean runtime is 14.0542 seconds/image, with several long-document cases still dominating latency.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
 - Remaining false positives include broad category labels and news/media entities that are valid catalog tokens but not the target product.
 
 ## Next recommended steps
 
-1. Add package/standalone parity tests for the accepted 500-character cap.
-2. Apply the rule before product prediction and metric scoring in the Kaggle runner.
-3. Re-run the same 20-row Kaggle subset and compare it with version 8.
-4. Record the durable decision only after remote confirmation.
-5. Keep ranker and fallback OCR work deferred until this post-processing hypothesis is resolved.
+1. Run a separate product false-positive gating ablation, especially for empty-label rows predicted as `NAN Optipro`.
+2. Preserve raw OCR box geometry in a future Kaggle artifact before testing box-aware retention.
+3. Keep the fixed 20-row subset for directional comparability, then expand validation before finalizing.
+4. Reassess fallback OCR only after cheap post-processing and product gating are exhausted.
+5. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex
 

@@ -1,7 +1,7 @@
 # Day 5 OCR Text-Cap Ablation
 
 Date: 2026-06-13
-Status: Offline accepted; Kaggle confirmation pending
+Status: Accepted offline and confirmed on Kaggle kernel version 9
 
 ## Objective
 
@@ -70,11 +70,26 @@ The experiment stops before variant selection if any row-level product predictio
 
 The 499-character output for `img_5597` is expected: the first 500 characters end in whitespace and the rule trims the right edge.
 
+## Kaggle Confirmation
+
+Kaggle kernel version 9 ran the same deterministic 20-row subset with the cap applied before product prediction and scoring.
+
+| Metric | Version 8 baseline | Version 9 cap_500 | Delta |
+|---|---:|---:|---:|
+| OCR CER | 0.6196 | 0.5478 | -0.0718 |
+| Product F1 | 0.4813 | 0.4896 | +0.0083 |
+| Composite | 0.4409 | 0.4747 | +0.0338 |
+| Mean runtime/image | 14.8284 sec | 14.0542 sec | -0.7742 sec |
+| Activation rate | 0.00 | 0.15 | +0.15 |
+| Skipped rows | 0 | 0 | 0 |
+
+All five remote acceptance gates passed. The activated rows were `img_5812`, `img_5597`, and `img_5855`, matching the offline ablation.
+
 ## Decision
 
-Proceed with `cap_500` for parity-tested integration into the standalone Kaggle runner, then rerun the same 20-row subset remotely. Keep the rule only if the Kaggle result preserves the offline acceptance gates.
+Keep `cap_500` as the current standalone Kaggle default for OCR outputs longer than 500 normalized characters.
 
-Do not start fallback OCR, ranker training, or full-test inference until remote confirmation is recorded.
+The next experiment should isolate product false-positive gating or preserve raw OCR boxes for box-aware retention. Do not attribute the small runtime reduction to the cap because post-processing occurs after OCR.
 
 ## Limitations
 

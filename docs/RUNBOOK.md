@@ -203,6 +203,7 @@ Latest smoke result:
 | 6 | Passed | RGB PNG retry reduced skipped rows to 0, but product false positives remained |
 | 7 | Passed | Catalog-noise filtering improved product F1 to 0.6667 on the same 3-row subset |
 | 8 | Passed | Fixed 20-row baseline: OCR CER 0.6196, product F1 0.4813, composite 0.4409, skipped 0 |
+| 9 | Passed | `cap_500` confirmed: OCR CER 0.5478, Product F1 0.4896, composite 0.4747, activation 0.15, skipped 0 |
 
 Version 5 and later should continue after per-image read/OCR errors and record them in `day4_kaggle_subset_skipped.csv`.
 
@@ -211,14 +212,16 @@ Latest 20-row subset metrics:
 | Metric | Value |
 |---|---:|
 | Rows | 20 |
-| OCR CER | 0.6196 |
-| Product F1 | 0.4813 |
-| Composite score | 0.4409 |
-| Mean runtime/image | 14.8284 sec |
-| Elapsed time | 297.9343 sec |
+| OCR CER | 0.5478 |
+| Product F1 | 0.4896 |
+| Composite score | 0.4747 |
+| Mean runtime/image | 14.0542 sec |
+| Elapsed time | 282.3299 sec |
 | Skipped rows | 0 |
 | Predicted OCR non-empty rate | 0.9500 |
 | Predicted product non-empty rate | 0.4000 |
+| Post-process activation rate | 0.1500 |
+| Mean raw/output chars | 189.9 / 125.95 |
 
 Current competition source:
 
@@ -253,7 +256,7 @@ Generated files are ignored by Git:
 | `outputs/day5_ocr_postprocess_errors.csv` | Non-perfect OCR/product rows |
 | `outputs/day5_ocr_postprocess_report.json` | Machine-readable winner and artifact paths |
 
-The tracked command requires exact version 8 baseline parity before evaluating variants. The accepted offline result is `cap_500`, with OCR CER 0.5478, Product F1 0.4896, and composite 0.4747. See `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
+The tracked command requires exact version 8 baseline parity before evaluating variants. Kaggle kernel version 9 confirmed the accepted `cap_500` result with OCR CER 0.5478, Product F1 0.4896, composite 0.4747, activation rate 0.15, and skipped rows 0. See `docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md`.
 
 ## Lint context
 

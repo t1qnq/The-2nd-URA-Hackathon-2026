@@ -4,17 +4,15 @@
 
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
-- Execute `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
-- Follow red-green-refactor and commit at each reviewable task boundary.
-- Preserve version 8 outputs as the fixed offline ablation input.
-- Add package/standalone parity tests for the accepted `cap_500` rule.
-- Integrate `cap_500` into the Kaggle runner before product prediction and scoring.
+- Preserve version 8 and version 9 outputs as fixed comparison artifacts.
+- Design a separate product false-positive gating ablation with TDD.
+- Analyze empty-label rows and broad catalog matches such as `NAN Optipro`.
 
 ## Next
 
-- Push one new Kaggle kernel version and confirm the same 20-row metrics.
-- Keep or reject the rule using the recorded acceptance gates.
-- Add product false-positive gating as a separate later ablation.
+- Preserve raw OCR boxes in a future remote artifact for box-aware retention experiments.
+- Expand validation beyond 20 rows before freezing the final pipeline.
+- Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 
 ## Later
 

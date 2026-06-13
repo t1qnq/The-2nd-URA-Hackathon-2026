@@ -934,7 +934,7 @@ git commit -m "feat: cap long Kaggle OCR output"
 - Modify: `docs/TASKS.md`
 - Modify: `docs/DECISIONS.md`
 
-- [ ] **Step 1: Push the Kaggle kernel and poll to completion**
+- [x] **Step 1: Push the Kaggle kernel and poll to completion**
 
 Run:
 
@@ -945,7 +945,7 @@ kaggle kernels status quchngcquang/ura-ocr-smoke-test
 
 Poll until status is `KernelWorkerStatus.COMPLETE` or `ERROR`. Do not start another version while one is running.
 
-- [ ] **Step 2: Download and inspect remote outputs**
+- [x] **Step 2: Download and inspect remote outputs**
 
 Run:
 
@@ -961,7 +961,7 @@ Import-Csv outputs\kaggle\day4_kaggle_subset.csv |
 
 The known Windows `charmap` exit after successful downloads is cosmetic only when all expected files exist.
 
-- [ ] **Step 3: Evaluate the remote acceptance gate**
+- [x] **Step 3: Evaluate the remote acceptance gate**
 
 Compare the new remote metrics against version 8:
 
@@ -975,7 +975,7 @@ Compare the new remote metrics against version 8:
 
 If any gate fails, revert only the cap integration in a new commit, keep the experiment tooling, and document the rejected remote ablation. Do not use `git reset` or remove the experiment history.
 
-- [ ] **Step 4: Synchronize all long-lived docs**
+- [x] **Step 4: Synchronize all long-lived docs**
 
 Update the experiment record with the Kaggle version and exact remote metrics. Update:
 
@@ -985,7 +985,7 @@ Update the experiment record with the Kaggle version and exact remote metrics. U
 - `docs/TASKS.md`: next task becomes product false-positive gating or box-aware OCR retention.
 - `docs/DECISIONS.md`: add Decision 011 with evidence and consequences.
 
-- [ ] **Step 5: Run final verification**
+- [x] **Step 5: Run final verification**
 
 Run:
 
@@ -1004,7 +1004,7 @@ Expected:
 - `git diff --check` exits 0,
 - outputs remain ignored.
 
-- [ ] **Step 6: Commit the remote result and docs**
+- [x] **Step 6: Commit the remote result and docs**
 
 ```powershell
 git add docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md docs/CURRENT_STATE.md docs/ROADMAP.md docs/RUNBOOK.md docs/TASKS.md docs/DECISIONS.md
