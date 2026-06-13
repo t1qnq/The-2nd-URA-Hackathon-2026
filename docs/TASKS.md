@@ -8,7 +8,8 @@
 - Execute `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md` with TDD.
 - Pure selector, deterministic experiment evaluator core, real-data adapter, CLI, script wrappers, and ignored artifact writer are implemented.
 - The tracked offline ablation rejected `longest_token_sequence`; do not modify the Kaggle runner for Day 5.1.
-- Next is designing a more conservative product-matching ablation.
+- Day 5.2 selected next step: preserve raw OCR box geometry as an ignored Kaggle artifact.
+- Next is writing the Day 5.2 implementation plan.
 
 ## Next
 

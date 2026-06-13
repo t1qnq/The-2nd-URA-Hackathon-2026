@@ -18,6 +18,8 @@ Last updated: 2026-06-13
 - Day 5.1 Task 3 is implemented: the experiment module now has real-data context reconstruction, strategy predictors with unchanged fuzzy fallback, deterministic artifact writing, CLI entrypoint, script wrappers, and setup inventory coverage.
 - Day 5.1 offline ablation is complete and rejected: `longest_token_sequence` improves cached OCR Product F1 to 0.5036 and composite to 0.4830, but oracle Product F1 is only 0.6488 and oracle false positives/missed products increase.
 - The Kaggle runner remains unchanged after Day 5.1 because the offline gates failed.
+- Day 5.2 direction is selected: preserve raw OCR boxes from the Kaggle runner before attempting box-aware retention.
+- The design is at `docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md`.
 
 ## Recently completed
 
@@ -101,6 +103,7 @@ Last updated: 2026-06-13
 - Implemented the Day 5.1 experiment evaluator core with TDD; focused selector/evaluator/evaluate/metrics tests pass with 18 tests.
 - Added the Day 5.1 real-data adapter, CLI, script wrappers, and 5-artifact writer; focused adapter/script tests pass with 11 tests.
 - Ran the Day 5.1 tracked offline ablation twice with matching artifact hashes; recorded the rejection at `docs/experiments/2026-06-13-day5-1-exact-match-specificity.md`.
+- Explored conservative Day 5.2 product-matching variants; none are safe enough on oracle, so raw OCR box artifact capture is selected as the next low-risk step.
 
 ## Open issues
 
@@ -118,9 +121,9 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Do not execute Day 5.1 Kaggle integration; the offline gates rejected `longest_token_sequence`.
-2. Design the next conservative product-matching ablation, likely frequency-regularized specificity or a precision-first false-positive gate.
-3. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
+1. Write the Day 5.2 implementation plan for OCR box artifact capture.
+2. Implement the box artifact with TDD without changing predictions or metrics.
+3. Confirm once on Kaggle that the artifact downloads for the fixed 20-row subset.
 4. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex
