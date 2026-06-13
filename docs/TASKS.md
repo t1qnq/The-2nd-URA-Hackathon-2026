@@ -6,7 +6,8 @@
 - Keep local competition data under `data/raw/`.
 - Preserve version 8 and version 9 outputs as fixed comparison artifacts.
 - Execute `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md` with TDD.
-- Pure selector is implemented; next is the deterministic experiment engine and acceptance gates.
+- Pure selector and deterministic experiment evaluator core are implemented.
+- Next is the real-data adapter, CLI, script wrappers, and ignored artifacts.
 - Do not modify the Kaggle runner until the offline acceptance gates pass.
 
 ## Next

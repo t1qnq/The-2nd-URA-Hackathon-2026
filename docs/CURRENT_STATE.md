@@ -14,6 +14,7 @@ Last updated: 2026-06-13
 - The approved design is at `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md`.
 - The task-level TDD plan is at `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md`.
 - Day 5.1 Task 1 is implemented: `src/ura_ocr/product_match.py` provides pure exact-match selectors with token-sequence boundaries, duplicate normalized-label handling, longest-label selection, and Vietnamese label preservation tests.
+- Day 5.1 Task 2 core is implemented: `src/ura_ocr/product_match_experiment.py` validates experiment rows, enforces cached version 9 parity, scores all three strategy settings, classifies error types, and applies deterministic acceptance gates.
 
 ## Recently completed
 
@@ -94,6 +95,7 @@ Last updated: 2026-06-13
 - Ran Kaggle kernel version 9: 20 rows, OCR CER 0.5478, Product F1 0.4896, composite 0.4747, mean runtime 14.0542 seconds/image, activation rate 0.15, skipped rows 0.
 - Accepted `cap_500` as the current default long-OCR post-processing rule.
 - Implemented the Day 5.1 pure exact-match selector with TDD; focused selector/text/product tests pass with 19 tests.
+- Implemented the Day 5.1 experiment evaluator core with TDD; focused selector/evaluator/evaluate/metrics tests pass with 18 tests.
 
 ## Open issues
 
@@ -111,12 +113,11 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Execute Task 2 of the Day 5.1 plan with TDD: build the deterministic experiment engine and acceptance gates.
-2. Add the real-data adapters, CLI, and ignored artifacts for the exact-match ablation.
-3. Build and run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
-4. Integrate the longest token-sequence selector only if every offline gate passes.
-5. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
-6. Keep ranker work deferred while candidate recall@5 remains 0.5973.
+1. Execute Task 3 of the Day 5.1 plan with TDD: add real-data adapters, CLI, wrappers, and ignored artifacts.
+2. Build and run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
+3. Integrate the longest token-sequence selector only if every offline gate passes.
+4. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
+5. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex
 
