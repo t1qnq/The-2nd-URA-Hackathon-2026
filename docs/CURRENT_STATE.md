@@ -24,6 +24,7 @@ Last updated: 2026-06-13
 - Kaggle kernel version 10 confirmed Day 5.2: metrics stayed unchanged and `day4_kaggle_subset_ocr_boxes.csv` downloaded with 273 box rows.
 - Day 5.3 direction is selected: replace arbitrary character slicing with a whole-box OCR cap if offline gates pass.
 - The design is at `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
+- The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
 - Exploratory box-retention results favor whole-box cap 500: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
 
 ## Recently completed
@@ -127,8 +128,8 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Write the Day 5.3 implementation plan for the whole-box OCR cap.
-2. Implement the Day 5.3 offline ablation with TDD before changing the Kaggle runner.
+1. Execute the Day 5.3 implementation plan with TDD.
+2. Run the Day 5.3 offline ablation before changing the Kaggle runner.
 3. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
 4. Expand validation beyond 20 rows before freezing the final pipeline.
 

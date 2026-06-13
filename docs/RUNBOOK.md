@@ -321,6 +321,8 @@ Expected offline target from exploratory analysis:
 
 Do not change the Kaggle runner for Day 5.3 until the tracked offline experiment reproduces version 10 baseline parity and passes the gates documented in `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
 
+Implementation should follow `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
+
 ## Lint context
 
 ```bash

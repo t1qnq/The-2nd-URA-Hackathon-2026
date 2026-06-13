@@ -12,11 +12,12 @@
 - Day 5.2 is implemented and confirmed on Kaggle version 10 with 273 OCR box rows.
 - Day 5.3 selected next step: test whole-box OCR cap 500 using the new artifact.
 - The Day 5.3 design is at `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
+- The Day 5.3 implementation plan is at `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
 
 ## Next
 
-- Write the Day 5.3 implementation plan.
-- Implement the whole-box OCR cap offline ablation with TDD.
+- Execute the Day 5.3 implementation plan with TDD.
+- Run the whole-box OCR cap offline ablation and record accept/reject gates.
 - Integrate the whole-box cap into the Kaggle runner only if offline gates pass.
 - Expand validation beyond 20 rows before freezing the final pipeline.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
