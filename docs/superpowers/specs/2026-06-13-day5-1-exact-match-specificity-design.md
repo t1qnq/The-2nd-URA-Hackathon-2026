@@ -1,7 +1,7 @@
 # Day 5.1 Exact-Match Specificity Ablation Design
 
 Date: 2026-06-13
-Status: Proposed, awaiting written-spec review
+Status: Approved for implementation
 
 ## 1. Purpose
 

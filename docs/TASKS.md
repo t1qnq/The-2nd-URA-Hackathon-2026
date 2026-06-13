@@ -5,8 +5,8 @@
 - Keep source/setup files separate from local Kaggle data.
 - Keep local competition data under `data/raw/`.
 - Preserve version 8 and version 9 outputs as fixed comparison artifacts.
-- Review `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md`.
-- After approval, write the Day 5.1 implementation plan and execute it with TDD.
+- Execute `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md` with TDD.
+- Start with the pure selector; do not modify the Kaggle runner until the offline acceptance gates pass.
 
 ## Next
 

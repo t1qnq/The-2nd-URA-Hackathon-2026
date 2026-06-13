@@ -11,7 +11,8 @@ Last updated: 2026-06-13
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-ocr-postprocess-ablation-plan.md`.
 - Both offline and remote runs report OCR CER 0.5478, Product F1 0.4896, composite 0.4747, and activation rate 0.15.
 - Day 5.1 direction is selected: replace catalog-order-first exact matching with longest token-sequence exact matching if tracked gates pass.
-- The proposed design is at `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md` and awaits written-spec review.
+- The approved design is at `docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md`.
+- The task-level TDD plan is at `docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md`; implementation has not started.
 
 ## Recently completed
 
@@ -108,9 +109,9 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Review the Day 5.1 exact-match specificity design.
-2. Write the task-level implementation plan after spec approval.
-3. Run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
+1. Execute Task 1 of the Day 5.1 plan with TDD: add the pure exact-product selector.
+2. Build and run tracked oracle and cached-OCR exact-match ablations before changing the Kaggle runner.
+3. Integrate the longest token-sequence selector only if every offline gate passes.
 4. Preserve raw OCR box geometry in a later remote artifact for box-aware retention.
 5. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
