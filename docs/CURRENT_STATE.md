@@ -20,6 +20,7 @@ Last updated: 2026-06-13
 - The Kaggle runner remains unchanged after Day 5.1 because the offline gates failed.
 - Day 5.2 direction is selected: preserve raw OCR boxes from the Kaggle runner before attempting box-aware retention.
 - The design is at `docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md`.
+- The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-2-ocr-box-artifacts-plan.md`.
 
 ## Recently completed
 
@@ -121,9 +122,9 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Write the Day 5.2 implementation plan for OCR box artifact capture.
-2. Implement the box artifact with TDD without changing predictions or metrics.
-3. Confirm once on Kaggle that the artifact downloads for the fixed 20-row subset.
+1. Implement the Day 5.2 box artifact with TDD without changing predictions or metrics.
+2. Confirm once on Kaggle that the artifact downloads for the fixed 20-row subset.
+3. Record the Day 5.2 experiment and durable decision.
 4. Keep ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex

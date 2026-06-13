@@ -9,7 +9,7 @@
 - Pure selector, deterministic experiment evaluator core, real-data adapter, CLI, script wrappers, and ignored artifact writer are implemented.
 - The tracked offline ablation rejected `longest_token_sequence`; do not modify the Kaggle runner for Day 5.1.
 - Day 5.2 selected next step: preserve raw OCR box geometry as an ignored Kaggle artifact.
-- Next is writing the Day 5.2 implementation plan.
+- The implementation plan is written; next is TDD implementation in the Kaggle runner.
 
 ## Next
 
