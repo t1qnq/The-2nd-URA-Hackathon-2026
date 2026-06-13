@@ -26,6 +26,7 @@ REQUIRED_FILES = [
     "docs/superpowers/plans/2026-06-13-day5-2-ocr-box-artifacts-plan.md",
     "docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md",
     "docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md",
+    "docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md",
     "requirements.txt",
     ".env.example",
     ".gitignore",

@@ -22,6 +22,9 @@ Last updated: 2026-06-13
 - The design is at `docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md`.
 - The implementation plan is at `docs/superpowers/plans/2026-06-13-day5-2-ocr-box-artifacts-plan.md`.
 - Kaggle kernel version 10 confirmed Day 5.2: metrics stayed unchanged and `day4_kaggle_subset_ocr_boxes.csv` downloaded with 273 box rows.
+- Day 5.3 direction is selected: replace arbitrary character slicing with a whole-box OCR cap if offline gates pass.
+- The design is at `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
+- Exploratory box-retention results favor whole-box cap 500: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
 
 ## Recently completed
 
@@ -124,9 +127,10 @@ Last updated: 2026-06-13
 
 ## Next recommended steps
 
-1. Use the new box artifact to design a box-aware OCR retention ablation.
-2. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
-3. Expand validation beyond 20 rows before freezing the final pipeline.
+1. Write the Day 5.3 implementation plan for the whole-box OCR cap.
+2. Implement the Day 5.3 offline ablation with TDD before changing the Kaggle runner.
+3. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
+4. Expand validation beyond 20 rows before freezing the final pipeline.
 
 ## Notes for Codex
 

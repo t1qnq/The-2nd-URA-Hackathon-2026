@@ -10,11 +10,14 @@
 - The tracked offline ablation rejected `longest_token_sequence`; do not modify the Kaggle runner for Day 5.1.
 - Day 5.2 selected next step: preserve raw OCR box geometry as an ignored Kaggle artifact.
 - Day 5.2 is implemented and confirmed on Kaggle version 10 with 273 OCR box rows.
-- Next is designing a box-aware OCR retention ablation using the new artifact.
+- Day 5.3 selected next step: test whole-box OCR cap 500 using the new artifact.
+- The Day 5.3 design is at `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
 
 ## Next
 
-- Use preserved raw OCR boxes for box-aware retention experiments.
+- Write the Day 5.3 implementation plan.
+- Implement the whole-box OCR cap offline ablation with TDD.
+- Integrate the whole-box cap into the Kaggle runner only if offline gates pass.
 - Expand validation beyond 20 rows before freezing the final pipeline.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 

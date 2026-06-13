@@ -296,6 +296,31 @@ The confirmed version 10 artifact has 273 OCR box rows. Metrics stay unchanged f
 
 Use this artifact for box-aware retention experiments. It is ignored by Git and should not be committed.
 
+## Planned Day 5.3 whole-box OCR cap
+
+The selected Day 5.3 direction is a whole-box version of the accepted `cap_500` rule. Instead of slicing the joined OCR string at character 500, the rule keeps complete OCR boxes in runner order until adding the next box would exceed 500 characters.
+
+Inputs for the offline experiment:
+
+| Artifact | Purpose |
+|---|---|
+| `outputs/kaggle/day4_kaggle_subset.csv` | Version 10 fixed-subset predictions and current `cap_500` metrics |
+| `outputs/kaggle/day4_kaggle_subset_ocr_boxes.csv` | Version 10 per-box OCR text, confidence, and bbox artifact |
+| `data/raw/train_labels.csv` | Validation labels and product catalog source |
+| `kaggle_kernel/run_ura_pipeline.py` | Self-contained product predictor used by the Kaggle runner |
+
+Expected offline target from exploratory analysis:
+
+| Metric | Current `cap_500` | Whole-box cap 500 |
+|---|---:|---:|
+| OCR CER | 0.5478 | 0.5441 |
+| Product F1 | 0.4896 | 0.4896 |
+| Composite score | 0.4747 | 0.4761 |
+| Changed OCR rows | 0 | 3 |
+| Changed product rows | 0 | 0 |
+
+Do not change the Kaggle runner for Day 5.3 until the tracked offline experiment reproduces version 10 baseline parity and passes the gates documented in `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
+
 ## Lint context
 
 ```bash
