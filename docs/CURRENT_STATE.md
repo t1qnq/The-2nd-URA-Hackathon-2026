@@ -7,6 +7,8 @@ Last updated: 2026-06-15
 - `docs/URA_KAGGLE_VALIDATION_PLAYBOOK.md` is now the project standard for validation design, leakage control, OOF artifacts, OCR decision panels, experiment gates, and final-submission selection.
 - The playbook distinguishes the fixed 20-row parity panel from the planned deterministic 100-row OCR decision panel and a later untouched final audit.
 - The next validation-foundation gap is canonical five-fold product OOF with duplicate-group constraints and fold-local catalogs.
+- The Lean product OOF design is approved at `docs/superpowers/specs/2026-06-15-lean-product-oof-design.md`: exact SHA-256 groups, `StratifiedGroupKFold`, fold-local catalogs, frozen threshold 95, row-level artifacts, and group-balanced diagnostics.
+- Near-duplicate perceptual grouping, custom fold optimization, and known-duplicate lookup are explicitly deferred so OOF work does not delay the 100-row OCR panel.
 - Kaggle version 11 passed Layer 0 parity on the fixed 20 rows: 20 predictions, 273 OCR boxes, zero skipped rows, exact row-level offline parity, OCR CER 0.5441, Product F1 0.4896, and composite 0.4761.
 - Day 4 OCR baseline is measured on a fixed 20-row Kaggle validation subset.
 - Kaggle kernel version 9 confirmed the accepted Day 5 `cap_500` rule with skipped rows 0.
@@ -151,8 +153,8 @@ Last updated: 2026-06-15
 
 ## Next recommended steps
 
-1. Resolve the execution order between canonical product OOF and the locked 100-row OCR panel.
-2. Version duplicate groups and canonical five-fold assignments with fold-local catalogs.
+1. Write the TDD implementation plan for the approved Lean product OOF design.
+2. Version exact duplicate groups and canonical five-fold assignments with fold-local catalogs.
 3. Run the deterministic 100-row OCR decision panel after its IDs and gates are frozen.
 4. Run an untouched final audit before promoting whole-box cap into the final pipeline.
 5. Keep product ranker work deferred while candidate recall@5 remains 0.5973.

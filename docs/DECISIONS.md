@@ -398,3 +398,36 @@ Consequences:
 - Future experiments must identify their validation layer, changed factor, acceptance gates, and saved row-level artifacts before execution.
 - Product changes should be judged primarily by leak-free OOF Product F1 and candidate recall.
 - OCR changes remain provisional until they pass the 100-row decision panel and final audit.
+
+## Decision 015: Use a Lean exact-duplicate product OOF foundation
+
+Date: 2026-06-15
+
+Context:
+
+- The train set contains 1,792 rows in 733 exact SHA-256 duplicate groups, so random row splitting creates serious leakage risk.
+- The current product evidence comes from one random 20% holdout rather than canonical OOF predictions.
+- A full near-duplicate clustering and custom fold-optimization framework would delay the higher-priority 100-row OCR decision panel.
+- Product prediction uses ground-truth OCR text and a fold-derived catalog, so catalog leakage and exact duplicate leakage are the immediate validation risks.
+
+Decision:
+
+- Implement Lean product OOF with exact SHA-256 duplicate groups and deterministic five-fold `StratifiedGroupKFold` assignments.
+- Stratify on product presence, keep exact groups intact, and validate other bucket balances after splitting.
+- Preserve conflicting labels and report normalized product and OCR conflict slices.
+- Build the catalog and every label-derived resource from training folds only.
+- Freeze threshold 95 and use `product_oof_v1_t95_s42` as the configuration ID.
+- Report row-weighted Product F1 and group-balanced Product F1, where row F1 is averaged within each duplicate group before averaging equally across groups.
+- Defer perceptual near-duplicate grouping, custom greedy fold assignment, known-duplicate simulation, and train-to-test lookup.
+
+Reason:
+
+- This removes the largest known validation leakage sources while keeping the implementation small enough to preserve OCR iteration time.
+- Two focused modules keep fold construction independently testable without introducing a larger validation framework.
+
+Consequences:
+
+- The canonical manifest and fingerprints become tracked validation configuration.
+- Generated OOF predictions and metrics remain ignored outputs, with summarized evidence recorded under `docs/experiments/`.
+- Near-duplicate leakage remains a documented residual risk and is revisited only after targeted evidence shows material impact.
+- After OOF completion, work moves directly to the deterministic 100-row OCR panel.

@@ -28,6 +28,8 @@
 - [x] Integrate the whole-box cap into the Kaggle runner with package/standalone parity coverage; 116 project tests pass.
 - [x] Confirm exact implementation parity on Kaggle version 11 using the fixed 20-row panel.
 - Build canonical five-fold product OOF with duplicate grouping and fold-local resources.
+- Use the approved Lean OOF scope: exact SHA-256 groups, deterministic `StratifiedGroupKFold`, threshold 95, two focused modules, and row-level diagnostics.
+- Write the Lean OOF TDD implementation plan before changing source code.
 - Lock and run the deterministic 100-row OCR decision panel, then an untouched final audit.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 
