@@ -32,6 +32,6 @@
 ## Later
 
 - Add conditional OCR fallback.
-- Add optional lightweight ranker if rule scoring becomes the bottleneck.
+- Keep the ranker rejected unless candidate recall@5 reaches at least 0.85.
 - Run error analysis and tune thresholds.
 - Freeze final Kaggle notebook and record score/runtime.

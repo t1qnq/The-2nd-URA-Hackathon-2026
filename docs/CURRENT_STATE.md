@@ -40,6 +40,7 @@ Last updated: 2026-06-15
 - The remediation plan is tracked at `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`; Tasks 1-4 are complete.
 - Reliability and local runner integration gates pass; Kaggle version 11 confirmation is the active next task.
 - `docs/SPRINT_AUDIT.md` now tracks evidence and remaining gates for every roadmap day; Day 5 remote validation and Days 6-7 remain open.
+- Day 6 ranker gate is closed: recall@5 `0.5973` is too low, so no LogisticRegression/LightGBM ranker will be trained; product matching is frozen at the Day 3.1 threshold-95 rule/catalog configuration.
 
 ## Recently completed
 

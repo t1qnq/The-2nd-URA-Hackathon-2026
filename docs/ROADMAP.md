@@ -195,19 +195,22 @@ Goal: decide whether a lightweight ranker is worth adding.
 
 ### Tasks
 
-- Check whether candidate recall@5 is high enough.
-- If yes, create candidate training rows.
-- Train LogisticRegression or LightGBM ranker.
-- Compare rule scorer vs ranker on validation.
-- Sweep text length caps: no cap, 300, 400, 500.
-- Freeze best product extraction configuration.
+- [x] Check whether candidate recall@5 is high enough: `0.5973`, below the ranker gate.
+- [x] Skip candidate training rows because the prerequisite recall gate failed.
+- [x] Reject LogisticRegression/LightGBM ranker for the current candidate set.
+- [x] Keep the rule/catalog scorer as the simpler evidence-backed option.
+- [x] Sweep text length caps: no cap, 300, 400, 450, and 500.
+- [x] Freeze product extraction at safe catalog matching with threshold 95.
+- [ ] Freeze the complete OCR plus product configuration after the 100-row gate.
 
 ### Acceptance criteria
 
-- Ranker is added only if it improves validation.
-- If ranker does not help, rule scorer remains final.
-- Final thresholds and caps are documented.
-- Known limitations are recorded.
+- [x] Ranker is not added because its prerequisite candidate-recall gate fails.
+- [x] Rule/catalog scorer remains final for the product layer.
+- [x] Product thresholds and cap experiments are documented.
+- [ ] Final OCR cap/fallback and known limitations are frozen after 100-row validation.
+
+Detailed record: `docs/experiments/2026-06-15-day6-ranker-gate.md`.
 
 ## Day 7: Final Notebook and Submission Hardening
 

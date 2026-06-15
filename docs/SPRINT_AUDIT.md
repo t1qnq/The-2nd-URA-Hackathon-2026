@@ -13,7 +13,7 @@ This file is the evidence-based completion matrix for the seven-day roadmap. A s
 | Day 3/3.1: candidates | Complete | Complete | Not required | Complete with ranker deferred |
 | Day 4: OCR baseline | Complete | Complete | Version 8 confirmed | Complete |
 | Day 5: OCR post-process | Whole-box cap integrated locally | 116 tests pass | Version 11 and 100-row run pending | In progress |
-| Day 6: ranker/final tuning | Gate evidence exists | Decision not frozen in one final record | Depends on 100-row OCR result | Pending |
+| Day 6: ranker/final tuning | Ranker rejected; product config frozen | Decision recorded | Final OCR config depends on 100 rows | Partially complete |
 | Day 7: notebook/submission | Starter notebook exists | Current pipeline not yet consolidated | Full test inference pending | Pending |
 
 ## Day 1
@@ -86,20 +86,20 @@ Decision: in progress; blocked only on approval for external Kaggle execution.
 
 ## Day 6
 
-Current evidence:
+Completed evidence:
 
 - Candidate recall@5 is 0.5973, so a ranker cannot recover many missing products.
-- The existing rule/catalog pipeline is the defensible default.
+- The existing rule/catalog pipeline is frozen as the product default.
 - Character-cap sweeps are complete; whole-box cap 500 is the current candidate.
+- `docs/experiments/2026-06-15-day6-ranker-gate.md` records the no-ranker decision and reopening threshold.
 
 Required closing work:
 
-1. Reassess candidate recall and product errors on the 100-row OCR run.
-2. Record a final yes/no ranker decision with its gate.
-3. Freeze product threshold, catalog filtering, OCR cap, and any accepted fallback.
-4. Record known limitations and runtime tradeoffs.
+1. Reassess product errors on the 100-row OCR run without reopening the ranker by default.
+2. Freeze OCR cap and any accepted fallback.
+3. Record known limitations and runtime tradeoffs.
 
-Decision: pending the 100-row validation record. Training a ranker is optional; making and documenting the gate-based decision is mandatory.
+Decision: ranker work is complete and rejected. Day 6 closes fully when the OCR configuration is frozen after 100-row validation.
 
 ## Day 7
 
