@@ -376,7 +376,12 @@ def _apply_acceptance_gates(metrics: pd.DataFrame, max_changed_ocr_rows: int) ->
     return result
 
 
-def _changed_rows(rows: pd.DataFrame, setting: str) -> pd.DataFrame:
+def _changed_rows(
+    rows: pd.DataFrame,
+    setting: str,
+    accepted: bool,
+    rejection_reason: str,
+) -> pd.DataFrame:
     current = rows.loc[rows["setting"] == "current_cap"].set_index("image_id")
     variant = rows.loc[rows["setting"] == setting].set_index("image_id")
     joined = current[["pred_ocr", "pred_product"]].join(
@@ -399,9 +404,19 @@ def _changed_rows(rows: pd.DataFrame, setting: str) -> pd.DataFrame:
                 "whole_box_product",
                 "current_ocr",
                 "whole_box_ocr",
+                "ocr_changed",
+                "product_changed",
+                "accepted",
+                "rejection_reason",
             ]
         )
     changed["setting"] = setting
+    changed["ocr_changed"] = changed["pred_ocr_current"] != changed["pred_ocr_variant"]
+    changed["product_changed"] = (
+        changed["pred_product_current"] != changed["pred_product_variant"]
+    )
+    changed["accepted"] = accepted
+    changed["rejection_reason"] = rejection_reason
     changed["current_ocr_chars"] = changed["pred_ocr_current"].str.len()
     changed["whole_box_ocr_chars"] = changed["pred_ocr_variant"].str.len()
     changed = changed.rename(
@@ -422,6 +437,10 @@ def _changed_rows(rows: pd.DataFrame, setting: str) -> pd.DataFrame:
             "whole_box_product",
             "current_ocr",
             "whole_box_ocr",
+            "ocr_changed",
+            "product_changed",
+            "accepted",
+            "rejection_reason",
         ]
     ]
 
@@ -465,10 +484,21 @@ def run_box_retention_experiment(
         ascending=False,
     )
     accepted_setting = "" if accepted.empty else str(accepted.iloc[0]["setting"])
+    change_frames = [
+        _changed_rows(
+            rows,
+            setting=str(metric["setting"]),
+            accepted=bool(metric["accepted"]),
+            rejection_reason=str(metric["rejection_reason"]),
+        )
+        for metric in metrics.loc[metrics["setting"] != "current_cap"].to_dict(
+            orient="records"
+        )
+    ]
     changes = (
-        pd.DataFrame()
-        if accepted_setting == ""
-        else _changed_rows(rows, accepted_setting).reset_index(drop=True)
+        pd.concat(change_frames, ignore_index=True)
+        if change_frames
+        else pd.DataFrame()
     )
     return BoxRetentionExperimentResult(metrics, rows, changes, accepted_setting)
 

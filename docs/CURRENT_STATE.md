@@ -32,6 +32,7 @@ Last updated: 2026-06-15
 - The tracked offline run provisionally accepted `whole_box_cap_500`: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
 - A 2026-06-15 project review found three reliability gaps: prediction/box artifact parity, rejected-variant diagnostics, and row-level precision before aggregation.
 - Day 5.3 remediation Task 1 is complete: the experiment now rejects duplicate IDs/box keys, unknown box IDs, count/index mismatches, and reconstructed OCR text mismatches; all 13 focused integrity tests pass.
+- Day 5.3 remediation Task 2 is complete: changed-row diagnostics are exported for accepted and rejected variants with explicit OCR/product change flags and gate outcomes.
 - The approved remediation design is at `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`.
 - The active remediation plan is at `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`.
 - Kaggle runner integration is blocked until the remediation gates pass.
@@ -139,8 +140,8 @@ Last updated: 2026-06-15
 
 ## Next recommended steps
 
-1. Preserve changed-row diagnostics for rejected Day 5.3 variants with TDD.
-2. Aggregate experiment metrics at full precision, then re-run the fixed 20-row ablation twice and compare artifact hashes.
+1. Aggregate Day 5.3 experiment metrics at full precision with TDD.
+2. Re-run the fixed 20-row ablation twice and compare artifact hashes.
 3. Integrate whole-box cap into the Kaggle runner only if all reliability and metric gates pass.
 4. Confirm Kaggle version 11, then expand to a deterministic 100-row validation subset.
 5. Keep product ranker work deferred while candidate recall@5 remains 0.5973.

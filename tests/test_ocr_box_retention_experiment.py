@@ -208,6 +208,19 @@ def test_product_change_gate_rejects_variant():
     metrics = result.metrics.set_index("setting")
     assert bool(metrics.loc["whole_box_cap_500", "accepted"]) is False
     assert "changed_product_rows" in metrics.loc["whole_box_cap_500", "rejection_reason"]
+    assert result.accepted_setting == ""
+    assert set(result.changes["image_id"]) == {"short", "long"}
+
+    product_change = result.changes.set_index("image_id").loc["short"]
+    assert product_change["setting"] == "whole_box_cap_500"
+    assert bool(product_change["ocr_changed"]) is False
+    assert bool(product_change["product_changed"]) is True
+    assert bool(product_change["accepted"]) is False
+    assert "changed_product_rows" in product_change["rejection_reason"]
+
+    ocr_change = result.changes.set_index("image_id").loc["long"]
+    assert bool(ocr_change["ocr_changed"]) is True
+    assert bool(ocr_change["product_changed"]) is True
 
 
 def test_write_experiment_outputs_creates_artifacts(tmp_path):

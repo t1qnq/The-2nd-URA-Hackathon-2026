@@ -22,7 +22,7 @@
 ## Next
 
 - [x] Enforce prediction/box artifact parity with focused failing tests; 13 focused tests pass.
-- Preserve changed-row diagnostics for rejected variants.
+- [x] Preserve changed-row diagnostics for rejected variants, including change flags and gate outcomes.
 - Aggregate experiment metrics at full precision.
 - Re-run the fixed 20-row experiment twice and compare hashes.
 - Integrate the whole-box cap into the Kaggle runner only after all remediation gates pass.
