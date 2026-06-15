@@ -315,7 +315,7 @@ Run the current offline experiment:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_ocr_box_retention.ps1
 ```
 
-Current provisional offline result:
+Accepted offline result after reliability remediation:
 
 | Metric | Current `cap_500` | Whole-box cap 500 |
 |---|---:|---:|
@@ -325,7 +325,7 @@ Current provisional offline result:
 | Changed OCR rows | 0 | 3 |
 | Changed product rows | 0 | 0 |
 
-Do not change the Kaggle runner for Day 5.3 until prediction/box artifact parity, rejected-variant diagnostics, and full-precision aggregation are implemented and the tracked experiment passes again.
+The reliability gates now pass: artifact parity is enforced, rejected variants retain diagnostics, metrics aggregate at full precision, 14 focused tests pass, and two runs produced identical rows/metrics/changes hashes. The next controlled step is Kaggle runner integration with package/standalone parity tests.
 
 Current remediation references:
 

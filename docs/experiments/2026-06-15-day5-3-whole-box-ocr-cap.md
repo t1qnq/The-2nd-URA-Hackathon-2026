@@ -1,7 +1,7 @@
 # Day 5.3 Whole-Box OCR Cap
 
 Date: 2026-06-15
-Status: Provisionally accepted offline; runner integration blocked pending reliability remediation
+Status: Accepted offline after reliability remediation; Kaggle runner integration is next
 
 ## Inputs
 
@@ -27,18 +27,36 @@ Changed images:
 | `img_5597` | 499 | 488 | unchanged |
 | `img_5855` | 500 | 481 | unchanged |
 
-## Review Finding
+## Reliability Verification
 
-The current artifacts were manually checked and all 20 prediction rows matched their box counts and normalized joined text. However, the experiment code does not yet enforce that invariant. A mixed-version or incomplete box CSV could therefore produce a misleading acceptance result.
+The experiment now validates prediction and OCR-box artifacts before computing metrics.
+
+| Check | Result |
+|---|---:|
+| Prediction rows | 20 |
+| OCR box rows | 273 |
+| Duplicate prediction IDs | 0 |
+| Duplicate box keys | 0 |
+| Unknown box image IDs | 0 |
+| Box count/index mismatches | 0 |
+| Reconstructed OCR text mismatches | 0 |
+| Focused experiment tests | 14 passed |
+| Full project tests | 115 passed |
+
+Rejected variants now retain changed-row diagnostics, and row-level CER/Product F1 remain at full precision until aggregate reporting.
+
+## Determinism
+
+Two independent runs produced the same accepted setting and identical CSV hashes:
+
+| Artifact | SHA-256 | Match |
+|---|---|---|
+| Rows | `0db09ed804e1e6432f2bf16c8dcc4d2ceffc89864b845af03091d26593d1d5e1` | yes |
+| Metrics | `60d51bf405d333aa7271c45353be2aa19887c1b8cdf5f2d0c8648ff96ce80b53` | yes |
+| Changes | `450f6de469c3f870b9b5d6860094492f108cbb199ad1fe3f8a13a5432e3f1e13` | yes |
+
+The JSON reports also match after excluding their intentionally different output path fields.
 
 ## Decision
 
-Treat `whole_box_cap_500` as provisionally accepted offline, but do not change the Kaggle runner yet.
-
-Runner integration is allowed only after:
-
-- cross-artifact parity is enforced by code and tests,
-- rejected variants retain change diagnostics,
-- metric aggregation uses full precision,
-- two tracked runs produce identical hashes and the same accepted setting.
-
+Accept `whole_box_cap_500` for controlled integration into the Kaggle runner. Keep product matching and every other OCR behavior unchanged so Kaggle version 11 measures only the cap implementation.

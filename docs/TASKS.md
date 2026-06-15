@@ -16,7 +16,7 @@
 - Day 5.3 Task 1 pure helper is implemented and focused tests pass.
 - Day 5.3 Task 2 offline experiment core is implemented and focused tests pass.
 - Day 5.3 Task 3 script wrappers are implemented and covered by script tests.
-- The offline run provisionally accepts whole-box cap 500, but runner integration is blocked by the 2026-06-15 reliability review.
+- The reliable offline run accepts whole-box cap 500; controlled runner integration is now allowed.
 - The approved remediation design and TDD plan are tracked under `docs/superpowers/`.
 
 ## Next
@@ -24,7 +24,7 @@
 - [x] Enforce prediction/box artifact parity with focused failing tests; 13 focused tests pass.
 - [x] Preserve changed-row diagnostics for rejected variants, including change flags and gate outcomes.
 - [x] Aggregate experiment metrics at full precision; 14 focused experiment tests pass.
-- Re-run the fixed 20-row experiment twice and compare hashes.
+- [x] Re-run the fixed 20-row experiment twice; rows, metrics, and changes SHA-256 hashes match.
 - Integrate the whole-box cap into the Kaggle runner only after all remediation gates pass.
 - Confirm on Kaggle and expand validation to 100 deterministic rows.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.

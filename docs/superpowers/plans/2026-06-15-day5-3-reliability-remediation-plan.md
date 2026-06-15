@@ -17,7 +17,7 @@
 - Modify: `tests/test_ocr_box_retention_experiment.py`
 - Modify: `src/ura_ocr/ocr_box_retention_experiment.py`
 
-- [ ] **Step 1: Add failing integrity tests**
+- [x] **Step 1: Add failing integrity tests**
 
 Add these tests using the existing `_predictions()` and `_boxes()` fixtures:
 
@@ -87,7 +87,7 @@ python -m pytest tests/test_ocr_box_retention_experiment.py -q -p no:cacheprovid
 
 Expected: new tests fail because cross-artifact parity is not enforced.
 
-- [ ] **Step 2: Implement `_validate_artifact_parity`**
+- [x] **Step 2: Implement `_validate_artifact_parity`**
 
 Add a helper with this public behavior:
 
@@ -101,11 +101,11 @@ def _validate_artifact_parity(
 
 Call it after `_validate_predictions` and `_validate_boxes`, before grouping box text.
 
-- [ ] **Step 3: Verify focused tests**
+- [x] **Step 3: Verify focused tests**
 
 Run the same pytest command. Expected: all focused tests pass.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add src/ura_ocr/ocr_box_retention_experiment.py tests/test_ocr_box_retention_experiment.py
@@ -119,7 +119,7 @@ git commit -m "fix: enforce OCR artifact parity"
 - Modify: `tests/test_ocr_box_retention_experiment.py`
 - Modify: `src/ura_ocr/ocr_box_retention_experiment.py`
 
-- [ ] **Step 1: Add a failing rejected-variant test**
+- [x] **Step 1: Add a failing rejected-variant test**
 
 Add this test:
 
@@ -142,11 +142,11 @@ def test_rejected_variant_still_exports_change_diagnostics():
     assert result.changes["rejection_reason"].str.contains("changed_product_rows").all()
 ```
 
-- [ ] **Step 2: Implement per-variant change export**
+- [x] **Step 2: Implement per-variant change export**
 
 Build changes for every setting except `current_cap`; join acceptance metadata from the metrics frame. Do not condition diagnostics on `accepted_setting`.
 
-- [ ] **Step 3: Verify focused tests and commit**
+- [x] **Step 3: Verify focused tests and commit**
 
 ```powershell
 $env:PYTHONPATH="src"
@@ -162,7 +162,7 @@ git commit -m "fix: preserve rejected ablation diagnostics"
 - Modify: `tests/test_ocr_box_retention_experiment.py`
 - Modify: `src/ura_ocr/ocr_box_retention_experiment.py`
 
-- [ ] **Step 1: Add a failing precision regression test**
+- [x] **Step 1: Add a failing precision regression test**
 
 Add a controlled test that compares the reported mean against the direct full-precision metric:
 
@@ -187,11 +187,11 @@ def test_metrics_aggregate_full_precision_row_scores():
     )
 ```
 
-- [ ] **Step 2: Remove row-level rounding**
+- [x] **Step 2: Remove row-level rounding**
 
 Store full-precision `cer(...)` and `token_f1(...)` outputs in `_row_record`. Round only summary fields in `_build_metrics` and serialized reports.
 
-- [ ] **Step 3: Verify and commit**
+- [x] **Step 3: Verify and commit**
 
 ```powershell
 $env:PYTHONPATH="src"
@@ -210,7 +210,7 @@ git commit -m "fix: aggregate OCR metrics at full precision"
 - Modify: `docs/RUNBOOK.md`
 - Modify: `docs/ROADMAP.md`
 
-- [ ] **Step 1: Run twice and compare hashes**
+- [x] **Step 1: Run twice and compare hashes**
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_ocr_box_retention.ps1
@@ -221,11 +221,11 @@ Get-FileHash outputs/day5_3_ocr_box_retention_metrics.csv, outputs/day5_3_ocr_bo
 
 Expected: identical hashes and accepted `whole_box_cap_500` only if all gates pass.
 
-- [ ] **Step 2: Record actual results**
+- [x] **Step 2: Record actual results**
 
 Document row count, box count, mismatch counts, metrics, changed image IDs, hashes, and decision.
 
-- [ ] **Step 3: Verify docs and commit**
+- [x] **Step 3: Verify docs and commit**
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/lint.ps1

@@ -338,3 +338,34 @@ Consequences:
 - Offline analysis can inspect OCR geometry and confidence without rerunning PaddleOCR.
 - The artifact can become large for bigger subset runs, so it remains an output artifact only.
 - The next experiment should use the box artifact to test spatial/text-retention rules before considering heavier OCR fallback.
+
+## Decision 013: Replace arbitrary character slicing with a whole-box cap
+
+Date: 2026-06-15
+
+Context:
+
+- The current `cap_500` can cut through an OCR box and produce a partial token or line.
+- Version 10 preserved 273 OCR box rows for the fixed 20-image subset.
+- A whole-box cap at 500 characters improved OCR CER from 0.5478 to 0.5441 and composite score from 0.4747 to 0.4761 while Product F1 stayed 0.4896.
+- The rule changed three OCR rows and zero product predictions.
+- Reliability remediation added cross-artifact parity checks, rejected-variant diagnostics, and full-precision metric aggregation.
+- Two independent runs produced identical rows, metrics, and changes hashes; all 115 project tests passed.
+
+Decision:
+
+- Accept `whole_box_cap_500` for controlled integration into the standalone Kaggle runner.
+- Preserve runner box order and keep complete normalized boxes until the next box would exceed 500 characters.
+- Keep the existing character-cap behavior as the fallback when structured OCR boxes are unavailable.
+- Keep product matching unchanged during integration and Kaggle version 11 validation.
+
+Reason:
+
+- The whole-box rule is deterministic, cheaper than another OCR pass, and improves the fixed-subset score without product churn.
+- Preserving complete boxes avoids arbitrary mid-box truncation and keeps attribution isolated to OCR post-processing.
+
+Consequences:
+
+- Runner integration requires package/standalone parity tests before a Kaggle push.
+- Kaggle version 11 must reproduce the fixed 20-row result before validation expands to 100 rows.
+- The 20-row gain remains directional; it is not sufficient to freeze the final pipeline.
