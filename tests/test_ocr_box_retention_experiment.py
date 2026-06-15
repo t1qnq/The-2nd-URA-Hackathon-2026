@@ -60,6 +60,109 @@ def test_missing_box_columns_are_rejected():
         )
 
 
+def test_duplicate_prediction_ids_are_rejected():
+    predictions = pd.concat(
+        [_predictions(), _predictions().iloc[[0]]],
+        ignore_index=True,
+    )
+
+    with pytest.raises(ValueError, match="duplicate prediction image_id"):
+        run_box_retention_experiment(
+            predictions,
+            _boxes(),
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_duplicate_box_keys_are_rejected():
+    boxes = pd.concat([_boxes(), _boxes().iloc[[0]]], ignore_index=True)
+
+    with pytest.raises(ValueError, match="duplicate OCR box keys"):
+        run_box_retention_experiment(
+            _predictions(),
+            boxes,
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_unknown_box_image_ids_are_rejected():
+    unknown = pd.DataFrame(
+        {
+            "image_id": ["unknown"],
+            "box_index": [0],
+            "text": ["X"],
+            "conf": [0.5],
+            "bbox": ["[]"],
+        }
+    )
+    boxes = pd.concat([_boxes(), unknown], ignore_index=True)
+
+    with pytest.raises(ValueError, match="unknown prediction image_id"):
+        run_box_retention_experiment(
+            _predictions(),
+            boxes,
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_box_count_mismatch_is_rejected():
+    boxes = _boxes().iloc[:-1].copy()
+
+    with pytest.raises(ValueError, match="box count mismatch.*long"):
+        run_box_retention_experiment(
+            _predictions(),
+            boxes,
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_non_contiguous_box_indices_are_rejected():
+    boxes = _boxes().copy()
+    boxes.loc[boxes["image_id"] == "long", "box_index"] = [0, 2]
+
+    with pytest.raises(ValueError, match="non-contiguous box_index.*long"):
+        run_box_retention_experiment(
+            _predictions(),
+            boxes,
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_joined_box_text_must_match_raw_prediction():
+    boxes = _boxes().copy()
+    boxes.loc[boxes["image_id"] == "long", "text"] = ["MILK", "different"]
+
+    with pytest.raises(ValueError, match="raw_pred_ocr mismatch.*long"):
+        run_box_retention_experiment(
+            _predictions(),
+            boxes,
+            catalog=["Milk"],
+            product_predictor=_predict,
+        )
+
+
+def test_zero_box_prediction_accepts_no_box_rows():
+    predictions = _predictions().iloc[[0]].copy()
+    predictions.loc[:, "raw_pred_ocr"] = ""
+    predictions.loc[:, "pred_ocr"] = ""
+    predictions.loc[:, "pred_product"] = ""
+    predictions.loc[:, "num_boxes"] = 0
+
+    result = run_box_retention_experiment(
+        predictions,
+        _boxes().iloc[0:0],
+        catalog=["Milk"],
+        product_predictor=_predict,
+    )
+
+    assert len(result.rows) == 2
+
+
 def test_baseline_parity_is_enforced():
     expected = BaselineExpectation(ocr_cer=0.1, product_f1=1.0, composite_score=0.96)
     with pytest.raises(ValueError, match="baseline metric parity"):

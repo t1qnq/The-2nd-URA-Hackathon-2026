@@ -91,6 +91,92 @@ def _validate_boxes(boxes: pd.DataFrame) -> pd.DataFrame:
     return frame.sort_values(["image_id", "box_index"]).reset_index(drop=True)
 
 
+def _validate_artifact_parity(
+    predictions: pd.DataFrame,
+    boxes: pd.DataFrame,
+) -> None:
+    duplicate_prediction_ids = sorted(
+        predictions.loc[
+            predictions["image_id"].duplicated(keep=False),
+            "image_id",
+        ].unique()
+    )
+    if duplicate_prediction_ids:
+        raise ValueError(
+            f"duplicate prediction image_id values: {duplicate_prediction_ids}"
+        )
+
+    duplicate_box_keys = (
+        boxes.loc[
+            boxes.duplicated(["image_id", "box_index"], keep=False),
+            ["image_id", "box_index"],
+        ]
+        .drop_duplicates()
+        .to_dict(orient="records")
+    )
+    if duplicate_box_keys:
+        raise ValueError(f"duplicate OCR box keys: {duplicate_box_keys}")
+
+    prediction_ids = set(predictions["image_id"])
+    unknown_box_ids = sorted(set(boxes["image_id"]) - prediction_ids)
+    if unknown_box_ids:
+        raise ValueError(
+            f"OCR boxes reference unknown prediction image_id values: {unknown_box_ids}"
+        )
+
+    box_groups = {
+        image_id: group.sort_values("box_index")
+        for image_id, group in boxes.groupby("image_id", sort=False)
+    }
+    count_mismatches = []
+    index_mismatches = []
+    text_mismatches = []
+    for row in predictions.to_dict(orient="records"):
+        image_id = str(row["image_id"])
+        expected_count = int(row["num_boxes"])
+        group = box_groups.get(image_id)
+        actual_count = 0 if group is None else len(group)
+        if actual_count != expected_count:
+            count_mismatches.append(
+                {
+                    "image_id": image_id,
+                    "expected": expected_count,
+                    "actual": actual_count,
+                }
+            )
+            continue
+
+        actual_indices = [] if group is None else group["box_index"].tolist()
+        expected_indices = list(range(expected_count))
+        if actual_indices != expected_indices:
+            index_mismatches.append(
+                {
+                    "image_id": image_id,
+                    "expected": expected_indices,
+                    "actual": actual_indices,
+                }
+            )
+            continue
+
+        joined_text = (
+            ""
+            if group is None
+            else normalize_text(" ".join(group["text"].astype(str).tolist()))
+        )
+        raw_prediction = normalize_text(str(row["raw_pred_ocr"]))
+        if joined_text != raw_prediction:
+            text_mismatches.append(image_id)
+
+    if count_mismatches:
+        raise ValueError(f"OCR box count mismatch: {count_mismatches}")
+    if index_mismatches:
+        raise ValueError(f"non-contiguous box_index values: {index_mismatches}")
+    if text_mismatches:
+        raise ValueError(
+            f"raw_pred_ocr mismatch for image_id values: {text_mismatches}"
+        )
+
+
 def _group_box_texts(boxes: pd.DataFrame) -> dict[str, list[str]]:
     groups: dict[str, list[str]] = {}
     for row in boxes.to_dict(orient="records"):
@@ -356,6 +442,7 @@ def run_box_retention_experiment(
 
     frame = _validate_predictions(predictions)
     box_frame = _validate_boxes(boxes)
+    _validate_artifact_parity(frame, box_frame)
     box_groups = _group_box_texts(box_frame)
 
     records = _current_records(frame)

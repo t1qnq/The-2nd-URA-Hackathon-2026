@@ -21,7 +21,7 @@
 
 ## Next
 
-- Enforce prediction/box artifact parity with focused failing tests.
+- [x] Enforce prediction/box artifact parity with focused failing tests; 13 focused tests pass.
 - Preserve changed-row diagnostics for rejected variants.
 - Aggregate experiment metrics at full precision.
 - Re-run the fixed 20-row experiment twice and compare hashes.
