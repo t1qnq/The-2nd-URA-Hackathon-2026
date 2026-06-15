@@ -24,7 +24,7 @@ image
 | Submission validator | Enforce CSV rules before upload | Should run before every submission |
 | OCR engine | Run PaddleOCR and optional fallback | Schema, lazy PaddleOCR wrapper, and subset runner implemented |
 | OCR cache | Avoid rerunning OCR during experiments | Implemented under ignored `ocr_cache/` |
-| OCR postprocess | Merge duplicates and build reading order | Basic bbox sorting implemented; merge/grouping still planned |
+| OCR postprocess | Normalize, cap, merge, and order OCR boxes | Character cap accepted; whole-box cap implemented offline; merge/grouping still planned |
 | Catalog builder | Build and profile product catalog from train labels | Implemented in `catalog.py` |
 | Candidate generator | Exact/fuzzy candidates with optional brand windows | Implemented in `candidates.py` |
 | Candidate scorer | Thresholded top-1 candidate selection | Implemented; ranker deferred while recall@5 is 0.5973 |
@@ -68,10 +68,15 @@ Implemented:
 - JSON OCR cache helpers with resume behavior,
 - lazy PaddleOCR adapter for later subset runs.
 - OCR subset evaluator that logs CER, product F1, composite score, runtime, and cache hit rate.
+- real 20-row PaddleOCR Kaggle metrics with skipped-row handling and RGB PNG retry,
+- per-box Kaggle artifacts with text, confidence, bbox, runtime, and retry diagnostics,
+- deterministic character-cap and whole-box-cap offline experiments.
 
 Not implemented yet:
 
-- completed PaddleOCR subset metrics from real image inference,
+- reliability checks proving prediction and box artifacts belong to the same run,
+- whole-box cap integration in the standalone Kaggle runner,
+- deterministic 100-row OCR validation,
 - advanced reading-order grouping and duplicate merge,
 - conditional OCR fallback,
 - final notebook orchestration and test submission.

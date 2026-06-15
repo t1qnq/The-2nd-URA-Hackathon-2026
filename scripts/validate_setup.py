@@ -25,9 +25,11 @@ REQUIRED_FILES = [
     "docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md",
     "docs/superpowers/plans/2026-06-13-day5-2-ocr-box-artifacts-plan.md",
     "docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md",
+    "docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md",
     "docs/superpowers/specs/2026-06-13-day5-1-exact-match-specificity-design.md",
     "docs/superpowers/specs/2026-06-13-day5-2-ocr-box-artifacts-design.md",
     "docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md",
+    "docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md",
     "requirements.txt",
     ".env.example",
     ".gitignore",
@@ -102,6 +104,7 @@ REQUIRED_FILES = [
     "docs/experiments/2026-06-13-day5-ocr-postprocess-ablation.md",
     "docs/experiments/2026-06-13-day5-1-exact-match-specificity.md",
     "docs/experiments/2026-06-13-day5-2-ocr-box-artifacts.md",
+    "docs/experiments/2026-06-15-day5-3-whole-box-ocr-cap.md",
 ]
 
 PLACEHOLDER_PATTERNS = [

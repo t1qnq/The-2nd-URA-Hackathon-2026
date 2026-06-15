@@ -20,7 +20,7 @@ Score = 0.6 * F1_product + 0.4 * (1 - CER)
 
 ## Current stage
 
-The data foundation and product-first oracle pipeline are implemented. The current best oracle product F1 is 0.6696 with RapidFuzz at threshold 95, with candidate recall@5 of 0.5973. The next implementation stage is a cached PaddleOCR baseline on a validation subset.
+The data foundation, product-first oracle pipeline, and real PaddleOCR Kaggle subset baseline are implemented. The current best oracle Product F1 is 0.6696 with RapidFuzz at threshold 95, and candidate recall@5 is 0.5973. The fixed 20-row OCR baseline uses character cap 500 and scores OCR CER 0.5478, Product F1 0.4896, and composite 0.4747. Day 5.3 provisionally improves composite to 0.4761 with whole-box cap 500; the current work is reliability remediation before Kaggle integration and 100-row validation.
 
 ## Important constraints
 
@@ -54,3 +54,5 @@ The narrow domain makes train-label catalog and fuzzy matching especially valuab
 - `docs/research/ura_hackathon_ocr_product_extraction_analysis.md`
 - `notebooks/lightweight-baseline-reference-starter.ipynb`
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`
+- `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`
+- `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`

@@ -171,7 +171,10 @@ Goal: improve OCR only where it helps enough to justify runtime.
 - [x] Add deterministic OCR text-cap post-processing.
 - [x] Run no-cap and 300/400/450/500-character offline ablation.
 - [x] Confirm the accepted 500-character cap on the same Kaggle subset.
-- [ ] Add whole-box OCR cap ablation using preserved box artifacts.
+- [x] Add whole-box OCR cap ablation using preserved box artifacts.
+- [ ] Enforce prediction/box artifact integrity and full-precision metrics.
+- [ ] Confirm whole-box cap in Kaggle runner on the fixed 20-row subset.
+- [ ] Expand OCR validation to a deterministic 100-row subset.
 - Add PaddleOCR upscale fallback trigger.
 - Optionally add EasyOCR fallback trigger.
 - Add duplicate text merge.
@@ -254,7 +257,7 @@ Day 4 PaddleOCR baseline is measured on 20 Kaggle validation rows.
 Day 5 cap_500 post-processing is accepted offline and confirmed by Kaggle kernel version 9.
 Day 5.1 exact-match specificity was tested offline and rejected; the Kaggle runner remains on the version 9 product matcher.
 Day 5.2 OCR box artifacts are confirmed on Kaggle kernel version 10 with 273 downloaded box rows and unchanged metrics.
-Day 5.3 whole-box OCR cap is designed and planned; implementation is next and must pass offline gates before any Kaggle runner change.
+Day 5.3 whole-box OCR cap is implemented and provisionally accepted offline at composite 0.4761. Reliability remediation is the current blocker before Kaggle runner integration and 100-row validation.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.

@@ -1,6 +1,6 @@
 # Current State
 
-Last updated: 2026-06-13
+Last updated: 2026-06-15
 
 ## Currently working on
 
@@ -29,6 +29,11 @@ Last updated: 2026-06-13
 - Day 5.3 Task 1 is implemented: `src/ura_ocr/ocr_box_retention.py` provides a pure whole-box text cap helper with diagnostics and focused tests.
 - Day 5.3 Task 2 core is implemented: `src/ura_ocr/ocr_box_retention_experiment.py` validates version 10 predictions plus box artifacts, scores current versus whole-box cap, applies acceptance gates, and writes experiment artifacts.
 - Day 5.3 Task 3 is implemented: `scripts/run_ocr_box_retention.ps1` and `.sh` run the offline box-retention experiment.
+- The tracked offline run provisionally accepted `whole_box_cap_500`: OCR CER 0.5441, Product F1 0.4896, composite 0.4761, changed OCR rows 3, changed product rows 0.
+- A 2026-06-15 project review found that the experiment does not yet enforce prediction/box artifact parity, rejected variants lose change diagnostics, and row-level metrics are rounded before aggregation.
+- The approved remediation design is at `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`.
+- The active remediation plan is at `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`.
+- Kaggle runner integration is blocked until the remediation gates pass.
 
 ## Recently completed
 
@@ -128,13 +133,16 @@ Last updated: 2026-06-13
 - Runtime is unstable: version 9 mean runtime is 14.0542 seconds/image, with several long-document cases still dominating latency.
 - Candidate recall is still too low for a ranker: recall@5 is 0.5973.
 - Remaining false positives include broad category labels and news/media entities that are valid catalog tokens but not the target product.
+- Prediction/box artifact consistency is currently verified manually, not enforced by the experiment code.
+- The standalone Kaggle product matcher still uses broad substring exact matching; product-matcher work remains deferred until the 100-row OCR baseline is trustworthy.
 
 ## Next recommended steps
 
-1. Execute the Day 5.3 implementation plan with TDD.
-2. Run the Day 5.3 offline ablation before changing the Kaggle runner.
-3. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
-4. Expand validation beyond 20 rows before freezing the final pipeline.
+1. Execute the 2026-06-15 Day 5.3 reliability remediation plan with TDD.
+2. Re-run the fixed 20-row ablation twice and compare artifact hashes.
+3. Integrate whole-box cap into the Kaggle runner only if all reliability and metric gates pass.
+4. Confirm Kaggle version 11, then expand to a deterministic 100-row validation subset.
+5. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex
 

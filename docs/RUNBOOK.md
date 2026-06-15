@@ -296,7 +296,7 @@ The confirmed version 10 artifact has 273 OCR box rows. Metrics stay unchanged f
 
 Use this artifact for box-aware retention experiments. It is ignored by Git and should not be committed.
 
-## Planned Day 5.3 whole-box OCR cap
+## Run Day 5.3 whole-box OCR cap
 
 The selected Day 5.3 direction is a whole-box version of the accepted `cap_500` rule. Instead of slicing the joined OCR string at character 500, the rule keeps complete OCR boxes in runner order until adding the next box would exceed 500 characters.
 
@@ -309,7 +309,13 @@ Inputs for the offline experiment:
 | `data/raw/train_labels.csv` | Validation labels and product catalog source |
 | `kaggle_kernel/run_ura_pipeline.py` | Self-contained product predictor used by the Kaggle runner |
 
-Expected offline target from exploratory analysis:
+Run the current offline experiment:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run_ocr_box_retention.ps1
+```
+
+Current provisional offline result:
 
 | Metric | Current `cap_500` | Whole-box cap 500 |
 |---|---:|---:|
@@ -319,9 +325,13 @@ Expected offline target from exploratory analysis:
 | Changed OCR rows | 0 | 3 |
 | Changed product rows | 0 | 0 |
 
-Do not change the Kaggle runner for Day 5.3 until the tracked offline experiment reproduces version 10 baseline parity and passes the gates documented in `docs/superpowers/specs/2026-06-13-day5-3-whole-box-ocr-cap-design.md`.
+Do not change the Kaggle runner for Day 5.3 until prediction/box artifact parity, rejected-variant diagnostics, and full-precision aggregation are implemented and the tracked experiment passes again.
 
-Implementation should follow `docs/superpowers/plans/2026-06-13-day5-3-whole-box-ocr-cap-plan.md`.
+Current remediation references:
+
+- `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`
+- `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`
+- `docs/experiments/2026-06-15-day5-3-whole-box-ocr-cap.md`
 
 ## Lint context
 
