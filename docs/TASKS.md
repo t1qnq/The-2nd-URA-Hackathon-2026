@@ -26,7 +26,9 @@
 - [x] Aggregate experiment metrics at full precision; 14 focused experiment tests pass.
 - [x] Re-run the fixed 20-row experiment twice; rows, metrics, and changes SHA-256 hashes match.
 - [x] Integrate the whole-box cap into the Kaggle runner with package/standalone parity coverage; 116 project tests pass.
-- Confirm on Kaggle and expand validation to 100 deterministic rows.
+- [x] Confirm exact implementation parity on Kaggle version 11 using the fixed 20-row panel.
+- Build canonical five-fold product OOF with duplicate grouping and fold-local resources.
+- Lock and run the deterministic 100-row OCR decision panel, then an untouched final audit.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 
 ## Later

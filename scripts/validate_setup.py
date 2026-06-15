@@ -20,6 +20,7 @@ REQUIRED_FILES = [
     "docs/RUNBOOK.md",
     "docs/DECISIONS.md",
     "docs/TASKS.md",
+    "docs/URA_KAGGLE_VALIDATION_PLAYBOOK.md",
     "docs/superpowers/plans/2026-06-12-ura-kaggle-pipeline-implementation-plan.md",
     "docs/superpowers/plans/2026-06-12-kaggle-smoke-runner.md",
     "docs/superpowers/plans/2026-06-13-day5-1-exact-match-specificity-plan.md",
@@ -163,6 +164,7 @@ def check_lint() -> list[str]:
         ROOT / "docs" / "RUNBOOK.md",
         ROOT / "docs" / "DECISIONS.md",
         ROOT / "docs" / "TASKS.md",
+        ROOT / "docs" / "URA_KAGGLE_VALIDATION_PLAYBOOK.md",
         ROOT / "docs" / "superpowers" / "plans" / "2026-06-12-ura-kaggle-pipeline-implementation-plan.md",
     ]
 

@@ -286,7 +286,7 @@ git commit -m "feat: apply whole-box OCR cap in Kaggle runner"
 - Modify: `docs/RUNBOOK.md`
 - Modify: `docs/ROADMAP.md`
 
-- [ ] **Step 1: Push and confirm the 20-row kernel**
+- [x] **Step 1: Push and confirm the 20-row kernel**
 
 ```powershell
 kaggle kernels push -p kaggle_kernel

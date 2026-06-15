@@ -12,7 +12,7 @@ This file is the evidence-based completion matrix for the seven-day roadmap. A s
 | Day 2: oracle baselines | Complete | Complete | Not required | Complete |
 | Day 3/3.1: candidates | Complete | Complete | Not required | Complete with ranker deferred |
 | Day 4: OCR baseline | Complete | Complete | Version 8 confirmed | Complete |
-| Day 5: OCR post-process | Whole-box cap integrated locally | 116 tests pass | Version 11 and 100-row run pending | In progress |
+| Day 5: OCR post-process | Whole-box cap integrated | 116 tests pass | Version 11 parity passed; 100-row/final audit pending | In progress |
 | Day 6: ranker/final tuning | Ranker rejected; product config frozen | Decision recorded | Final OCR config depends on 100 rows | Partially complete |
 | Day 7: notebook/submission | Starter notebook exists | Current pipeline not yet consolidated | Full test inference pending | Pending |
 
@@ -76,7 +76,7 @@ Completed evidence:
 
 Remaining gates:
 
-1. Push and confirm Kaggle version 11 on the same 20 rows.
+1. Version 11 parity is complete: exact offline/remote row parity, 20 predictions, 273 boxes, and zero skipped rows.
 2. Run a deterministic 100-row validation without overwriting the 20-row regression evidence.
 3. Compare score, Product F1, OCR CER, churn, activation, skipped rows, and runtime.
 4. Evaluate upscale fallback, duplicate merge, and reading-order changes only when the 100-row errors justify them.

@@ -58,3 +58,4 @@ The narrow domain makes train-label catalog and fuzzy matching especially valuab
 - `docs/superpowers/specs/2026-06-12-ura-ocr-product-pipeline-design.md`
 - `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`
 - `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`
+- `docs/URA_KAGGLE_VALIDATION_PLAYBOOK.md`

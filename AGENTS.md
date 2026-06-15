@@ -20,6 +20,7 @@ Before making project changes, read:
 6. `docs/RUNBOOK.md`
 7. `docs/TASKS.md`
 8. `docs/DECISIONS.md`
+9. `docs/URA_KAGGLE_VALIDATION_PLAYBOOK.md`
 
 For the detailed solution design, read:
 

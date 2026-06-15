@@ -369,3 +369,32 @@ Consequences:
 - Runner integration is complete with package/standalone parity tests and 116 passing project tests.
 - Kaggle version 11 must reproduce the fixed 20-row result before validation expands to 100 rows.
 - The 20-row gain remains directional; it is not sufficient to freeze the final pipeline.
+
+## Decision 014: Adopt a layered validation playbook
+
+Date: 2026-06-15
+
+Context:
+
+- The Kaggle CV playbook emphasizes test-split mirroring, leakage prevention, OOF predictions, disciplined iteration, and choosing final submissions by local validation.
+- The URA task combines OCR CER and Product F1, so a generic classification-style CV procedure does not isolate OCR, candidate-generation, and product-selection failures.
+- The current fixed 20-row OCR subset is valuable for parity but too small for final model selection.
+
+Decision:
+
+- Use `docs/URA_KAGGLE_VALIDATION_PLAYBOOK.md` as the project validation standard.
+- Separate metric/artifact reliability, product-oracle OOF, frozen OCR panels, and end-to-end validation.
+- Treat the fixed 20 rows as a parity panel, expand to a deterministic 100-row decision panel, and require an untouched final audit before freezing OCR configuration.
+- Build catalogs and all label-derived resources from training folds only.
+- Add canonical five-fold product OOF, duplicate grouping, unseen-product stress reporting, and row-level experiment artifacts as validation-foundation work.
+
+Reason:
+
+- Layered validation provides better error attribution and reduces leakage and public-leaderboard overfitting.
+- Different experiment types require different evidence; a cheap parity run should not carry the authority of an OOF or locked audit result.
+
+Consequences:
+
+- Future experiments must identify their validation layer, changed factor, acceptance gates, and saved row-level artifacts before execution.
+- Product changes should be judged primarily by leak-free OOF Product F1 and candidate recall.
+- OCR changes remain provisional until they pass the 100-row decision panel and final audit.
