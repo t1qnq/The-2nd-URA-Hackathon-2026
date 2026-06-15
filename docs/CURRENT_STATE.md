@@ -39,6 +39,7 @@ Last updated: 2026-06-15
 - The approved remediation design is at `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`.
 - The remediation plan is tracked at `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`; Tasks 1-4 are complete.
 - Reliability and local runner integration gates pass; Kaggle version 11 confirmation is the active next task.
+- `docs/SPRINT_AUDIT.md` now tracks evidence and remaining gates for every roadmap day; Day 5 remote validation and Days 6-7 remain open.
 
 ## Recently completed
 
