@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ura_ocr.ocr_box_retention import apply_whole_box_text_cap
 from ura_ocr.ocr_postprocess import apply_conditional_text_cap
 
 
@@ -136,6 +137,30 @@ def test_kaggle_text_cap_matches_package_behavior():
         }
 
 
+def test_kaggle_whole_box_cap_matches_package_behavior():
+    module = _load_runner_module()
+    cases = [
+        ["short"],
+        ["a" * 490, "second box"],
+        ["a" * 600],
+        [],
+        ["   ", "\t"],
+    ]
+
+    for box_texts in cases:
+        package = apply_whole_box_text_cap(box_texts, max_chars=500)
+        kernel = module.apply_whole_box_text_cap(box_texts, max_chars=500)
+        assert kernel == {
+            "text": package.text,
+            "activated": package.activated,
+            "reason": package.reason,
+            "original_chars": package.original_chars,
+            "output_chars": package.output_chars,
+            "kept_boxes": package.kept_boxes,
+            "total_boxes": package.total_boxes,
+        }
+
+
 def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeypatch):
     module = _load_runner_module()
     data_dir = tmp_path / "the-2nd-ura-hackathon"
@@ -176,6 +201,7 @@ def test_run_subset_mode_writes_predictions_metrics_and_errors(tmp_path, monkeyp
     assert predictions.loc[0, "raw_pred_chars"] > 500
     assert predictions.loc[0, "pred_chars"] <= 500
     assert bool(predictions.loc[0, "postprocess_activated"]) is True
+    assert predictions.loc[0, "postprocess_reason"] == "first_box_char_cap_500"
     boxes = _read_boxes(tmp_path / "outputs")
     assert boxes[["image_id", "box_index", "text", "conf", "bbox"]].to_dict(orient="records") == [
         {

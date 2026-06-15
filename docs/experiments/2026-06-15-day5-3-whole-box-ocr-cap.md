@@ -1,7 +1,7 @@
 # Day 5.3 Whole-Box OCR Cap
 
 Date: 2026-06-15
-Status: Accepted offline after reliability remediation; Kaggle runner integration is next
+Status: Accepted offline and integrated locally; Kaggle version 11 confirmation is next
 
 ## Inputs
 
@@ -60,3 +60,5 @@ The JSON reports also match after excluding their intentionally different output
 ## Decision
 
 Accept `whole_box_cap_500` for controlled integration into the Kaggle runner. Keep product matching and every other OCR behavior unchanged so Kaggle version 11 measures only the cap implementation.
+
+Local integration is complete. Package/runner parity covers short text, multi-box retention, first-box fallback, zero boxes, and whitespace-only boxes; the full suite passes with 116 tests.

@@ -344,7 +344,9 @@ def run_subset_mode(
             )
         )
         raw_pred_ocr = build_text(ocr_rows)
-        postprocess = apply_conditional_text_cap(raw_pred_ocr)
+        postprocess = apply_whole_box_text_cap(
+            [row.get("text", "") for row in ocr_rows]
+        )
         pred_ocr = str(postprocess["text"])
         pred_product = predict_product(pred_ocr, catalog)
         row = {
@@ -562,6 +564,59 @@ def apply_conditional_text_cap(
         "reason": f"char_cap_{max_chars}" if activated else "unchanged",
         "original_chars": len(cleaned),
         "output_chars": len(capped),
+    }
+
+
+def apply_whole_box_text_cap(
+    box_texts: list[object],
+    max_chars: int = DEFAULT_OCR_TEXT_CAP,
+) -> dict[str, object]:
+    if max_chars <= 0:
+        raise ValueError("max_chars must be positive")
+
+    raw_items = list(box_texts)
+    total_boxes = len(raw_items)
+    cleaned_boxes = [clean_text("" if value is None else value) for value in raw_items]
+    non_empty_boxes = [text for text in cleaned_boxes if text]
+    full_text = clean_text(" ".join(non_empty_boxes))
+
+    if len(full_text) <= max_chars:
+        return {
+            "text": full_text,
+            "activated": False,
+            "reason": "unchanged",
+            "original_chars": len(full_text),
+            "output_chars": len(full_text),
+            "kept_boxes": len(non_empty_boxes),
+            "total_boxes": total_boxes,
+        }
+
+    kept: list[str] = []
+    for text in non_empty_boxes:
+        candidate = clean_text(" ".join([*kept, text]))
+        if len(candidate) <= max_chars:
+            kept.append(text)
+            continue
+        if not kept:
+            fallback = apply_conditional_text_cap(text, max_chars=max_chars)
+            return {
+                **fallback,
+                "reason": f"first_box_char_cap_{max_chars}",
+                "original_chars": len(full_text),
+                "kept_boxes": 1 if fallback["text"] else 0,
+                "total_boxes": total_boxes,
+            }
+        break
+
+    capped_text = clean_text(" ".join(kept))
+    return {
+        "text": capped_text,
+        "activated": True,
+        "reason": f"whole_box_cap_{max_chars}",
+        "original_chars": len(full_text),
+        "output_chars": len(capped_text),
+        "kept_boxes": len(kept),
+        "total_boxes": total_boxes,
     }
 
 

@@ -2,7 +2,7 @@
 
 This workspace contains the research, implementation, and starter notebook for a Kaggle solution to The 2nd URA Hackathon 2026 OCR and product name extraction task.
 
-The project has completed the data foundation, oracle product baselines, catalog-quality tuning, a real PaddleOCR Kaggle baseline, deterministic OCR text capping, and OCR-box artifact capture. Day 5.3 is now hardening the whole-box OCR cap experiment before Kaggle integration.
+The project has completed the data foundation, oracle product baselines, catalog-quality tuning, a real PaddleOCR Kaggle baseline, deterministic OCR text capping, and OCR-box artifact capture. Day 5.3 whole-box capping is now integrated locally in the Kaggle runner; remote version 11 confirmation is next.
 
 ```text
 PaddleOCR primary
@@ -96,5 +96,5 @@ See `data/README.md` for the expected layout. If a `.crdownload` file exists, tr
 - Candidate recall@5: `0.5973`.
 - Brand windows are implemented but disabled because the ablation did not improve top-1 F1.
 - Fixed 20-row Kaggle baseline: OCR CER `0.5478`, Product F1 `0.4896`, composite `0.4747` with character cap 500.
-- Whole-box cap 500 is provisionally accepted offline: OCR CER `0.5441`, Product F1 `0.4896`, composite `0.4761`.
+- Whole-box cap 500 is accepted offline and integrated locally: OCR CER `0.5441`, Product F1 `0.4896`, composite `0.4761`; all `116` project tests pass.
 - Next: enforce prediction/box artifact integrity, preserve rejected diagnostics, and aggregate metrics at full precision before changing the Kaggle runner.

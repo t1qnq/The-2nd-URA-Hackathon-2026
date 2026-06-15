@@ -242,7 +242,7 @@ git commit -m "exp: validate reliable whole-box OCR cap"
 - Modify: `kaggle_kernel/run_ura_pipeline.py`
 - Modify: `docs/DECISIONS.md`
 
-- [ ] **Step 1: Confirm offline acceptance**
+- [x] **Step 1: Confirm offline acceptance**
 
 Do not edit the runner unless the report shows:
 
@@ -254,15 +254,15 @@ Changed product rows = 0
 Changed OCR rows <= 3
 ```
 
-- [ ] **Step 2: Add failing package/runner parity tests**
+- [x] **Step 2: Add failing package/runner parity tests**
 
 Cover short text, multi-box cap, first-box fallback, zero boxes, and whitespace-only boxes.
 
-- [ ] **Step 3: Implement whole-box cap in the runner**
+- [x] **Step 3: Implement whole-box cap in the runner**
 
 Use OCR rows before joining. Preserve existing product matcher and output schema.
 
-- [ ] **Step 4: Run focused and full tests**
+- [x] **Step 4: Run focused and full tests**
 
 ```powershell
 $env:PYTHONPATH="src"
@@ -270,7 +270,7 @@ python -m pytest tests/test_ocr_box_retention.py tests/test_kaggle_kernel.py -q 
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add kaggle_kernel/run_ura_pipeline.py tests/test_kaggle_kernel.py docs/DECISIONS.md

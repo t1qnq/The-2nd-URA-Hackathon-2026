@@ -25,7 +25,7 @@
 - [x] Preserve changed-row diagnostics for rejected variants, including change flags and gate outcomes.
 - [x] Aggregate experiment metrics at full precision; 14 focused experiment tests pass.
 - [x] Re-run the fixed 20-row experiment twice; rows, metrics, and changes SHA-256 hashes match.
-- Integrate the whole-box cap into the Kaggle runner only after all remediation gates pass.
+- [x] Integrate the whole-box cap into the Kaggle runner with package/standalone parity coverage; 116 project tests pass.
 - Confirm on Kaggle and expand validation to 100 deterministic rows.
 - Reassess conditional OCR fallback only after cheap deterministic rules are exhausted.
 

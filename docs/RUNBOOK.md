@@ -325,7 +325,7 @@ Accepted offline result after reliability remediation:
 | Changed OCR rows | 0 | 3 |
 | Changed product rows | 0 | 0 |
 
-The reliability gates now pass: artifact parity is enforced, rejected variants retain diagnostics, metrics aggregate at full precision, 14 focused tests pass, and two runs produced identical rows/metrics/changes hashes. The next controlled step is Kaggle runner integration with package/standalone parity tests.
+The reliability gates pass: artifact parity is enforced, rejected variants retain diagnostics, metrics aggregate at full precision, 14 focused experiment tests pass, and two runs produced identical rows/metrics/changes hashes. The whole-box rule is integrated locally in the standalone Kaggle runner with package parity coverage; all 116 project tests pass. The next controlled step is Kaggle version 11 confirmation.
 
 Current remediation references:
 

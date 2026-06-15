@@ -20,7 +20,7 @@ Score = 0.6 * F1_product + 0.4 * (1 - CER)
 
 ## Current stage
 
-The data foundation, product-first oracle pipeline, and real PaddleOCR Kaggle subset baseline are implemented. The current best oracle Product F1 is 0.6696 with RapidFuzz at threshold 95, and candidate recall@5 is 0.5973. The fixed 20-row OCR baseline uses character cap 500 and scores OCR CER 0.5478, Product F1 0.4896, and composite 0.4747. Day 5.3 provisionally improves composite to 0.4761 with whole-box cap 500; the current work is reliability remediation before Kaggle integration and 100-row validation.
+The data foundation, product-first oracle pipeline, and real PaddleOCR Kaggle subset baseline are implemented. The current best oracle Product F1 is 0.6696 with RapidFuzz at threshold 95, and candidate recall@5 is 0.5973. The fixed 20-row OCR baseline uses character cap 500 and scores OCR CER 0.5478, Product F1 0.4896, and composite 0.4747. Day 5.3 reliably improves composite to 0.4761 with whole-box cap 500; the rule is integrated locally in the standalone Kaggle runner and awaits version 11 confirmation before 100-row validation.
 
 ## Important constraints
 

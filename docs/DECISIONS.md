@@ -366,6 +366,6 @@ Reason:
 
 Consequences:
 
-- Runner integration requires package/standalone parity tests before a Kaggle push.
+- Runner integration is complete with package/standalone parity tests and 116 passing project tests.
 - Kaggle version 11 must reproduce the fixed 20-row result before validation expands to 100 rows.
 - The 20-row gain remains directional; it is not sufficient to freeze the final pipeline.

@@ -35,9 +35,10 @@ Last updated: 2026-06-15
 - Day 5.3 remediation Task 2 is complete: changed-row diagnostics are exported for accepted and rejected variants with explicit OCR/product change flags and gate outcomes.
 - Day 5.3 remediation Task 3 is complete: row-level CER and Product F1 retain full precision, with rounding applied only to aggregate reporting; all 14 focused experiment tests pass.
 - Day 5.3 remediation Task 4 is complete: two 20-row runs selected the same setting and produced identical rows, metrics, and changes hashes; the full project suite passes with 115 tests.
+- Day 5.3 remediation Task 5 is complete locally: the standalone Kaggle runner now applies whole-box cap 500 from OCR rows, package/runner parity tests cover all edge cases, and the full suite passes with 116 tests.
 - The approved remediation design is at `docs/superpowers/specs/2026-06-15-day5-3-reliability-remediation-design.md`.
 - The remediation plan is tracked at `docs/superpowers/plans/2026-06-15-day5-3-reliability-remediation-plan.md`; Tasks 1-4 are complete.
-- Reliability gates pass, so controlled Kaggle runner integration is the active next task.
+- Reliability and local runner integration gates pass; Kaggle version 11 confirmation is the active next task.
 
 ## Recently completed
 
@@ -143,10 +144,10 @@ Last updated: 2026-06-15
 
 ## Next recommended steps
 
-1. Add package/standalone parity tests and integrate whole-box cap into the Kaggle runner.
-2. Run focused and full local validation after runner integration.
-3. Confirm Kaggle version 11 on the fixed 20-row subset.
-4. Expand to a deterministic 100-row validation subset if version 11 matches offline gates.
+1. Push Kaggle kernel version 11 and confirm the fixed 20-row subset matches offline gates.
+2. Download and inspect predictions, metrics, errors, skipped rows, and OCR boxes.
+3. Expand to a deterministic 100-row validation subset if version 11 matches offline gates.
+4. Apply the 100-row retention gate before keeping whole-box cap in the final pipeline.
 5. Keep product ranker work deferred while candidate recall@5 remains 0.5973.
 
 ## Notes for Codex

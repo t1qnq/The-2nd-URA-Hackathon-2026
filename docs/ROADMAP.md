@@ -257,7 +257,7 @@ Day 4 PaddleOCR baseline is measured on 20 Kaggle validation rows.
 Day 5 cap_500 post-processing is accepted offline and confirmed by Kaggle kernel version 9.
 Day 5.1 exact-match specificity was tested offline and rejected; the Kaggle runner remains on the version 9 product matcher.
 Day 5.2 OCR box artifacts are confirmed on Kaggle kernel version 10 with 273 downloaded box rows and unchanged metrics.
-Day 5.3 whole-box OCR cap is accepted offline at composite 0.4761 after reliability remediation, 115 passing tests, and two deterministic runs. Kaggle runner integration is next before 100-row validation.
+Day 5.3 whole-box OCR cap is accepted offline at composite 0.4761 after reliability remediation and two deterministic runs. It is integrated locally in the Kaggle runner with 116 passing tests; version 11 confirmation is next before 100-row validation.
 PRD written.
 Data is organized under data/raw/.
 Local repo is ahead of origin by planning/data-layout commits.
