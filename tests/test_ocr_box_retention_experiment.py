@@ -223,6 +223,45 @@ def test_product_change_gate_rejects_variant():
     assert bool(ocr_change["product_changed"]) is True
 
 
+def test_metrics_aggregate_from_unrounded_row_scores():
+    predictions = pd.DataFrame(
+        {
+            "image_id": ["one_error", "perfect"],
+            "gt_ocr": ["abc", "abc"],
+            "raw_pred_ocr": ["axc", "abc"],
+            "pred_ocr": ["axc", "abc"],
+            "gt_product": ["a b", "a"],
+            "pred_product": ["a", "a"],
+            "runtime_sec": [1.0, 1.0],
+            "num_boxes": [1, 1],
+            "mean_conf": [0.9, 0.9],
+        }
+    )
+    boxes = pd.DataFrame(
+        {
+            "image_id": ["one_error", "perfect"],
+            "box_index": [0, 0],
+            "text": ["axc", "abc"],
+        }
+    )
+
+    result = run_box_retention_experiment(
+        predictions,
+        boxes,
+        catalog=[],
+        product_predictor=lambda _text, _catalog: "a",
+    )
+
+    current_rows = result.rows.loc[result.rows["setting"] == "current_cap"].set_index(
+        "image_id"
+    )
+    metrics = result.metrics.set_index("setting")
+    assert current_rows.loc["one_error", "ocr_cer"] == pytest.approx(1 / 3)
+    assert current_rows.loc["one_error", "product_f1"] == pytest.approx(2 / 3)
+    assert metrics.loc["current_cap", "ocr_cer"] == 0.1667
+    assert metrics.loc["current_cap", "product_f1"] == 0.8333
+
+
 def test_write_experiment_outputs_creates_artifacts(tmp_path):
     result = run_box_retention_experiment(
         _predictions(),

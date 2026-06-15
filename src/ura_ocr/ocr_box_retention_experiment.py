@@ -213,8 +213,8 @@ def _row_record(
     kept_boxes: int,
     total_boxes: int,
 ) -> dict[str, object]:
-    row_cer = round(cer(str(row["gt_ocr"]), pred_ocr), 4)
-    row_product_f1 = round(token_f1(str(row["gt_product"]), pred_product), 4)
+    row_cer = cer(str(row["gt_ocr"]), pred_ocr)
+    row_product_f1 = token_f1(str(row["gt_product"]), pred_product)
     return {
         "image_id": str(row["image_id"]),
         "setting": setting,
