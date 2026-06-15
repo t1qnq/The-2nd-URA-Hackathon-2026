@@ -23,6 +23,7 @@ Thumbs.db
 .claude/plans/
 .jez/screenshots/
 .jez/artifacts/
+.worktrees/
 
 # Downloaded competition data and generated artifacts
 *.crdownload
